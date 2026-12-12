@@ -1,5 +1,10 @@
 --[[ v2.0.0 This file is protected by Aethyrion Obfuscator ]]
-local function __sdec(s) local t={} for i=1,#s do t[i]=string.char((string.byte(s,i)-144)%256) end return table.concat(t) end
+local function __sdec(s) 
+    local t={} 
+    for i=1, #s do t[i]=string.char((string.byte(s,i)-144)%256) 
+    end 
+    return table.concat(t)
+end
 local _gmaRqS={}
 if not game:IsLoaded()then game[__sdec("\220\255\241\244\245\244")]:Wait()end
 local _SRzrbd=game:GetService(__sdec("\224\252\241\009\245\002\003"))
