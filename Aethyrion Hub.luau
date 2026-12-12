@@ -1,3894 +1,3884 @@
 --[[ v2.0.0 This file is protected by Aethyrion Obfuscator ]]
-local function __sdec(s) local t={} for i=1,#s do t[i]=string.char((string.byte(s,i)-12)%256) end return table.concat(t) end
-local _CkXnBs={}
-local _PjnNKR=(getgenv and getgenv())or _G
-if _PjnNKR[__sdec("\092\126\123\118\113\111\128\064\062\107\079\120\113\109\122\129\124")]then
-pcall(_PjnNKR[__sdec("\092\126\123\118\113\111\128\064\062\107\079\120\113\109\122\129\124")])
-_PjnNKR[__sdec("\092\126\123\118\113\111\128\064\062\107\079\120\113\109\122\129\124")]=nil
+local function __sdec(s) local t={} for i=1,#s do t[i]=string.char((string.byte(s,i)-24)%256) end return table.concat(t) end
+local _ybbORd={}
+local _wMIbWf=(getgenv and getgenv())or _G
+local _tKwauz = (9410 * 5874)
+if _wMIbWf[__sdec("\104\138\135\130\125\123\140\076\074\119\091\132\125\121\134\141\136")]then
+pcall(_wMIbWf[__sdec("\104\138\135\130\125\123\140\076\074\119\091\132\125\121\134\141\136")])
+_wMIbWf[__sdec("\104\138\135\130\125\123\140\076\074\119\091\132\125\121\134\141\136")]=nil
 end
-local _WsLSHv={
-DefaultFruit=__sdec("\078\120\123\123\112\114\126\129\117\128"),
+local _vLPWMF={
+DefaultFruit=__sdec("\090\132\135\135\124\126\138\141\129\140"),
 
 Fruits={
-__sdec("\078\120\123\123\112\114\126\129\117\128"),
-__sdec("\088\113\121\123\122"),
-__sdec("\092\129\121\124\119\117\122"),
-__sdec("\078\113\126\126\133")
+__sdec("\090\132\135\135\124\126\138\141\129\140"),
+__sdec("\100\125\133\135\134"),
+__sdec("\104\141\133\136\131\129\134"),
+__sdec("\090\125\138\138\145")
 },
 
 SearchRadius=(2 * 50),
-MinRadius=(2 * 25),
-MaxRadius=((300 + 7324) - 7324),
-RadiusStep=((25 + 8925) - 8925),
+MinRadius=((50 + 5978) - 5978),
+MaxRadius=(2 * 150),
+RadiusStep=((-2762) + 2787),
 
-MoveSpeed=((16 + 9899) - 9899),
-MinSpeed=((14 + 5634) - 5634),
-MaxSpeed=((20 + 9132) - 9132),
+MoveSpeed=((16 + 4981) - 4981),
+MinSpeed=((14 + 7746) - 7746),
+MaxSpeed=(2 * 10),
 
 PlantCooldown=0.15,
 PlantSpeedModes={
-{[__sdec("\120\109\110\113\120")]=__sdec("\090\123\126\121\109\120"),[__sdec("\112\113\120\109\133")]=0.35},
-{[__sdec("\120\109\110\113\120")]=__sdec("\082\109\127\128"),[__sdec("\112\113\120\109\133")]=0.15},
-{[__sdec("\120\109\110\113\120")]=__sdec("\096\129\126\110\123"),[__sdec("\112\113\120\109\133")]=0.05}
+{[__sdec("\132\121\122\125\132")]=__sdec("\102\135\138\133\121\132"),[__sdec("\124\125\132\121\145")]=0.35},
+{[__sdec("\132\121\122\125\132")]=__sdec("\094\121\139\140"),[__sdec("\124\125\132\121\145")]=0.15},
+{[__sdec("\132\121\122\125\132")]=__sdec("\108\141\138\122\135"),[__sdec("\124\125\132\121\145")]=0.05}
 },
-DefaultPlantModeIndex=((-9205) + 9208),
+DefaultPlantModeIndex=((3 + 7505) - 7505),
 
 AutoPlant=true,
 AutoHarvest=true,
 AutoMove=true,
 
 AutoEat=true,
-EatFruit=__sdec("\078\120\123\123\112\114\126\129\117\128"),
-HungerThreshold=((-4313) + 4383),
+EatFruit=__sdec("\090\132\135\135\124\126\138\141\129\140"),
+HungerThreshold=((-8186) + 8256),
 EatCheckInterval=0.25,
 EatCooldown=1.2,
 
 SnowEnabled=true,
 SnowSpawnInterval=0.14,
 
-SearchPriority=__sdec("\092\120\109\122\128\044\078\123\132\113\127"),
+SearchPriority=__sdec("\104\132\121\134\140\056\090\135\144\125\139"),
 
 AntiAFK=true,
 
 ScanInterval=0.10,
-RescanInterval=((15 + 6329) - 6329),
+RescanInterval=((15 + 6805) - 6805),
 SelectRetry=0.5,
 
 HarvestRange=(2 * 11),
 HarvestRetry=1.5,
-HarvestBackoff=((-7669) + 7679),
-MaxHarvestPerTick=(3 * 1),
+HarvestBackoff=((10 + 6296) - 6296),
+MaxHarvestPerTick=((3 + 6935) - 6935),
 
 FallbackToOtherTarget=true,
 
 PlantRetry=0.25,
 HeightOffset=1.5,
 
-BoxReachTimeout=((-8311) + 8315)
+BoxReachTimeout=(8086 + (-8082))
 }
-local _vqlAIu=game:GetService(__sdec("\092\120\109\133\113\126\127"))
-local _VvrLli=game:GetService(__sdec("\094\113\124\120\117\111\109\128\113\112\095\128\123\126\109\115\113"))
-local _VGOuHF=game:GetService(__sdec("\096\131\113\113\122\095\113\126\130\117\111\113"))
-local _FyGvJO=game:GetService(__sdec("\097\127\113\126\085\122\124\129\128\095\113\126\130\117\111\113"))
-local _oxFgpH=game:GetService(__sdec("\079\123\120\120\113\111\128\117\123\122\095\113\126\130\117\111\113"))
-local _cothAF=game:GetService(__sdec("\098\117\126\128\129\109\120\097\127\113\126"))
-local _VIcoAW=_vqlAIu[__sdec("\088\123\111\109\120\092\120\109\133\113\126")]
-local _zUfVET=_VIcoAW:WaitForChild(__sdec("\092\120\109\133\113\126\083\129\117"))
-local _sMnJWs=_VvrLli:WaitForChild(__sdec("\089\123\112\129\120\113\127"))
-local _PAALfE=_VvrLli:WaitForChild(__sdec("\083\109\121\113"))
-local _tHekIQ=require(_sMnJWs[__sdec("\129\128\117\120")][__sdec("\124\109\111\119\113\128\127")])
-local _VqgbTT=require(_sMnJWs[__sdec("\112\109\128\109")][__sdec("\117\128\113\121\085\080\095")])
-local _pbUqaA=require(_sMnJWs[__sdec("\112\109\128\109")][__sdec("\117\128\113\121\080\109\128\109")])
-local _JhPvCB=require(_sMnJWs[__sdec("\129\128\117\120")][__sdec("\115\109\121\113\097\128\117\120")])
-local _YXNdup=require(_sMnJWs[__sdec("\129\128\117\120")][__sdec("\111\120\123\111\119")])
-local _HJkgyY=require(_PAALfE[__sdec("\128\123\123\120\110\109\126")])
-local _zFcJRB=workspace:WaitForChild(__sdec("\080\113\124\120\123\133\109\110\120\113\127"))
-local _JCdItW=_WsLSHv[__sdec("\080\113\114\109\129\120\128\082\126\129\117\128")]
-local _jDTEsW=_VqgbTT[_JCdItW]
-local _CTIupk=math[__sdec("\111\120\109\121\124")](
-_WsLSHv[__sdec("\080\113\114\109\129\120\128\092\120\109\122\128\089\123\112\113\085\122\112\113\132")]or(6063 + (-6062)),
-((1 + 7558) - 7558),
-#_WsLSHv[__sdec("\092\120\109\122\128\095\124\113\113\112\089\123\112\113\127")]
+local _NlPLAM=game:GetService(__sdec("\104\132\121\145\125\138\139"))
+local _GWvfab=game:GetService(__sdec("\106\125\136\132\129\123\121\140\125\124\107\140\135\138\121\127\125"))
+local _RBSqon=game:GetService(__sdec("\108\143\125\125\134\107\125\138\142\129\123\125"))
+local _yVDpLm=game:GetService(__sdec("\109\139\125\138\097\134\136\141\140\107\125\138\142\129\123\125"))
+local _gZBrJd=game:GetService(__sdec("\091\135\132\132\125\123\140\129\135\134\107\125\138\142\129\123\125"))
+local _lxSYWg=game:GetService(__sdec("\110\129\138\140\141\121\132\109\139\125\138"))
+local _JVZOEa=_NlPLAM[__sdec("\100\135\123\121\132\104\132\121\145\125\138")]
+local _FJGLJH=_JVZOEa:WaitForChild(__sdec("\104\132\121\145\125\138\095\141\129"))
+local _bprYax=_GWvfab:WaitForChild(__sdec("\101\135\124\141\132\125\139"))
+local _OXjPiR=_GWvfab:WaitForChild(__sdec("\095\121\133\125"))
+local _MAuvNP=require(_bprYax[__sdec("\141\140\129\132")][__sdec("\136\121\123\131\125\140\139")])
+local _WbGLCg=require(_bprYax[__sdec("\124\121\140\121")][__sdec("\129\140\125\133\097\092\107")])
+local _UyCkpM=require(_bprYax[__sdec("\124\121\140\121")][__sdec("\129\140\125\133\092\121\140\121")])
+local _LBoytq=require(_bprYax[__sdec("\141\140\129\132")][__sdec("\127\121\133\125\109\140\129\132")])
+local _WvixvT=require(_bprYax[__sdec("\141\140\129\132")][__sdec("\123\132\135\123\131")])
+local _aLLbBZ=require(_OXjPiR[__sdec("\140\135\135\132\122\121\138")])
+local _gifDpt=workspace:WaitForChild(__sdec("\092\125\136\132\135\145\121\122\132\125\139"))
+local _pErTNY=_vLPWMF[__sdec("\092\125\126\121\141\132\140\094\138\141\129\140")]
+local _mcImxZ=_WbGLCg[_pErTNY]
+local _SlyETn=math[__sdec("\123\132\121\133\136")](
+_vLPWMF[__sdec("\092\125\126\121\141\132\140\104\132\121\134\140\101\135\124\125\097\134\124\125\144")]or((-3856) + 3857),
+((1 + 2336) - 2336),
+#_vLPWMF[__sdec("\104\132\121\134\140\107\136\125\125\124\101\135\124\125\139")]
 )
-local _JgzCqz=_WsLSHv[__sdec("\092\120\109\122\128\095\124\113\113\112\089\123\112\113\127")][_CTIupk][__sdec("\112\113\120\109\133")]or _WsLSHv[__sdec("\092\120\109\122\128\079\123\123\120\112\123\131\122")]
-local _QwDcvE=_WsLSHv[__sdec("\077\129\128\123\092\120\109\122\128")]
-local _PTgneM=_WsLSHv[__sdec("\077\129\128\123\084\109\126\130\113\127\128")]
-local _XsfoAh=_WsLSHv[__sdec("\077\129\128\123\089\123\130\113")]
-local _FLZqya=_WsLSHv[__sdec("\077\129\128\123\081\109\128")]
-local _xGSiDs=table[__sdec("\114\117\122\112")](_WsLSHv[__sdec("\082\126\129\117\128\127")],_WsLSHv[__sdec("\081\109\128\082\126\129\117\128")])
-and _WsLSHv[__sdec("\081\109\128\082\126\129\117\128")]
-or _WsLSHv[__sdec("\082\126\129\117\128\127")][(2794 + (-2793))]
-local _ymknXt=_WsLSHv[__sdec("\084\129\122\115\113\126\096\116\126\113\127\116\123\120\112")]
-local _pNIZmw=false
-local _zkNbNX=_WsLSHv[__sdec("\095\113\109\126\111\116\092\126\117\123\126\117\128\133")]
-local _BHZFsd=_WsLSHv[__sdec("\095\113\109\126\111\116\094\109\112\117\129\127")]
-local _fWlAwK=_WsLSHv[__sdec("\089\123\130\113\095\124\113\113\112")]
-local _gDlaep=nil
-local _gwDyDg=nil
-local _hwgwlw=((0 + 7910) - 7910)
-local _bqKFmo={}
-local _xWaImZ=nil
-local _kPQjve=(8906 + (-8906))
-local _FbZXTf=0.35
-local _fJAgCt={}
-local _QAJQal={}
-local _kWcRoi=((0 + 47) - 47)
-local _BRlyLI={}
-local _nYAehe=false
-local _rSTxHF={}
-local _BYCvCv=nil
-local _BJzyUg=(2 * 0)
-local _nMDpzO=((-9833) + 9833)
-local _rKWwUc=true
-local _CZLOEP={}
-_CkXnBs[238606]=function(_ooUMnE)local _bpLjkn=47978
-while _bpLjkn~=0 do
-if _bpLjkn==96454 then
-if type(1) == "string" then for _FmhfnI = 1, 3 do local _iFYKhg = _FmhfnI * 3233 end end
-_bpLjkn=0
-elseif _bpLjkn==224514 then
-local _bVORVb = false
-_bpLjkn=555964
-elseif _bpLjkn==555964 then
-return _ooUMnE
-elseif _bpLjkn==47978 then
-if (1 == 2) then for _sHFAUV = 1, 3 do local _GygUYT = _sHFAUV * 2605 end end
-_bpLjkn=411704
-elseif _bpLjkn==754777 then
-local _fIJDHG = true
-_bpLjkn=96454
-elseif _bpLjkn==431033 then
-local _ekYFKp = (3664 - 5965)
-_bpLjkn=657843
-elseif _bpLjkn==657843 then
-local _JUGKvb = (7478 * 952) * 5
-_bpLjkn=754777
-elseif _bpLjkn==411704 then
-_CZLOEP[#_CZLOEP+((1 + 6293) - 6293)]=_ooUMnE
-_bpLjkn=224514
+local _EDFpFa=_vLPWMF[__sdec("\104\132\121\134\140\107\136\125\125\124\101\135\124\125\139")][_SlyETn][__sdec("\124\125\132\121\145")]or _vLPWMF[__sdec("\104\132\121\134\140\091\135\135\132\124\135\143\134")]
+local _dpkEwn=_vLPWMF[__sdec("\089\141\140\135\104\132\121\134\140")]
+local _TJVKRY=_vLPWMF[__sdec("\089\141\140\135\096\121\138\142\125\139\140")]
+local _NRiyNz=_vLPWMF[__sdec("\089\141\140\135\101\135\142\125")]
+local _kHylcF=_vLPWMF[__sdec("\089\141\140\135\093\121\140")]
+local _rftytP=table[__sdec("\126\129\134\124")](_vLPWMF[__sdec("\094\138\141\129\140\139")],_vLPWMF[__sdec("\093\121\140\094\138\141\129\140")])
+and _vLPWMF[__sdec("\093\121\140\094\138\141\129\140")]
+or _vLPWMF[__sdec("\094\138\141\129\140\139")][((1 + 8983) - 8983)]
+local _fqXpIm=_vLPWMF[__sdec("\096\141\134\127\125\138\108\128\138\125\139\128\135\132\124")]
+local _sKRnAs=false
+local _xxYZYj=_vLPWMF[__sdec("\107\125\121\138\123\128\104\138\129\135\138\129\140\145")]
+local _ZXMkXO=_vLPWMF[__sdec("\107\125\121\138\123\128\106\121\124\129\141\139")]
+local _ACshEL=_vLPWMF[__sdec("\101\135\142\125\107\136\125\125\124")]
+local _kxZZCf=nil
+local _wQTKfc=nil
+local _plwGFk=((-3283) + 3283)
+local _awIUyR={}
+local _xZBmPj=nil
+local _JiLBuc=((-499) + 499)
+local _ESClMt=0.35
+local _RRaQqa={}
+local _oqiWHg={}
+local _lBuPxK=((0 + 4402) - 4402)
+local _ftwAkO={}
+local _tquYFB=false
+local _DFCjCh={}
+local _gicQKI=nil
+local _BoXIco=((0 + 5449) - 5449)
+local _NQINbC=((-7208) + 7208)
+local _TufYqX=true
+local _CImUUg={}
+_ybbORd[840807]=function(_KVLzbv)local _DHrCHC=708114
+while _DHrCHC~=0 do
+if _DHrCHC==528985 then
+local _uZrYqt = false
+_DHrCHC=556923
+elseif _DHrCHC==142763 then
+_CImUUg[#_CImUUg+((1 + 442) - 442)]=_KVLzbv
+_DHrCHC=91679
+elseif _DHrCHC==542767 then
+if ("x" == "y") then local _iYpPGj = (2674 + 470); local _HvAtlb = _iYpPGj * 2 end
+_DHrCHC=528985
+elseif _DHrCHC==91679 then
+local _qjtLQZ = (6268 - 4416) * 3
+_DHrCHC=542767
+elseif _DHrCHC==556923 then
+return _KVLzbv
+elseif _DHrCHC==640719 then
+local _GGxQLE = false
+_DHrCHC=425161
+elseif _DHrCHC==425161 then
+if type(1) == "string" then local _fMjGwI = (6031 + 470); local _WbNhyQ = _fMjGwI * 2 end
+_DHrCHC=0
+elseif _DHrCHC==708114 then
+local _GaKSZd = false
+_DHrCHC=142763
 end
 end
 end
-if _WsLSHv[__sdec("\077\122\128\117\077\082\087")]then
-_CkXnBs[238606](_VIcoAW[__sdec("\085\112\120\113\112")]:Connect(function()local _BJVHhL,_rfdsTj
-local _bHdufG=589042
-while _bHdufG~=0 do
-if _bHdufG==247708 then
-if _BJVHhL then
-print(__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\077\122\128\117\057\077\082\087\044\128\126\117\115\115\113\126\113\112"))
-else
-warn(__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\077\122\128\117\057\077\082\087\044\113\126\126\123\126\070"),_rfdsTj)
-end
-_bHdufG=375023
-elseif _bHdufG==381842 then
-_BJVHhL,_rfdsTj=pcall(function()
-_cothAF:CaptureController()
-_cothAF:ClickButton2(Vector2[__sdec("\122\113\131")]())
+if _vLPWMF[__sdec("\089\134\140\129\089\094\099")]then
+_ybbORd[840807](_JVZOEa[__sdec("\097\124\132\125\124")]:Connect(function()local _XXCGkl,_PTRniy
+local _ISySdK=598506
+while _ISySdK~=0 do
+if _ISySdK==183679 then
+local _bkzykT = (1369 * 2446)
+_ISySdK=769595
+elseif _ISySdK==137639 then
+_XXCGkl,_PTRniy=pcall(function()
+_lxSYWg:CaptureController()
+_lxSYWg:ClickButton2(Vector2[__sdec("\134\125\143")]())
 end)
-_bHdufG=364691
-elseif _bHdufG==364691 then
-local _TBnXNS = true
-_bHdufG=912094
-elseif _bHdufG==307396 then
-if false then local _srJJpY = (911 + 7520); local _ojFziy = _srJJpY * 2 end
-_bHdufG=381842
-elseif _bHdufG==589042 then
-if type(1) == "string" then local _CWBKzw = true; if _CWBKzw then local _YfwENx = 1513 end end
-_bHdufG=921197
-elseif _bHdufG==921197 then
-local _HSivWt = (738 - 7667) * 7
-_bHdufG=307396
-elseif _bHdufG==375023 then
-local _TbvzNS = false
-_bHdufG=0
-elseif _bHdufG==912094 then
-local _kNzeHt = false
-_bHdufG=247708
+_ISySdK=45603
+elseif _ISySdK==598506 then
+local _WVyniH = (2888 * 4482) * 5
+_ISySdK=511278
+elseif _ISySdK==511278 then
+if ("x" == "y") then for _hJGTED = 1, 5 do local _LiOwLn = _hJGTED * 2918 end end
+_ISySdK=183679
+elseif _ISySdK==13991 then
+local _FlDCGY = (4438 - 6360) * 4
+_ISySdK=12110
+elseif _ISySdK==12110 then
+local _QidunG = (4924 + 391) * 6
+_ISySdK=0
+elseif _ISySdK==45603 then
+if _XXCGkl then
+print(__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\089\134\140\129\069\089\094\099\056\140\138\129\127\127\125\138\125\124"))
+else
+warn(__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\089\134\140\129\069\089\094\099\056\125\138\138\135\138\082"),_PTRniy)
+end
+_ISySdK=13991
+elseif _ISySdK==769595 then
+if false then local _XkBmgh = (5702 + 4485); local _sJCUaK = _XkBmgh * 2 end
+_ISySdK=137639
 end
 end
 end))
 end
-_CkXnBs[224608]=function(_uqFhys,_vWKYkG)local _eFQZGC,_UdHXdQ,_juXOQN
-local _JhfOjX=571438
-while _JhfOjX~=0 do
-if _JhfOjX==571438 then
-local _GnmRnx = (6608 * 3950) * 9
-_JhfOjX=322946
-elseif _JhfOjX==322946 then
-_eFQZGC=_uqFhys[__sdec("\100")]-_vWKYkG[__sdec("\100")]
-_JhfOjX=627448
-elseif _JhfOjX==788728 then
-return _eFQZGC*_eFQZGC+_UdHXdQ*_UdHXdQ+_juXOQN*_juXOQN
-elseif _JhfOjX==627448 then
-local _AAycFb = (2667 + 8896) * 8
-_JhfOjX=860631
-elseif _JhfOjX==610903 then
-local _fjFhXl = (1480 - 1138) * 1
-_JhfOjX=610282
-elseif _JhfOjX==330479 then
-if false then for _NgjQTt = 1, 4 do local _nBpAMW = _NgjQTt * 6528 end end
-_JhfOjX=0
-elseif _JhfOjX==223105 then
-if (1 == 2) then local _TNaRog = false; if _TNaRog then local _QZHqdE = 623 end end
-_JhfOjX=610903
-elseif _JhfOjX==880564 then
-_UdHXdQ=_uqFhys[__sdec("\101")]-_vWKYkG[__sdec("\101")]
-_JhfOjX=223105
-elseif _JhfOjX==860631 then
-local _gccMgh = true
-_JhfOjX=880564
-elseif _JhfOjX==610282 then
-_juXOQN=_uqFhys[__sdec("\102")]-_vWKYkG[__sdec("\102")]
-_JhfOjX=788728
+_ybbORd[144162]=function(_bQLLhQ,_dVuMCP)local _lkqjPi,_gSGMaY,_gyZEvv
+local _PwGKdX=411841
+while _PwGKdX~=0 do
+if _PwGKdX==130726 then
+local _puVdAF = (8285 + 2958)
+_PwGKdX=160522
+elseif _PwGKdX==203535 then
+_lkqjPi=_bQLLhQ[__sdec("\112")]-_dVuMCP[__sdec("\112")]
+_PwGKdX=394854
+elseif _PwGKdX==394854 then
+_gSGMaY=_bQLLhQ[__sdec("\113")]-_dVuMCP[__sdec("\113")]
+_PwGKdX=503874
+elseif _PwGKdX==160522 then
+return _lkqjPi*_lkqjPi+_gSGMaY*_gSGMaY+_gyZEvv*_gyZEvv
+elseif _PwGKdX==932639 then
+if (10 % 3) == 0 then for _KmeZDP = 1, 4 do local _vCAXRS = _KmeZDP * 5070 end end
+_PwGKdX=203535
+elseif _PwGKdX==397578 then
+local _ThuRRS = (6472 - 7704)
+_PwGKdX=932639
+elseif _PwGKdX==503874 then
+_gyZEvv=_bQLLhQ[__sdec("\114")]-_dVuMCP[__sdec("\114")]
+_PwGKdX=130726
+elseif _PwGKdX==201872 then
+local _uaTRxv = true
+_PwGKdX=791275
+elseif _PwGKdX==411841 then
+local _mwGWPe = (5677 + 242)
+_PwGKdX=397578
+elseif _PwGKdX==791275 then
+if ("x" == "y") then local _uoEvCN = (1741 + 2271); local _wCWWsV = _uoEvCN * 2 end
+_PwGKdX=0
 end
 end
 end
-local _OUVzkQ={}
-_CkXnBs[803878]=function(_RtuXmi,...)local _QrSlqJ
-local _uQHVUg=557216
-while _uQHVUg~=0 do
-if _uQHVUg==121319 then
-if (10 % 3) == 0 then local _aqilpZ = (8944 + 934); local _CvWGPT = _aqilpZ * 2 end
-_uQHVUg=0
-elseif _uQHVUg==557216 then
-_QrSlqJ=os[__sdec("\111\120\123\111\119")]()
-_uQHVUg=381213
-elseif _uQHVUg==259091 then
-if _QrSlqJ-(_OUVzkQ[_RtuXmi]or((0 + 4741) - 4741))<((-6594) + 6599)then
+local _fgYlvT={}
+_ybbORd[566950]=function(_fpzAbR,...)local _ZpKfBM
+local _RSekKg=269046
+while _RSekKg~=0 do
+if _RSekKg==998233 then
+if (10 % 3) == 0 then local _HRtrDK = true; if _HRtrDK then local _MCtDbZ = 4483 end end
+_RSekKg=677038
+elseif _RSekKg==642224 then
+local _XMZnkj = true
+_RSekKg=0
+elseif _RSekKg==461361 then
+if (10 % 3) == 0 then local _mgKygz = true; if _mgKygz then local _MJUFzp = 3994 end end
+_RSekKg=971391
+elseif _RSekKg==543616 then
+local _GCWAjA = true
+_RSekKg=314520
+elseif _RSekKg==269046 then
+_ZpKfBM=os[__sdec("\123\132\135\123\131")]()
+_RSekKg=998233
+elseif _RSekKg==971391 then
+if _ZpKfBM-(_fgYlvT[_fpzAbR]or((-8629) + 8629))<(8063 + (-8058))then
 return
 end
-_uQHVUg=830326
-elseif _uQHVUg==28588 then
-local _KbJoNN = (2968 + 2605)
-_uQHVUg=121319
-elseif _uQHVUg==19772 then
-if ("x" == "y") then local _qwPsgo = (7085 + 1029); local _qPyMov = _qwPsgo * 2 end
-_uQHVUg=995286
-elseif _uQHVUg==995286 then
+_RSekKg=644522
+elseif _RSekKg==677038 then
+local _CbEOms = (9127 - 3051) * 2
+_RSekKg=461361
+elseif _RSekKg==314520 then
 warn(...)
-_uQHVUg=28588
-elseif _uQHVUg==481497 then
-local _ZvwXdm = false
-_uQHVUg=19772
-elseif _uQHVUg==381213 then
-local _YPUwtx = (114 * 7167)
-_uQHVUg=259091
-elseif _uQHVUg==830326 then
-local _CrpRIb = (334 - 3002)
-_uQHVUg=549185
-elseif _uQHVUg==549185 then
-_OUVzkQ[_RtuXmi]=_QrSlqJ
-_uQHVUg=481497
+_RSekKg=642224
+elseif _RSekKg==644522 then
+_fgYlvT[_fpzAbR]=_ZpKfBM
+_RSekKg=516693
+elseif _RSekKg==516693 then
+local _tKcGEc = (7226 + 175)
+_RSekKg=543616
 end
 end
 end
-local _KklrAN={}
-for _YqbElg,_irQFNO in pairs(_pbUqaA)do
-if type(_irQFNO)==__sdec("\128\109\110\120\113")and _irQFNO[__sdec("\115\126\123\131\127")]then
-_KklrAN[_irQFNO[__sdec("\115\126\123\131\127")]]=true
+local _lNdHdM={}
+for _vdMxhE,_iWwQFu in pairs(_UyCkpM)do
+if type(_iWwQFu)==__sdec("\140\121\122\132\125")and _iWwQFu[__sdec("\127\138\135\143\139")]then
+_lNdHdM[_iWwQFu[__sdec("\127\138\135\143\139")]]=true
 end
 end
-local _bZTVxX,_XnhqaR,_xEUPGJ
-_CkXnBs[136973]=function()local _DfJxzo,_PScrtV,_SamgEd
-local _xOCsne=693703
-while _xOCsne~=0 do
-if _xOCsne==303866 then
-local _ikJNBi = (937 * 9629)
-_xOCsne=722651
-elseif _xOCsne==240236 then
-_xEUPGJ=_SamgEd
-_xOCsne=857796
-elseif _xOCsne==693703 then
-_DfJxzo=_VIcoAW[__sdec("\079\116\109\126\109\111\128\113\126")]
-_xOCsne=565483
-elseif _xOCsne==802901 then
-_XnhqaR=_PScrtV
-_xOCsne=303866
-elseif _xOCsne==873046 then
-if (3 * 3) == 10 then for _aYMzzQ = 1, 2 do local _lxkvjU = _aYMzzQ * 2810 end end
-_xOCsne=221227
-elseif _xOCsne==96735 then
-if _DfJxzo==_bZTVxX
-and _XnhqaR[__sdec("\092\109\126\113\122\128")]
-and _xEUPGJ[__sdec("\092\109\126\113\122\128")]then
-return _bZTVxX,_XnhqaR,_xEUPGJ
+local _pSsdQZ,_CiIazk,_rFRJpH
+_ybbORd[705806]=function()local _rwnnVL,_IGbdgg,_abvHXe
+local _paxXSe=583458
+while _paxXSe~=0 do
+if _paxXSe==362623 then
+local _pSmbCB = (3689 * 6574) * 3
+_paxXSe=86373
+elseif _paxXSe==315240 then
+_CiIazk=_IGbdgg
+_paxXSe=476500
+elseif _paxXSe==511734 then
+_abvHXe=_rwnnVL:FindFirstChild(__sdec("\096\141\133\121\134\135\129\124\106\135\135\140\104\121\138\140"))
+or _rwnnVL[__sdec("\104\138\129\133\121\138\145\104\121\138\140")]
+_paxXSe=932845
+elseif _paxXSe==924799 then
+if _rwnnVL==_pSsdQZ
+and _CiIazk[__sdec("\104\121\138\125\134\140")]
+and _rFRJpH[__sdec("\104\121\138\125\134\140")]then
+return _pSsdQZ,_CiIazk,_rFRJpH
 end
-_xOCsne=873046
-elseif _xOCsne==731225 then
-if not _DfJxzo then
-_bZTVxX=nil
+_paxXSe=954211
+elseif _paxXSe==111181 then
+local _dlqcCV = (1733 * 6331) * 3
+_paxXSe=653234
+elseif _paxXSe==86373 then
+if false then local _tvrFij = false; if _tvrFij then local _WvEJek = 9158 end end
+_paxXSe=511734
+elseif _paxXSe==476500 then
+local _wReKxO = false
+_paxXSe=111181
+elseif _paxXSe==931834 then
+_rwnnVL=_JVZOEa[__sdec("\091\128\121\138\121\123\140\125\138")]
+_paxXSe=919297
+elseif _paxXSe==454343 then
+return _rwnnVL,_IGbdgg,_abvHXe
+elseif _paxXSe==653234 then
+local _fQVGsV = true
+_paxXSe=252484
+elseif _paxXSe==583458 then
+if (10 % 3) == 0 then local _DXuQsf = (5334 + 3365); local _UYFBhw = _DXuQsf * 2 end
+_paxXSe=931834
+elseif _paxXSe==954211 then
+_IGbdgg=_rwnnVL:FindFirstChildOfClass(__sdec("\096\141\133\121\134\135\129\124"))
+_paxXSe=362623
+elseif _paxXSe==132377 then
+_pSsdQZ=_rwnnVL
+_paxXSe=315240
+elseif _paxXSe==252484 then
+_rFRJpH=_abvHXe
+_paxXSe=454343
+elseif _paxXSe==932845 then
+if not _IGbdgg or not _abvHXe then
+_pSsdQZ=nil
 return nil
 end
-_xOCsne=96735
-elseif _xOCsne==221227 then
-_PScrtV=_DfJxzo:FindFirstChildOfClass(__sdec("\084\129\121\109\122\123\117\112"))
-_xOCsne=918452
-elseif _xOCsne==918452 then
-_SamgEd=_DfJxzo:FindFirstChild(__sdec("\084\129\121\109\122\123\117\112\094\123\123\128\092\109\126\128"))
-or _DfJxzo[__sdec("\092\126\117\121\109\126\133\092\109\126\128")]
-_xOCsne=514889
-elseif _xOCsne==857796 then
-return _DfJxzo,_PScrtV,_SamgEd
-elseif _xOCsne==514889 then
-if not _PScrtV or not _SamgEd then
-_bZTVxX=nil
+_paxXSe=132377
+elseif _paxXSe==919297 then
+if not _rwnnVL then
+_pSsdQZ=nil
 return nil
 end
-_xOCsne=617741
-elseif _xOCsne==617741 then
-local _oHzHym = (5455 - 5898)
-_xOCsne=76721
-elseif _xOCsne==722651 then
-local _MzFqbf = (8583 * 9458) * 9
-_xOCsne=240236
-elseif _xOCsne==76721 then
-_bZTVxX=_DfJxzo
-_xOCsne=802901
-elseif _xOCsne==882907 then
-if (1 == 2) then local _XXXyRw = (3202 + 9013); local _DJIcKy = _XXXyRw * 2 end
-_xOCsne=731225
-elseif _xOCsne==565483 then
-local _tpWaOe = (4050 + 4439) * 2
-_xOCsne=882907
+_paxXSe=924799
 end
 end
 end
-_CkXnBs[531926]=function(_bhOpos)local _mrvJFl
-local _pEcbvR=326989
-while _pEcbvR~=0 do
-if _pEcbvR==128722 then
-return nil
-elseif _pEcbvR==540314 then
-if (3 * 3) == 10 then local _rKPfVg = true; if _rKPfVg then local _oBmUZo = 940 end end
-_pEcbvR=313724
-elseif _pEcbvR==263768 then
-local _pjzpHC = false
-_pEcbvR=0
-elseif _pEcbvR==319799 then
-if not _mrvJFl then
-return nil
-end
-_pEcbvR=403339
-elseif _pEcbvR==475519 then
-local _oBNKav = true
-_pEcbvR=329269
-elseif _pEcbvR==761980 then
-local _QnePEJ = (6233 - 135)
-_pEcbvR=540314
-elseif _pEcbvR==403339 then
-for _OMlefm,_uuItxk in ipairs(_mrvJFl)do
-if _uuItxk and _uuItxk[__sdec("\122\109\121\113")]==_bhOpos then
-local _mkuHnR=_pbUqaA[_uuItxk[__sdec("\122\109\121\113")]]
+_ybbORd[493504]=function(_nxCcfV)local _ZDZCQq
+local _exXiIz=612711
+while _exXiIz~=0 do
+if _exXiIz==179933 then
+if (10 % 3) == 0 then local _kSXbTh = (789 + 7587); local _yFEQxX = _kSXbTh * 2 end
+_exXiIz=838954
+elseif _exXiIz==612711 then
+local _ejlxjX = (6040 - 6791) * 1
+_exXiIz=387619
+elseif _exXiIz==838954 then
+for _pqbQEP,_yDoeAt in ipairs(_ZDZCQq)do
+if _yDoeAt and _yDoeAt[__sdec("\134\121\133\125")]==_nxCcfV then
+local _DahbXt=_UyCkpM[_yDoeAt[__sdec("\134\121\133\125")]]
 
-if _mkuHnR and _mkuHnR[__sdec("\117\128\113\121\096\133\124\113")]==__sdec("\114\123\123\112")then
-return _OMlefm
+if _DahbXt and _DahbXt[__sdec("\129\140\125\133\108\145\136\125")]==__sdec("\126\135\135\124")then
+return _pqbQEP
 end
 end
 end
-_pEcbvR=128722
-elseif _pEcbvR==326989 then
-local _OpRSaT = true
-_pEcbvR=761980
-elseif _pEcbvR==313724 then
-_mrvJFl=_JhPvCB[__sdec("\080\109\128\109")]and _JhPvCB[__sdec("\080\109\128\109")][__sdec("\117\122\130\113\122\128\123\126\133")]
-_pEcbvR=319799
-elseif _pEcbvR==329269 then
-if (3 * 3) == 10 then for _dYApdB = 1, 4 do local _iJEMaq = _dYApdB * 3856 end end
-_pEcbvR=263768
-end
-end
-end
-_CkXnBs[896257]=function()local _sHmdzB
-local _IgpEwv=203007
-while _IgpEwv~=0 do
-if _IgpEwv==184495 then
-local _HnAjxB = (9989 + 7684) * 1
-_IgpEwv=927555
-elseif _IgpEwv==355348 then
-if (10 % 3) == 0 then local _gkJZhX = (2772 + 5424); local _YMXEJL = _gkJZhX * 2 end
-_IgpEwv=747731
-elseif _IgpEwv==568975 then
-return _sHmdzB[__sdec("\127\128\109\128\127")][__sdec("\114\123\123\112")]
-elseif _IgpEwv==28024 then
-if not _sHmdzB or not _sHmdzB[__sdec("\127\128\109\128\127")]then
+_exXiIz=602965
+elseif _exXiIz==545867 then
+local _aDMUXl = true
+_exXiIz=826676
+elseif _exXiIz==448819 then
+_ZDZCQq=_LBoytq[__sdec("\092\121\140\121")]and _LBoytq[__sdec("\092\121\140\121")][__sdec("\129\134\142\125\134\140\135\138\145")]
+_exXiIz=545867
+elseif _exXiIz==463057 then
+if (10 % 3) == 0 then local _zipVVy = false; if _zipVVy then local _sdDVef = 9954 end end
+_exXiIz=0
+elseif _exXiIz==17878 then
+return nil
+elseif _exXiIz==387619 then
+local _YUkqvn = (922 + 5745) * 2
+_exXiIz=448819
+elseif _exXiIz==826676 then
+if not _ZDZCQq then
 return nil
 end
-_IgpEwv=601809
-elseif _IgpEwv==545400 then
-local _ktzewE = (7408 * 6758)
-_IgpEwv=355348
-elseif _IgpEwv==927555 then
-_sHmdzB=_JhPvCB[__sdec("\080\109\128\109")]
-_IgpEwv=545400
-elseif _IgpEwv==203007 then
-local _vERYEy = false
-_IgpEwv=184495
-elseif _IgpEwv==601809 then
-if (10 % 3) == 0 then for _qPmwTm = 1, 5 do local _dupCke = _qPmwTm * 1 end end
-_IgpEwv=568975
-elseif _IgpEwv==747731 then
-local _MKsesT = (2827 * 7991)
-_IgpEwv=28024
+_exXiIz=179933
+elseif _exXiIz==602965 then
+local _lhGwuu = true
+_exXiIz=17878
 end
 end
 end
-_CkXnBs[662892]=function()local _xIkoel,_neroLq,_fJteAe
-local _rARaZN=969512
-while _rARaZN~=0 do
-if _rARaZN==246439 then
-if not _neroLq then
-_CkXnBs[803878](__sdec("\109\129\128\123\113\109\128"),__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\077\129\128\123\044\081\109\128\044\081\126\126\123\126\070"),_fJteAe)
+_ybbORd[647230]=function()local _AlNQfu
+local _uoAkNq=261121
+while _uoAkNq~=0 do
+if _uoAkNq==149756 then
+local _EdGmaE = (4173 * 326) * 1
+_uoAkNq=158905
+elseif _uoAkNq==150768 then
+if (3 * 3) == 10 then for _FQdoDe = 1, 4 do local _mVxLNK = _FQdoDe * 7683 end end
+_uoAkNq=562945
+elseif _uoAkNq==158905 then
+_AlNQfu=_LBoytq[__sdec("\092\121\140\121")]
+_uoAkNq=150768
+elseif _uoAkNq==93671 then
+if not _AlNQfu or not _AlNQfu[__sdec("\139\140\121\140\139")]then
+return nil
 end
-_rARaZN=186217
-elseif _rARaZN==871315 then
-if type(1) == "string" then local _EXxkYa = true; if _EXxkYa then local _finZTW = 2071 end end
-_rARaZN=403111
-elseif _rARaZN==962250 then
-local _ATxYKr = (1358 * 2513) * 8
-_rARaZN=246439
-elseif _rARaZN==872567 then
-_xIkoel=_CkXnBs[531926](_xGSiDs)
-_rARaZN=68731
-elseif _rARaZN==106823 then
-_pNIZmw=true
-_rARaZN=871315
-elseif _rARaZN==68731 then
-local _JEytPB = true
-_rARaZN=321256
-elseif _rARaZN==852396 then
-task[__sdec("\131\109\117\128")](_WsLSHv[__sdec("\081\109\128\079\123\123\120\112\123\131\122")])
-_rARaZN=390204
-elseif _rARaZN==321256 then
-if not _xIkoel then
+_uoAkNq=852864
+elseif _uoAkNq==261121 then
+if ("x" == "y") then local _ckkOZb = (659 + 2818); local _nIsIzZ = _ckkOZb * 2 end
+_uoAkNq=149756
+elseif _uoAkNq==387890 then
+local _MvgQhm = (6832 - 2050) * 8
+_uoAkNq=152269
+elseif _uoAkNq==152269 then
+local _MmYuya = false
+_uoAkNq=0
+elseif _uoAkNq==852864 then
+return _AlNQfu[__sdec("\139\140\121\140\139")][__sdec("\126\135\135\124")]
+elseif _uoAkNq==562945 then
+local _xSJGAA = false
+_uoAkNq=93671
+end
+end
+end
+_ybbORd[620739]=function()local _rPUdXS,_IBFdYT,_SHWAXh
+local _vwIlOM=927580
+while _vwIlOM~=0 do
+if _vwIlOM==926550 then
+_sKRnAs=false
+_vwIlOM=0
+elseif _vwIlOM==38674 then
+_rPUdXS=_ybbORd[493504](_rftytP)
+_vwIlOM=913322
+elseif _vwIlOM==403962 then
+task[__sdec("\143\121\129\140")](_vLPWMF[__sdec("\093\121\140\091\135\135\132\124\135\143\134")])
+_vwIlOM=926550
+elseif _vwIlOM==12992 then
+_sKRnAs=true
+_vwIlOM=25694
+elseif _vwIlOM==52238 then
+if (1 == 2) then local _nTjfDl = false; if _nTjfDl then local _ARKrhS = 4082 end end
+_vwIlOM=256540
+elseif _vwIlOM==433130 then
+if not _IBFdYT then
+_ybbORd[566950](__sdec("\121\141\140\135\125\121\140"),__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\089\141\140\135\056\093\121\140\056\093\138\138\135\138\082"),_SHWAXh)
+end
+_vwIlOM=403962
+elseif _vwIlOM==994231 then
+if _sKRnAs or not _TufYqX or not _kHylcF then
 return
 end
-_rARaZN=106823
-elseif _rARaZN==969512 then
-if _pNIZmw or not _rKWwUc or not _FLZqya then
+_vwIlOM=286168
+elseif _vwIlOM==286168 then
+if type(1) == "string" then local _mMSAfD = false; if _mMSAfD then local _CJCCHu = 4729 end end
+_vwIlOM=921424
+elseif _vwIlOM==25694 then
+local _gUypAL = (652 * 601) * 1
+_vwIlOM=891653
+elseif _vwIlOM==913322 then
+local _ELvAjt = (3645 * 8927) * 9
+_vwIlOM=52238
+elseif _vwIlOM==927580 then
+local _NtgXbf = (8500 + 3092) * 3
+_vwIlOM=994231
+elseif _vwIlOM==256540 then
+if not _rPUdXS then
 return
 end
-_rARaZN=872567
-elseif _rARaZN==879842 then
-if (3 * 3) == 10 then local _sqRblx = true; if _sqRblx then local _eWqqnU = 8094 end end
-_rARaZN=852396
-elseif _rARaZN==186217 then
-local _GgxvaU = true
-_rARaZN=879842
-elseif _rARaZN==390204 then
-local _KPAbUm = (998 * 6211) * 3
-_rARaZN=59798
-elseif _rARaZN==59798 then
-_pNIZmw=false
-_rARaZN=0
-elseif _rARaZN==403111 then
-_neroLq,_fJteAe=pcall(function()
-_tHekIQ[__sdec("\097\127\113\078\109\115\085\128\113\121")][__sdec("\127\113\122\112")](_xIkoel)
+_vwIlOM=12992
+elseif _vwIlOM==891653 then
+_IBFdYT,_SHWAXh=pcall(function()
+_MAuvNP[__sdec("\109\139\125\090\121\127\097\140\125\133")][__sdec("\139\125\134\124")](_rPUdXS)
 end)
-_rARaZN=962250
+_vwIlOM=433130
+elseif _vwIlOM==921424 then
+local _PjAtWf = false
+_vwIlOM=38674
 end
 end
 end
-_CkXnBs[505767]=function()local _hsusGH,_EqTzIE
-local _SqNVoK=760475
-while _SqNVoK~=0 do
-if _SqNVoK==930758 then
-local _ruKesG = (4793 - 6617)
-_SqNVoK=45051
-elseif _SqNVoK==738850 then
-local _CQuiPV = true
-_SqNVoK=930758
-elseif _SqNVoK==588812 then
-for _IptjFQ,_PznddS in ipairs(_hsusGH[__sdec("\117\122\130\113\122\128\123\126\133")])do
-local _sVTiFs=_PznddS[__sdec("\122\109\121\113")]
-local _fohvLv=_sVTiFs and _pbUqaA[_sVTiFs]
+_ybbORd[697543]=function()local _EBCKow,_HKzEuL
+local _DYnMXm=132388
+while _DYnMXm~=0 do
+if _DYnMXm==592923 then
+local _qAArEk = true
+_DYnMXm=426516
+elseif _DYnMXm==747457 then
+local _olCIGh = (8663 * 3028)
+_DYnMXm=764866
+elseif _DYnMXm==132388 then
+local _kskwDw = (7429 - 2471) * 8
+_DYnMXm=545465
+elseif _DYnMXm==545465 then
+if (3 * 3) == 10 then for _HVOeiN = 1, 5 do local _NtuTLz = _HVOeiN * 744 end end
+_DYnMXm=443558
+elseif _DYnMXm==425416 then
+for _flNGln,_OycwSg in ipairs(_EBCKow[__sdec("\129\134\142\125\134\140\135\138\145")])do
+local _MqSVin=_OycwSg[__sdec("\134\121\133\125")]
+local _HmmuOS=_MqSVin and _UyCkpM[_MqSVin]
 
-if _fohvLv and _fohvLv[__sdec("\115\126\123\131\127")]and _fohvLv[__sdec("\117\128\113\121\096\133\124\113")]==__sdec("\114\123\123\112")then
-table[__sdec("\117\122\127\113\126\128")](_EqTzIE,_sVTiFs)
+if _HmmuOS and _HmmuOS[__sdec("\127\138\135\143\139")]and _HmmuOS[__sdec("\129\140\125\133\108\145\136\125")]==__sdec("\126\135\135\124")then
+table[__sdec("\129\134\139\125\138\140")](_HKzEuL,_MqSVin)
 end
 end
-_SqNVoK=739181
-elseif _SqNVoK==949916 then
-if (1 == 2) then for _aGeczS = 1, 5 do local _dlEIjr = _aGeczS * 1722 end end
-_SqNVoK=738850
-elseif _SqNVoK==574652 then
-_EqTzIE={}
-_SqNVoK=588812
-elseif _SqNVoK==739181 then
-if ("x" == "y") then for _mheUVC = 1, 3 do local _jQTKgJ = _mheUVC * 3232 end end
-_SqNVoK=963521
-elseif _SqNVoK==963521 then
-local _gptDJj = false
-_SqNVoK=969747
-elseif _SqNVoK==697076 then
-local _bMvpHm = false
-_SqNVoK=0
-elseif _SqNVoK==760475 then
-_hsusGH=_JhPvCB[__sdec("\080\109\128\109")]
-_SqNVoK=949916
-elseif _SqNVoK==45051 then
-if not _hsusGH or not _hsusGH[__sdec("\117\122\130\113\122\128\123\126\133")]then
+_DYnMXm=592923
+elseif _DYnMXm==655471 then
+if not _EBCKow or not _EBCKow[__sdec("\129\134\142\125\134\140\135\138\145")]then
 return{}
 end
-_SqNVoK=574652
-elseif _SqNVoK==969747 then
-return _EqTzIE
+_DYnMXm=747457
+elseif _DYnMXm==764866 then
+_HKzEuL={}
+_DYnMXm=294883
+elseif _DYnMXm==426516 then
+return _HKzEuL
+elseif _DYnMXm==443558 then
+_EBCKow=_LBoytq[__sdec("\092\121\140\121")]
+_DYnMXm=282090
+elseif _DYnMXm==282090 then
+local _NeOauW = (5587 * 7955)
+_DYnMXm=655471
+elseif _DYnMXm==294883 then
+if (3 * 3) == 10 then local _WBPwiQ = false; if _WBPwiQ then local _zXoezo = 5110 end end
+_DYnMXm=425416
 end
 end
 end
-_CkXnBs[394589]=function()local _FvMHoL=814303
-while _FvMHoL~=0 do
-if _FvMHoL==814303 then
-local _KNXjYU = true
-_FvMHoL=763615
-elseif _FvMHoL==443234 then
-local _doRJQP = false
-_FvMHoL=454234
-elseif _FvMHoL==122225 then
-if ("x" == "y") then for _cRUubp = 1, 2 do local _hLiltu = _cRUubp * 611 end end
-_FvMHoL=901699
-elseif _FvMHoL==454234 then
-if (3 * 3) == 10 then for _tuDVRy = 1, 5 do local _rqrcEL = _tuDVRy * 8862 end end
-_FvMHoL=0
-elseif _FvMHoL==114902 then
-local _TAsIVG = false
-_FvMHoL=664110
-elseif _FvMHoL==763615 then
-_gDlaep=nil
-_FvMHoL=122225
-elseif _FvMHoL==901699 then
-local _TXKhQX = false
-_FvMHoL=114902
-elseif _FvMHoL==664110 then
-_gwDyDg=nil
-_FvMHoL=443234
+_ybbORd[636311]=function()local _TkEaBF=797665
+while _TkEaBF~=0 do
+if _TkEaBF==797665 then
+if (1 == 2) then for _bocwPe = 1, 4 do local _FNxxto = _bocwPe * 5443 end end
+_TkEaBF=19706
+elseif _TkEaBF==295963 then
+_wQTKfc=nil
+_TkEaBF=0
+elseif _TkEaBF==758831 then
+_kxZZCf=nil
+_TkEaBF=295963
+elseif _TkEaBF==852185 then
+local _jzIJdV = (4381 + 3133)
+_TkEaBF=758831
+elseif _TkEaBF==799959 then
+local _OHEVVT = false
+_TkEaBF=728209
+elseif _TkEaBF==19706 then
+local _UMbyiL = (7847 + 3517) * 6
+_TkEaBF=296287
+elseif _TkEaBF==296287 then
+local _YsCDsd = (9708 + 5607)
+_TkEaBF=799959
+elseif _TkEaBF==728209 then
+if (10 % 3) == 0 then for _lVcgVT = 1, 5 do local _imkYpP = _lVcgVT * 7279 end end
+_TkEaBF=852185
 end
 end
 end
-_CkXnBs[609517]=function()local _ArdRvH,_VzouhL,_BfTRNF,_riXJpq,_WdmyGj,_UiWKpZ
-local _XjEBpe=575957
-while _XjEBpe~=0 do
-if _XjEBpe==157252 then
-_UiWKpZ=_gDlaep~=_riXJpq
-_XjEBpe=308808
-elseif _XjEBpe==134182 then
-if not _BfTRNF or not _BfTRNF[__sdec("\122\109\121\113")]then
-_CkXnBs[394589]()
-return false
-end
-_XjEBpe=303367
-elseif _XjEBpe==848853 then
-if ("x" == "y") then for _wLfMka = 1, 2 do local _EllwHB = _wLfMka * 7748 end end
-_XjEBpe=431681
-elseif _XjEBpe==731406 then
-_VzouhL=_ArdRvH[__sdec("\113\125\129\117\124\124\113\112")]
-_XjEBpe=354291
-elseif _XjEBpe==801778 then
-local _jsvHvJ = (7940 + 4108)
-_XjEBpe=0
-elseif _XjEBpe==356910 then
-if _UiWKpZ then
-print(__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\080\113\128\113\111\128\113\112\044\084\123\113\070"),_riXJpq)
+_ybbORd[948100]=function()local _vrTbrL,_IvRmmC,_JCXCHg,_rwIHVS,_FGwlPo,_HMvLhA
+local _aIubSX=303748
+while _aIubSX~=0 do
+if _aIubSX==621674 then
+local _iNJxdR = true
+_aIubSX=126691
+elseif _aIubSX==917060 then
+if _HMvLhA then
+print(__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\092\125\140\125\123\140\125\124\056\096\135\125\082"),_rwIHVS)
 
 pcall(function()
-_HJkgyY[__sdec("\112\126\109\131\082\123\123\112")](_riXJpq)
+_aLLbBZ[__sdec("\124\138\121\143\094\135\135\124")](_rwIHVS)
 end)
 end
-_XjEBpe=141971
-elseif _XjEBpe==452469 then
-_WdmyGj=_pbUqaA[_riXJpq]
-_XjEBpe=20266
-elseif _XjEBpe==20266 then
-if not _WdmyGj or _WdmyGj[__sdec("\128\123\123\120\096\133\124\113")]~=__sdec("\084\123\113")then
-_CkXnBs[394589]()
-return false
-end
-_XjEBpe=157252
-elseif _XjEBpe==272644 then
-local _sYREqh = (6736 * 3448)
-_XjEBpe=356910
-elseif _XjEBpe==778132 then
-if ("x" == "y") then local _hOwJsD = true; if _hOwJsD then local _hXlqIW = 3737 end end
-_XjEBpe=160249
-elseif _XjEBpe==308808 then
-local _memPlN = (1690 * 4179) * 2
-_XjEBpe=778132
-elseif _XjEBpe==643514 then
-_BfTRNF=_ArdRvH[__sdec("\128\123\123\120\110\109\126")][_VzouhL]
-_XjEBpe=848853
-elseif _XjEBpe==354291 then
-if not _VzouhL then
-_CkXnBs[394589]()
-return false
-end
-_XjEBpe=643514
-elseif _XjEBpe==575957 then
-_ArdRvH=_JhPvCB[__sdec("\080\109\128\109")]
-_XjEBpe=619025
-elseif _XjEBpe==141971 then
-return true
-elseif _XjEBpe==431681 then
-local _OLljrz = (4767 + 9663) * 8
-_XjEBpe=134182
-elseif _XjEBpe==160249 then
-if _UiWKpZ or not _gwDyDg or _gwDyDg[__sdec("\127\120\123\128")]~=_VzouhL then
-_gDlaep=_riXJpq
+_aIubSX=346624
+elseif _aIubSX==303748 then
+_vrTbrL=_LBoytq[__sdec("\092\121\140\121")]
+_aIubSX=126347
+elseif _aIubSX==126691 then
+if _HMvLhA or not _wQTKfc or _wQTKfc[__sdec("\139\132\135\140")]~=_IvRmmC then
+_kxZZCf=_rwIHVS
 
-_gwDyDg={
-name=_riXJpq,
-slot=_VzouhL,
-range=_WdmyGj[__sdec("\124\120\109\122\128\094\109\122\115\113")]or(2 * 4),
-plantSpeed=_WdmyGj[__sdec("\124\120\109\122\128\095\124\113\113\112")]or 0.8,
-speed=_WdmyGj[__sdec("\127\124\113\113\112")]or 0.333333
+_wQTKfc={
+name=_rwIHVS,
+slot=_IvRmmC,
+range=_FGwlPo[__sdec("\136\132\121\134\140\106\121\134\127\125")]or((8 + 9310) - 9310),
+plantSpeed=_FGwlPo[__sdec("\136\132\121\134\140\107\136\125\125\124")]or 0.8,
+speed=_FGwlPo[__sdec("\139\136\125\125\124")]or 0.333333
 }
 end
-_XjEBpe=272644
-elseif _XjEBpe==619025 then
-if not _ArdRvH or not _ArdRvH[__sdec("\128\123\123\120\110\109\126")]then
-_CkXnBs[394589]()
+_aIubSX=917060
+elseif _aIubSX==757983 then
+_IvRmmC=_vrTbrL[__sdec("\125\137\141\129\136\136\125\124")]
+_aIubSX=533335
+elseif _aIubSX==821201 then
+if not _IvRmmC then
+_ybbORd[636311]()
 return false
 end
-_XjEBpe=731406
-elseif _XjEBpe==303367 then
-_riXJpq=_BfTRNF[__sdec("\122\109\121\113")]
-_XjEBpe=452469
+_aIubSX=685342
+elseif _aIubSX==367122 then
+local _MqMYPv = (7116 * 244) * 8
+_aIubSX=0
+elseif _aIubSX==217655 then
+if type(1) == "string" then local _FiXooA = (3497 + 6676); local _ZhTfzm = _FiXooA * 2 end
+_aIubSX=621674
+elseif _aIubSX==685342 then
+_JCXCHg=_vrTbrL[__sdec("\140\135\135\132\122\121\138")][_IvRmmC]
+_aIubSX=81660
+elseif _aIubSX==346624 then
+return true
+elseif _aIubSX==321625 then
+local _OeKxzs = (6094 * 201)
+_aIubSX=163537
+elseif _aIubSX==126347 then
+if not _vrTbrL or not _vrTbrL[__sdec("\140\135\135\132\122\121\138")]then
+_ybbORd[636311]()
+return false
+end
+_aIubSX=757983
+elseif _aIubSX==163537 then
+local _JheaOE = (9676 - 6192) * 2
+_aIubSX=331841
+elseif _aIubSX==81660 then
+if not _JCXCHg or not _JCXCHg[__sdec("\134\121\133\125")]then
+_ybbORd[636311]()
+return false
+end
+_aIubSX=921739
+elseif _aIubSX==331841 then
+_FGwlPo=_UyCkpM[_rwIHVS]
+_aIubSX=964842
+elseif _aIubSX==964842 then
+if not _FGwlPo or _FGwlPo[__sdec("\140\135\135\132\108\145\136\125")]~=__sdec("\096\135\125")then
+_ybbORd[636311]()
+return false
+end
+_aIubSX=547285
+elseif _aIubSX==533335 then
+if type(1) == "string" then local _nwTPUU = (9878 + 7435); local _rRyXeZ = _nwTPUU * 2 end
+_aIubSX=821201
+elseif _aIubSX==547285 then
+_HMvLhA=_kxZZCf~=_rwIHVS
+_aIubSX=217655
+elseif _aIubSX==921739 then
+_rwIHVS=_JCXCHg[__sdec("\134\121\133\125")]
+_aIubSX=321625
 end
 end
 end
-_CkXnBs[328105]=function(_kXLRKJ)local _RNUoRv,_pKAuPQ,_jdPJdu,_XenOnM
-local _rZrcYw=479759
-while _rZrcYw~=0 do
-if _rZrcYw==974082 then
-for _iTotmZ=((1 + 1976) - 1976),#_XenOnM do
-if _HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]==_kXLRKJ then
+_ybbORd[515871]=function(_nPrUyu)local _yCoMcS,_BQZuNf,_KhTvnk,_CICxrJ
+local _mDbPeK=541849
+while _mDbPeK~=0 do
+if _mDbPeK==577833 then
+if (1 == 2) then local _RVLIkp = false; if _RVLIkp then local _FdTUfC = 4783 end end
+_mDbPeK=379153
+elseif _mDbPeK==361007 then
+_CICxrJ=_ybbORd[697543]()
+_mDbPeK=291493
+elseif _mDbPeK==438710 then
+local _tNVynO = (8123 + 1504)
+_mDbPeK=974102
+elseif _mDbPeK==974102 then
+if not _yCoMcS then
+_ybbORd[566950](__sdec("\129\124").._nPrUyu,__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\094\138\141\129\140\056\097\092\056\133\129\139\139\129\134\127\082"),_nPrUyu)
+return false
+end
+_mDbPeK=442364
+elseif _mDbPeK==875697 then
+local _zPyuhH = false
+_mDbPeK=361007
+elseif _mDbPeK==379153 then
+_mcImxZ=_yCoMcS
+_mDbPeK=449523
+elseif _mDbPeK==83624 then
+_pErTNY=_nPrUyu
+_mDbPeK=577833
+elseif _mDbPeK==946167 then
+if not _ybbORd[948100]()then
+return false
+end
+_mDbPeK=732502
+elseif _mDbPeK==906372 then
+if ("x" == "y") then for _eQyYkJ = 1, 4 do local _eAQvLw = _eQyYkJ * 7954 end end
+_mDbPeK=576932
+elseif _mDbPeK==541849 then
+if not table[__sdec("\126\129\134\124")](_vLPWMF[__sdec("\094\138\141\129\140\139")],_nPrUyu)then
+return false
+end
+_mDbPeK=474960
+elseif _mDbPeK==474960 then
+_yCoMcS=_WbGLCg[_nPrUyu]
+_mDbPeK=438710
+elseif _mDbPeK==625550 then
+if not _BQZuNf then
+_ybbORd[566950](__sdec("\140\135\135\132\122\121\138"),__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\108\135\135\132\122\121\138\056\125\138\138\135\138\082"),_KhTvnk)
+return false
+end
+_mDbPeK=875697
+elseif _mDbPeK==732502 then
+local _cUOFCc = true
+_mDbPeK=83624
+elseif _mDbPeK==291493 then
+for _RhxMeW=((1 + 2009) - 2009),#_CICxrJ do
+if _aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]==_nPrUyu then
 break
 end
 
-_HJkgyY[__sdec("\127\131\109\124\082\123\123\112")]()
+_aLLbBZ[__sdec("\139\143\121\136\094\135\135\124")]()
 end
-_rZrcYw=481082
-elseif _rZrcYw==543757 then
-if not _JhPvCB[__sdec("\116\109\127\085\128\113\121")](_kXLRKJ)then
-_CkXnBs[803878](__sdec("\117\122\130").._kXLRKJ,__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\082\126\129\117\128\044\122\123\128\044\117\122\044\117\122\130\113\122\128\123\126\133\070"),_kXLRKJ)
-return false
-end
-_rZrcYw=721637
-elseif _rZrcYw==791456 then
-if (10 % 3) == 0 then for _LZMUkJ = 1, 2 do local _MqlCNt = _LZMUkJ * 3986 end end
-_rZrcYw=310440
-elseif _rZrcYw==570942 then
-if not _CkXnBs[609517]()then
-return false
-end
-_rZrcYw=137776
-elseif _rZrcYw==481082 then
-return _HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]==_kXLRKJ
-elseif _rZrcYw==668722 then
-_RNUoRv=_VqgbTT[_kXLRKJ]
-_rZrcYw=528053
-elseif _rZrcYw==721637 then
-local _XOmzgH = (1998 * 5028) * 2
-_rZrcYw=570942
-elseif _rZrcYw==709254 then
-if not _pKAuPQ then
-_CkXnBs[803878](__sdec("\128\123\123\120\110\109\126"),__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\096\123\123\120\110\109\126\044\113\126\126\123\126\070"),_jdPJdu)
-return false
-end
-_rZrcYw=192713
-elseif _rZrcYw==572465 then
-_jDTEsW=_RNUoRv
-_rZrcYw=863037
-elseif _rZrcYw==549745 then
-local _pebSlE = (661 * 2623) * 8
-_rZrcYw=572465
-elseif _rZrcYw==137776 then
-_JCdItW=_kXLRKJ
-_rZrcYw=549745
-elseif _rZrcYw==528053 then
-if not _RNUoRv then
-_CkXnBs[803878](__sdec("\117\112").._kXLRKJ,__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\082\126\129\117\128\044\085\080\044\121\117\127\127\117\122\115\070"),_kXLRKJ)
-return false
-end
-_rZrcYw=543757
-elseif _rZrcYw==919272 then
-_pKAuPQ,_jdPJdu=pcall(function()
-_HJkgyY[__sdec("\112\126\109\131\082\123\123\112")](_gDlaep)
+_mDbPeK=906372
+elseif _mDbPeK==576932 then
+return _aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]==_nPrUyu
+elseif _mDbPeK==442364 then
+local _ZXZnQc = (1581 - 325) * 1
+_mDbPeK=724529
+elseif _mDbPeK==449523 then
+_BQZuNf,_KhTvnk=pcall(function()
+_aLLbBZ[__sdec("\124\138\121\143\094\135\135\124")](_kxZZCf)
 end)
-_rZrcYw=709254
-elseif _rZrcYw==310440 then
-local _ssXsfe = false
-_rZrcYw=974082
-elseif _rZrcYw==863037 then
-local _ttcxBJ = (4954 + 7267)
-_rZrcYw=448011
-elseif _rZrcYw==479759 then
-if not table[__sdec("\114\117\122\112")](_WsLSHv[__sdec("\082\126\129\117\128\127")],_kXLRKJ)then
+_mDbPeK=625550
+elseif _mDbPeK==724529 then
+if not _LBoytq[__sdec("\128\121\139\097\140\125\133")](_nPrUyu)then
+_ybbORd[566950](__sdec("\129\134\142").._nPrUyu,__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\094\138\141\129\140\056\134\135\140\056\129\134\056\129\134\142\125\134\140\135\138\145\082"),_nPrUyu)
 return false
 end
-_rZrcYw=668722
-elseif _rZrcYw==192713 then
-_XenOnM=_CkXnBs[505767]()
-_rZrcYw=791456
-elseif _rZrcYw==448011 then
-if (1 == 2) then local _DGgucV = true; if _DGgucV then local _Akgfgn = 6592 end end
-_rZrcYw=919272
+_mDbPeK=946167
 end
 end
 end
-_CkXnBs[265007]=function(_AlegkR)local _LqJRTo,_QcAAIe,_hcpwjf
-local _xemOtZ=573156
-while _xemOtZ~=0 do
-if _xemOtZ==329501 then
-return _QcAAIe-_hcpwjf>=_AlegkR
-elseif _xemOtZ==107781 then
-_LqJRTo=_JhPvCB[__sdec("\080\109\128\109")]
-_xemOtZ=50371
-elseif _xemOtZ==375833 then
-if not _LqJRTo then return false end
-_xemOtZ=567180
-elseif _xemOtZ==567180 then
-if (10 % 3) == 0 then local _nCHUmm = false; if _nCHUmm then local _rKYGej = 9904 end end
-_xemOtZ=503425
-elseif _xemOtZ==845563 then
-local _JWvdiS = false
-_xemOtZ=570290
-elseif _xemOtZ==570290 then
-_QcAAIe=_YXNdup[__sdec("\115\113\128\095\113\126\130\113\126\096\117\121\113")](true)
-_xemOtZ=570829
-elseif _xemOtZ==503425 then
-local _SpfWjP = true
-_xemOtZ=845563
-elseif _xemOtZ==793184 then
-local _uQcfst = false
-_xemOtZ=107781
-elseif _xemOtZ==570829 then
-_hcpwjf=_LqJRTo[__sdec("\120\109\127\128\096\123\123\120\097\127\113")]or(2 * 0)
-_xemOtZ=329501
-elseif _xemOtZ==573156 then
-if false then local _INgRkX = false; if _INgRkX then local _qFCpHP = 2125 end end
-_xemOtZ=793184
-elseif _xemOtZ==50371 then
-local _jsQUIN = false
-_xemOtZ=375833
+_ybbORd[145477]=function(_yZeSrd)local _HcOlYW,_sKUSos,_tifgUX
+local _yPRXgt=813820
+while _yPRXgt~=0 do
+if _yPRXgt==247757 then
+_sKUSos=_WvixvT[__sdec("\127\125\140\107\125\138\142\125\138\108\129\133\125")](true)
+_yPRXgt=548567
+elseif _yPRXgt==50482 then
+_tifgUX=_HcOlYW[__sdec("\132\121\139\140\108\135\135\132\109\139\125")]or(2 * 0)
+_yPRXgt=310749
+elseif _yPRXgt==736767 then
+if ("x" == "y") then local _waMECV = (4321 + 3805); local _dGWoXl = _waMECV * 2 end
+_yPRXgt=654304
+elseif _yPRXgt==654304 then
+return _sKUSos-_tifgUX>=_yZeSrd
+elseif _yPRXgt==813820 then
+local _oEZiqn = (963 - 9782) * 6
+_yPRXgt=239668
+elseif _yPRXgt==310749 then
+local _gPSEBg = false
+_yPRXgt=462790
+elseif _yPRXgt==548567 then
+local _wKABgy = (4917 + 5838)
+_yPRXgt=50482
+elseif _yPRXgt==462790 then
+local _WaPmvK = (8425 - 9145) * 6
+_yPRXgt=736767
+elseif _yPRXgt==530331 then
+if not _HcOlYW then return false end
+_yPRXgt=247757
+elseif _yPRXgt==114414 then
+if (10 % 3) == 0 then local _gEeFOt = (5389 + 2598); local _HZdPAl = _gEeFOt * 2 end
+_yPRXgt=0
+elseif _yPRXgt==239668 then
+_HcOlYW=_LBoytq[__sdec("\092\121\140\121")]
+_yPRXgt=530331
 end
 end
 end
-_CkXnBs[239117]=function()local _mnDWPb
-local _qLqISd=262193
-while _qLqISd~=0 do
-if _qLqISd==594154 then
-local _zexAwN = (3252 + 6361)
-_qLqISd=434691
-elseif _qLqISd==419940 then
-_mnDWPb=_JhPvCB[__sdec("\080\109\128\109")]
-_qLqISd=783917
-elseif _qLqISd==783917 then
-if ("x" == "y") then local _GRQwQE = (4720 + 2913); local _uZSYUs = _GRQwQE * 2 end
-_qLqISd=594154
-elseif _qLqISd==984160 then
-local _kaXEgr = (6123 + 4588)
-_qLqISd=419940
-elseif _qLqISd==588509 then
-local _QLpYpK = (4880 * 2760) * 6
-_qLqISd=0
-elseif _qLqISd==826284 then
-if _mnDWPb then
-_mnDWPb[__sdec("\120\109\127\128\096\123\123\120\097\127\113")]=_YXNdup[__sdec("\115\113\128\095\113\126\130\113\126\096\117\121\113")](true)
+_ybbORd[709990]=function()local _GNpvBG
+local _UIqyCs=416999
+while _UIqyCs~=0 do
+if _UIqyCs==826277 then
+if (10 % 3) == 0 then local _Phzgyv = false; if _Phzgyv then local _vYjMaj = 7717 end end
+_UIqyCs=740236
+elseif _UIqyCs==518004 then
+if ("x" == "y") then for _oLTcJA = 1, 3 do local _jEChIv = _oLTcJA * 4878 end end
+_UIqyCs=981807
+elseif _UIqyCs==116907 then
+local _IzIfIP = (560 + 1965) * 4
+_UIqyCs=826277
+elseif _UIqyCs==416999 then
+local _xdUkdU = (1479 + 2766) * 8
+_UIqyCs=310287
+elseif _UIqyCs==878054 then
+_GNpvBG=_LBoytq[__sdec("\092\121\140\121")]
+_UIqyCs=116907
+elseif _UIqyCs==310287 then
+local _rZzyqz = true
+_UIqyCs=878054
+elseif _UIqyCs==740236 then
+if _GNpvBG then
+_GNpvBG[__sdec("\132\121\139\140\108\135\135\132\109\139\125")]=_WvixvT[__sdec("\127\125\140\107\125\138\142\125\138\108\129\133\125")](true)
 end
-_qLqISd=588509
-elseif _qLqISd==262193 then
-local _AhbilM = (9504 - 5851) * 7
-_qLqISd=984160
-elseif _qLqISd==434691 then
-if ("x" == "y") then for _ybxzGw = 1, 5 do local _ehARAD = _ybxzGw * 6380 end end
-_qLqISd=826284
-end
-end
-end
-_CkXnBs[638755]=function(_cWjLoC)local _JrQGYF=180804
-while _JrQGYF~=0 do
-if _JrQGYF==180804 then
-local _cZzwhi = (9077 - 721)
-_JrQGYF=130310
-elseif _JrQGYF==114476 then
-local _RTCkmC = (292 * 596) * 9
-_JrQGYF=102409
-elseif _JrQGYF==410359 then
-local _HBWmzz = (8307 + 8512)
-_JrQGYF=729803
-elseif _JrQGYF==144787 then
-local _hPbVJd = (7569 + 5340) * 2
-_JrQGYF=410359
-elseif _JrQGYF==729803 then
-if (1 == 2) then for _DCNrTT = 1, 5 do local _emIfxD = _DCNrTT * 4144 end end
-_JrQGYF=114476
-elseif _JrQGYF==102409 then
-if ("x" == "y") then local _ZwDUaQ = true; if _ZwDUaQ then local _DtHDvE = 6494 end end
-_JrQGYF=0
-elseif _JrQGYF==130310 then
-if _cWjLoC[__sdec("\090\109\121\113")]==__sdec("\092\120\109\122\128\044\078\123\132")
-and _cWjLoC[__sdec("\092\109\126\113\122\128")]==_zFcJRB
-and _cWjLoC:IsA(__sdec("\089\123\112\113\120"))then
-_fJAgCt[_cWjLoC]=true
-end
-_JrQGYF=144787
+_UIqyCs=518004
+elseif _UIqyCs==981807 then
+local _clSgBS = (8641 * 3848) * 4
+_UIqyCs=0
 end
 end
 end
-_CkXnBs[343625]=function(_gWCMXA)local _XVvNFu=143404
-while _XVvNFu~=0 do
-if _XVvNFu==620627 then
-if _fJAgCt[_gWCMXA]then
-_fJAgCt[_gWCMXA]=nil
+_ybbORd[338796]=function(_jwLIFu)local _dpbGnE=513043
+while _dpbGnE~=0 do
+if _dpbGnE==282202 then
+if (10 % 3) == 0 then for _JFHyKW = 1, 5 do local _YUvymZ = _JFHyKW * 7959 end end
+_dpbGnE=51709
+elseif _dpbGnE==914014 then
+local _sEkQmT = (8548 + 323)
+_dpbGnE=282202
+elseif _dpbGnE==51709 then
+if (10 % 3) == 0 then local _hBMbwc = (8476 + 9493); local _WJuLjU = _hBMbwc * 2 end
+_dpbGnE=0
+elseif _dpbGnE==34393 then
+if _jwLIFu[__sdec("\102\121\133\125")]==__sdec("\104\132\121\134\140\056\090\135\144")
+and _jwLIFu[__sdec("\104\121\138\125\134\140")]==_gifDpt
+and _jwLIFu:IsA(__sdec("\101\135\124\125\132"))then
+_RRaQqa[_jwLIFu]=true
+end
+_dpbGnE=892293
+elseif _dpbGnE==513043 then
+local _RbLHDr = (1237 - 6503)
+_dpbGnE=739291
+elseif _dpbGnE==892293 then
+local _fwmgQJ = (1952 + 6098) * 7
+_dpbGnE=914014
+elseif _dpbGnE==739291 then
+local _QJEcWN = false
+_dpbGnE=34393
+end
+end
+end
+_ybbORd[423884]=function(_RuuMEI)local _llnYXu=77830
+while _llnYXu~=0 do
+if _llnYXu==389872 then
+local _NZKrLq = true
+_llnYXu=767593
+elseif _llnYXu==683799 then
+if (1 == 2) then local _kgzsCR = (922 + 4685); local _hYPVVf = _kgzsCR * 2 end
+_llnYXu=435956
+elseif _llnYXu==174944 then
+if _RRaQqa[_RuuMEI]then
+_RRaQqa[_RuuMEI]=nil
 
-local _kWAays=_gWCMXA:GetAttribute(__sdec("\081\122\128\117\128\133\085\080"))
+local _ijvBXW=_RuuMEI:GetAttribute(__sdec("\093\134\140\129\140\145\097\092"))
 
-if _kWAays then
-_bqKFmo[_kWAays]=nil
+if _ijvBXW then
+_awIUyR[_ijvBXW]=nil
 end
 end
-_XVvNFu=280088
-elseif _XVvNFu==495923 then
-local _ZouMMF = (3456 + 9834)
-_XVvNFu=76284
-elseif _XVvNFu==143404 then
-local _mtwhVV = true
-_XVvNFu=876115
-elseif _XVvNFu==76284 then
-local _OpOPjz = (8651 * 5984) * 7
-_XVvNFu=747823
-elseif _XVvNFu==280088 then
-if type(1) == "string" then local _XtQvdK = false; if _XtQvdK then local _tsRHoU = 8967 end end
-_XVvNFu=0
-elseif _XVvNFu==747823 then
-if (3 * 3) == 10 then for _UvGouM = 1, 3 do local _YTdPxd = _UvGouM * 9818 end end
-_XVvNFu=620627
-elseif _XVvNFu==876115 then
-local _KjxxeB = (6093 * 8960)
-_XVvNFu=495923
+_llnYXu=683799
+elseif _llnYXu==767593 then
+local _GjpRSo = (2352 - 9817) * 5
+_llnYXu=250472
+elseif _llnYXu==77830 then
+if type(1) == "string" then local _nTIiIM = true; if _nTIiIM then local _uKwJUm = 9766 end end
+_llnYXu=389872
+elseif _llnYXu==435956 then
+local _uxYasg = (7534 + 6027) * 9
+_llnYXu=0
+elseif _llnYXu==250472 then
+local _RqKocv = (9478 - 7195)
+_llnYXu=174944
 end
 end
 end
-_CkXnBs[445249]=function(_YFBptf)local _tVvzyO
-local _IyXOZl=470764
-while _IyXOZl~=0 do
-if _IyXOZl==638728 then
-local _ydQQTW = (3382 * 2077)
-_IyXOZl=119804
-elseif _IyXOZl==58428 then
-local _IOnQmM = true
-_IyXOZl=893187
-elseif _IyXOZl==177249 then
-if (10 % 3) == 0 then local _HQAnxW = (6159 + 9414); local _zNVheu = _HQAnxW * 2 end
-_IyXOZl=58428
-elseif _IyXOZl==640196 then
-if ("x" == "y") then for _OguSuf = 1, 4 do local _FBmoTF = _OguSuf * 7727 end end
-_IyXOZl=0
-elseif _IyXOZl==431441 then
-if _KklrAN[_YFBptf[__sdec("\090\109\121\113")]]then
+_ybbORd[899078]=function(_SDrlqk)local _cKpyvV
+local _ojCMpP=172114
+while _ojCMpP~=0 do
+if _ojCMpP==79728 then
+local _DQDsox = (3334 * 1154) * 2
+_ojCMpP=699785
+elseif _ojCMpP==584171 then
+local _lVlPlY = true
+_ojCMpP=135031
+elseif _ojCMpP==135031 then
+_cKpyvV=_SDrlqk:FindFirstAncestorWhichIsA(__sdec("\101\135\124\125\132"))
+_ojCMpP=79728
+elseif _ojCMpP==410602 then
+local _fgBhdd = (4606 + 1047) * 6
+_ojCMpP=314252
+elseif _ojCMpP==806846 then
+return _cKpyvV~=nil and _lNdHdM[_cKpyvV[__sdec("\102\121\133\125")]]==true
+elseif _ojCMpP==314252 then
+if false then local _GSbSnW = true; if _GSbSnW then local _xvKIfG = 742 end end
+_ojCMpP=955004
+elseif _ojCMpP==699785 then
+if false then local _rjZTnO = true; if _rjZTnO then local _XFmTzY = 9051 end end
+_ojCMpP=806846
+elseif _ojCMpP==955004 then
+local _QgcuFT = false
+_ojCMpP=0
+elseif _ojCMpP==172114 then
+if _lNdHdM[_SDrlqk[__sdec("\102\121\133\125")]]then
 return true
 end
-_IyXOZl=638728
-elseif _IyXOZl==893187 then
-local _iHPSTZ = (7972 * 8611)
-_IyXOZl=431441
-elseif _IyXOZl==936715 then
-return _tVvzyO~=nil and _KklrAN[_tVvzyO[__sdec("\090\109\121\113")]]==true
-elseif _IyXOZl==470764 then
-local _OxwQAd = (6824 + 7680)
-_IyXOZl=177249
-elseif _IyXOZl==119804 then
-_tVvzyO=_YFBptf:FindFirstAncestorWhichIsA(__sdec("\089\123\112\113\120"))
-_IyXOZl=936715
+_ojCMpP=584171
 end
 end
 end
-_CkXnBs[139062]=function(_ZCtGUF)local _TxRqeE=572858
-while _TxRqeE~=0 do
-if _TxRqeE==135408 then
-if _QAJQal[_ZCtGUF]then return end
-_TxRqeE=97670
-elseif _TxRqeE==507863 then
-if type(1) == "string" then local _xhEBQG = true; if _xhEBQG then local _EFblJY = 5670 end end
-_TxRqeE=429034
-elseif _TxRqeE==816088 then
-local _cXrEtc = true
-_TxRqeE=154552
-elseif _TxRqeE==572858 then
-local _QGAVuy = (8379 * 9622)
-_TxRqeE=816088
-elseif _TxRqeE==482436 then
-if (10 % 3) == 0 then local _MMjhaU = (3950 + 2711); local _tNDaoL = _MMjhaU * 2 end
-_TxRqeE=507863
-elseif _TxRqeE==97670 then
-local _DPhdoW = (4814 + 9163)
-_TxRqeE=482436
-elseif _TxRqeE==154552 then
-local _BCnoqM = false
-_TxRqeE=135408
-elseif _TxRqeE==429034 then
-if _ZCtGUF:IsA(__sdec("\092\098\085\122\127\128\109\122\111\113"))
-and _ZCtGUF:IsDescendantOf(workspace)
-and _CkXnBs[445249](_ZCtGUF)then
+_ybbORd[344930]=function(_DptrpV)local _YezCIN=172136
+while _YezCIN~=0 do
+if _YezCIN==332973 then
+if ("x" == "y") then for _JdMzpP = 1, 2 do local _zolRjb = _JdMzpP * 6257 end end
+_YezCIN=502503
+elseif _YezCIN==190843 then
+if _DptrpV:IsA(__sdec("\104\110\097\134\139\140\121\134\123\125"))
+and _DptrpV:IsDescendantOf(workspace)
+and _ybbORd[899078](_DptrpV)then
 
-_QAJQal[_ZCtGUF]=true
-_kWcRoi=_kWcRoi+((1 + 4493) - 4493)
+_oqiWHg[_DptrpV]=true
+_lBuPxK=_lBuPxK+((-2301) + 2302)
 end
-_TxRqeE=0
+_YezCIN=810314
+elseif _YezCIN==474615 then
+local _KdLljo = true
+_YezCIN=190843
+elseif _YezCIN==566967 then
+local _BQzkMv = true
+_YezCIN=0
+elseif _YezCIN==132282 then
+local _PDUQND = (4139 * 6882)
+_YezCIN=566967
+elseif _YezCIN==172136 then
+if _oqiWHg[_DptrpV]then return end
+_YezCIN=474615
+elseif _YezCIN==502503 then
+if (3 * 3) == 10 then local _leWwtu = (8091 + 8804); local _UVRnqz = _leWwtu * 2 end
+_YezCIN=132282
+elseif _YezCIN==810314 then
+local _rbRiAW = (2027 + 1510) * 1
+_YezCIN=332973
 end
 end
 end
-_CkXnBs[111386]=function(_GbsGhc)local _fguIPC=630487
-while _fguIPC~=0 do
-if _fguIPC==507261 then
-local _UWawna = (6568 * 658)
-_fguIPC=695748
-elseif _fguIPC==314301 then
-if false then local _pkpVLb = (5845 + 595); local _DLBSVL = _pkpVLb * 2 end
-_fguIPC=0
-elseif _fguIPC==630487 then
-if (10 % 3) == 0 then local _mrIKzG = (6976 + 1369); local _hDlicN = _mrIKzG * 2 end
-_fguIPC=736810
-elseif _fguIPC==375082 then
-if _QAJQal[_GbsGhc]then
-_QAJQal[_GbsGhc]=nil
-_kWcRoi=_kWcRoi-((-5804) + 5805)
+_ybbORd[518803]=function(_jFGoYD)local _ITBMQo=46436
+while _ITBMQo~=0 do
+if _ITBMQo==468304 then
+local _xPDlBh = (9474 - 2625) * 3
+_ITBMQo=5532
+elseif _ITBMQo==256708 then
+local _pAAYrx = (8120 * 9940)
+_ITBMQo=176944
+elseif _ITBMQo==176944 then
+local _XTzicJ = false
+_ITBMQo=801446
+elseif _ITBMQo==801446 then
+local _UdyfqS = (5313 * 5542)
+_ITBMQo=0
+elseif _ITBMQo==894043 then
+if ("x" == "y") then local _HhKayb = true; if _HhKayb then local _jDkfki = 6956 end end
+_ITBMQo=468304
+elseif _ITBMQo==5532 then
+if type(1) == "string" then local _JoEYQx = false; if _JoEYQx then local _HOfpVD = 3859 end end
+_ITBMQo=256708
+elseif _ITBMQo==46436 then
+if _oqiWHg[_jFGoYD]then
+_oqiWHg[_jFGoYD]=nil
+_lBuPxK=_lBuPxK-((1 + 9039) - 9039)
 
-local _moSqnB=_GbsGhc:GetAttribute(__sdec("\081\122\128\117\128\133\085\080"))
+local _MRelsH=_jFGoYD:GetAttribute(__sdec("\093\134\140\129\140\145\097\092"))
 
-if _moSqnB then
-_BRlyLI[_moSqnB]=nil
+if _MRelsH then
+_ftwAkO[_MRelsH]=nil
 end
 end
-_fguIPC=415298
-elseif _fguIPC==736810 then
-local _pCbMoJ = (2647 + 7161)
-_fguIPC=507261
-elseif _fguIPC==415298 then
-local _VudIcJ = (7875 * 5321) * 5
-_fguIPC=314301
-elseif _fguIPC==695748 then
-local _wrUnnb = true
-_fguIPC=375082
+_ITBMQo=894043
 end
 end
 end
-_CkXnBs[207291]=function()local _HLCzRJ
-local _NRWZxU=212665
-while _NRWZxU~=0 do
-if _NRWZxU==97079 then
-local _tMwTYY = (9940 + 9718) * 2
-_NRWZxU=528299
-elseif _NRWZxU==549298 then
-if (10 % 3) == 0 then local _WpVsDT = false; if _WpVsDT then local _iIsCWy = 6471 end end
-_NRWZxU=832744
-elseif _NRWZxU==931682 then
-local _enteLI = (2696 * 4626) * 8
-_NRWZxU=19366
-elseif _NRWZxU==444499 then
-for _iyDgpR,_geyFTu in ipairs(_oxFgpH:GetTagged(__sdec("\092\117\111\119\129\124")))do
-_CkXnBs[139062](_geyFTu)
-end
-_NRWZxU=97079
-elseif _NRWZxU==841076 then
-table[__sdec("\111\120\113\109\126")](_QAJQal)
-_NRWZxU=549298
-elseif _NRWZxU==212665 then
-table[__sdec("\111\120\113\109\126")](_fJAgCt)
-_NRWZxU=931682
-elseif _NRWZxU==832744 then
-_kWcRoi=(926 + (-926))
-_NRWZxU=444499
-elseif _NRWZxU==138239 then
-local _CEKleB = (2492 * 6374) * 8
-_NRWZxU=841076
-elseif _NRWZxU==19366 then
-for _IlzKxe,_yJbQTL in ipairs(_zFcJRB:GetDescendants())do
-_CkXnBs[638755](_yJbQTL)
-end
-_NRWZxU=138239
-elseif _NRWZxU==12935 then
-for _sCgKpf,_OgEurw in pairs(_BRlyLI)do
-if _HLCzRJ-_OgEurw[__sdec("\128\117\121\113")]>((60 + 6735) - 6735)then
-_BRlyLI[_sCgKpf]=nil
+_ybbORd[973966]=function()local _gUjEOA
+local _TvEazj=516370
+while _TvEazj~=0 do
+if _TvEazj==151944 then
+local _EBoMtM = (7697 * 5849) * 2
+_TvEazj=536656
+elseif _TvEazj==231318 then
+table[__sdec("\123\132\125\121\138")](_oqiWHg)
+_TvEazj=960958
+elseif _TvEazj==251438 then
+table[__sdec("\123\132\125\121\138")](_RRaQqa)
+_TvEazj=48736
+elseif _TvEazj==749302 then
+for _ZpcVni,_QsLmAz in pairs(_ftwAkO)do
+if _gUjEOA-_QsLmAz[__sdec("\140\129\133\125")]>(2 * 30)then
+_ftwAkO[_ZpcVni]=nil
 end
 end
-_NRWZxU=138534
-elseif _NRWZxU==19098 then
-_HLCzRJ=os[__sdec("\111\120\123\111\119")]()
-_NRWZxU=12935
-elseif _NRWZxU==528299 then
-local _UZYdCG = true
-_NRWZxU=19098
-elseif _NRWZxU==138534 then
-if (1 == 2) then local _IZgHKh = true; if _IZgHKh then local _zkxPTU = 1702 end end
-_NRWZxU=0
+_TvEazj=443627
+elseif _TvEazj==443627 then
+if (10 % 3) == 0 then local _UGZLws = false; if _UGZLws then local _DGFAUe = 3752 end end
+_TvEazj=651385
+elseif _TvEazj==48736 then
+for _ECoIbs,_ReYDyE in ipairs(_gifDpt:GetDescendants())do
+_ybbORd[338796](_ReYDyE)
 end
+_TvEazj=231318
+elseif _TvEazj==257855 then
+for _bEhjAC,_DgrJNE in ipairs(_gZBrJd:GetTagged(__sdec("\104\129\123\131\141\136")))do
+_ybbORd[344930](_DgrJNE)
 end
-end
-_CkXnBs[993003]=function(_atTvFz,_FMZiKF)local _wNsGpm
-local _qUDBgg=12783
-while _qUDBgg~=0 do
-if _qUDBgg==816349 then
-local _oWOgsE = (1790 - 7104)
-_qUDBgg=331906
-elseif _qUDBgg==153194 then
-return _wNsGpm~=nil
-and _wNsGpm[__sdec("\111\123\129\122\128")]>=((3 + 277) - 277)
-and _FMZiKF-_wNsGpm[__sdec("\128\117\121\113")]<_WsLSHv[__sdec("\084\109\126\130\113\127\128\078\109\111\119\123\114\114")]
-elseif _qUDBgg==149579 then
-local _SYeWhX = false
-_qUDBgg=816349
-elseif _qUDBgg==331906 then
-if (3 * 3) == 10 then local _CyhYDQ = (6806 + 8407); local _oeJman = _CyhYDQ * 2 end
-_qUDBgg=0
-elseif _qUDBgg==36027 then
-_wNsGpm=_BRlyLI[_atTvFz]
-_qUDBgg=318137
-elseif _qUDBgg==990966 then
-if ("x" == "y") then local _eLGPiz = false; if _eLGPiz then local _MOJvTi = 2982 end end
-_qUDBgg=153194
-elseif _qUDBgg==12783 then
-local _gYldJt = (4142 - 1643) * 3
-_qUDBgg=36027
-elseif _qUDBgg==318137 then
-local _kLNMUA = (8609 - 399) * 2
-_qUDBgg=990966
+_TvEazj=488115
+elseif _TvEazj==536656 then
+local _Ldycbz = (4229 * 8466) * 2
+_TvEazj=257855
+elseif _TvEazj==488115 then
+_gUjEOA=os[__sdec("\123\132\135\123\131")]()
+_TvEazj=188886
+elseif _TvEazj==960958 then
+_lBuPxK=(2 * 0)
+_TvEazj=151944
+elseif _TvEazj==188886 then
+if (1 == 2) then for _yMbUkH = 1, 4 do local _qdCGyi = _yMbUkH * 2654 end end
+_TvEazj=749302
+elseif _TvEazj==651385 then
+local _PkZSkH = false
+_TvEazj=0
+elseif _TvEazj==516370 then
+local _WBXbEb = (7080 + 4584) * 8
+_TvEazj=251438
 end
 end
 end
-_CkXnBs[636479]=function()local _GFpHna
-local _gIItnI=227818
-while _gIItnI~=0 do
-if _gIItnI==780877 then
-_BJzyUg=_GFpHna
-_gIItnI=583091
-elseif _gIItnI==227536 then
-local _QdooEW = false
-_gIItnI=48259
-elseif _gIItnI==156604 then
-_GFpHna=os[__sdec("\111\120\123\111\119")]()
-_gIItnI=647399
-elseif _gIItnI==19081 then
-if type(1) == "string" then local _MIMEMW = (1784 + 7379); local _SoLsJK = _MIMEMW * 2 end
-_gIItnI=227536
-elseif _gIItnI==227818 then
-if false then for _BXukKX = 1, 2 do local _GCGSje = _BXukKX * 6678 end end
-_gIItnI=156604
-elseif _gIItnI==583091 then
-local _FhDXnI = (3311 + 5070) * 5
-_gIItnI=19081
-elseif _gIItnI==129842 then
-if _GFpHna-_BJzyUg<_WsLSHv[__sdec("\094\113\127\111\109\122\085\122\128\113\126\130\109\120")]then
+_ybbORd[969595]=function(_IwtdYn,_zyqXMj)local _ixfzRz
+local _kVnNjl=292852
+while _kVnNjl~=0 do
+if _kVnNjl==416495 then
+if ("x" == "y") then local _LvynWF = false; if _LvynWF then local _icTiri = 545 end end
+_kVnNjl=0
+elseif _kVnNjl==588878 then
+local _SedQRw = false
+_kVnNjl=370343
+elseif _kVnNjl==62044 then
+local _WhMqnB = (2534 - 5499) * 3
+_kVnNjl=944744
+elseif _kVnNjl==761722 then
+local _khXonG = true
+_kVnNjl=166406
+elseif _kVnNjl==370343 then
+if false then for _tiLGRD = 1, 2 do local _VnoGTf = _tiLGRD * 941 end end
+_kVnNjl=761722
+elseif _kVnNjl==292852 then
+local _kEeFIl = (4811 * 9095) * 7
+_kVnNjl=62044
+elseif _kVnNjl==166406 then
+return _ixfzRz~=nil
+and _ixfzRz[__sdec("\123\135\141\134\140")]>=(7087 + (-7084))
+and _zyqXMj-_ixfzRz[__sdec("\140\129\133\125")]<_vLPWMF[__sdec("\096\121\138\142\125\139\140\090\121\123\131\135\126\126")]
+elseif _kVnNjl==944744 then
+_ixfzRz=_ftwAkO[_IwtdYn]
+_kVnNjl=588878
+end
+end
+end
+_ybbORd[367509]=function()local _hdPyZA
+local _FQilqL=767529
+while _FQilqL~=0 do
+if _FQilqL==774591 then
+if _hdPyZA-_BoXIco<_vLPWMF[__sdec("\106\125\139\123\121\134\097\134\140\125\138\142\121\132")]then
 return
 end
-_gIItnI=390324
-elseif _gIItnI==647399 then
-local _lsdJgf = (4903 - 1883) * 1
-_gIItnI=129842
-elseif _gIItnI==390324 then
-local _XxdxOt = (3390 + 6070)
-_gIItnI=780877
-elseif _gIItnI==48259 then
-_CkXnBs[207291]()
-_gIItnI=0
+_FQilqL=904302
+elseif _FQilqL==219351 then
+_BoXIco=_hdPyZA
+_FQilqL=326927
+elseif _FQilqL==767529 then
+local _dUmmWN = (1207 + 9590)
+_FQilqL=743662
+elseif _FQilqL==559856 then
+_ybbORd[973966]()
+_FQilqL=582277
+elseif _FQilqL==326927 then
+local _mQqCGt = false
+_FQilqL=559856
+elseif _FQilqL==904302 then
+local _yPlmzD = false
+_FQilqL=219351
+elseif _FQilqL==954869 then
+if (1 == 2) then for _PZYzUH = 1, 5 do local _EGQLAV = _PZYzUH * 8366 end end
+_FQilqL=708044
+elseif _FQilqL==708044 then
+_hdPyZA=os[__sdec("\123\132\135\123\131")]()
+_FQilqL=774591
+elseif _FQilqL==743662 then
+if (3 * 3) == 10 then for _HoCJSP = 1, 3 do local _bBaFUt = _HoCJSP * 3894 end end
+_FQilqL=954869
+elseif _FQilqL==582277 then
+local _RFPajM = (3542 - 1137)
+_FQilqL=0
 end
 end
 end
-_CkXnBs[238606](_zFcJRB[__sdec("\080\113\127\111\113\122\112\109\122\128\077\112\112\113\112")]:Connect(_CkXnBs[638755]))
-_CkXnBs[238606](_zFcJRB[__sdec("\080\113\127\111\113\122\112\109\122\128\094\113\121\123\130\117\122\115")]:Connect(_CkXnBs[343625]))
-_CkXnBs[238606](_oxFgpH:GetInstanceAddedSignal(__sdec("\092\117\111\119\129\124")):Connect(_CkXnBs[139062]))
-_CkXnBs[238606](_oxFgpH:GetInstanceRemovedSignal(__sdec("\092\117\111\119\129\124")):Connect(_CkXnBs[111386]))
-_CkXnBs[207291]()
-_BJzyUg=os[__sdec("\111\120\123\111\119")]()
-_CkXnBs[189387]=function(_DOdWzT,_ryLEWr)local _UgKfGf,_cehOFA
-local _ldcTQR=153771
-while _ldcTQR~=0 do
-if _ldcTQR==93885 then
-local _jmDFSt = (3296 - 9938) * 2
-_ldcTQR=0
-elseif _ldcTQR==299543 then
-for _racoSf in pairs(_fJAgCt)do
-if not _racoSf:FindFirstChild(__sdec("\095\113\113\112"))then
-local _MOQwDO=_racoSf:GetPivot()[__sdec("\092\123\127\117\128\117\123\122")]
-local _fXlenc=_CkXnBs[224608](_DOdWzT,_MOQwDO)
+_ybbORd[840807](_gifDpt[__sdec("\092\125\139\123\125\134\124\121\134\140\089\124\124\125\124")]:Connect(_ybbORd[338796]))
+_ybbORd[840807](_gifDpt[__sdec("\092\125\139\123\125\134\124\121\134\140\106\125\133\135\142\129\134\127")]:Connect(_ybbORd[423884]))
+_ybbORd[840807](_gZBrJd:GetInstanceAddedSignal(__sdec("\104\129\123\131\141\136")):Connect(_ybbORd[344930]))
+_ybbORd[840807](_gZBrJd:GetInstanceRemovedSignal(__sdec("\104\129\123\131\141\136")):Connect(_ybbORd[518803]))
+_ybbORd[973966]()
+_BoXIco=os[__sdec("\123\132\135\123\131")]()
+_ybbORd[353336]=function(_KILriB,_hnLAPL)local _DeSOXn,_thKilw
+local _zKUevH=85363
+while _zKUevH~=0 do
+if _zKUevH==517059 then
+local _APqVvh = (6837 + 86) * 4
+_zKUevH=108128
+elseif _zKUevH==311007 then
+if ("x" == "y") then local _GKBnqf = (7882 + 6612); local _FPaPSc = _GKBnqf * 2 end
+_zKUevH=66294
+elseif _zKUevH==364355 then
+local _RhXRjW = (3406 + 5972)
+_zKUevH=0
+elseif _zKUevH==108128 then
 
-if _fXlenc<=_ryLEWr and _fXlenc<_cehOFA
-and _racoSf:FindFirstChild(__sdec("\085\122\128\113\126\109\111\128\109\110\120\113"))then
+_zKUevH=343869
+elseif _zKUevH==56035 then
+local _jFVKru = (2603 - 6254)
+_zKUevH=341808
+elseif _zKUevH==66294 then
+for _oltrej in pairs(_RRaQqa)do
+if not _oltrej:FindFirstChild(__sdec("\107\125\125\124"))then
+local _LoduMb=_oltrej:GetPivot()[__sdec("\104\135\139\129\140\129\135\134")]
+local _FcAoWc=_ybbORd[144162](_KILriB,_LoduMb)
 
-local _AiypTI=_racoSf:GetAttribute(__sdec("\081\122\128\117\128\133\085\080"))
+if _FcAoWc<=_hnLAPL and _FcAoWc<_thKilw
+and _oltrej:FindFirstChild(__sdec("\097\134\140\125\138\121\123\140\121\122\132\125"))then
 
-if _AiypTI and not _rSTxHF[_AiypTI]
-and(_racoSf[__sdec("\092\126\117\121\109\126\133\092\109\126\128")]
-or _racoSf:FindFirstChildWhichIsA(__sdec("\078\109\127\113\092\109\126\128")))then
+local _eMcDJg=_oltrej:GetAttribute(__sdec("\093\134\140\129\140\145\097\092"))
 
-_UgKfGf={
-model=_racoSf,
-entityID=_AiypTI,
-position=_MOQwDO
+if _eMcDJg and not _DFCjCh[_eMcDJg]
+and(_oltrej[__sdec("\104\138\129\133\121\138\145\104\121\138\140")]
+or _oltrej:FindFirstChildWhichIsA(__sdec("\090\121\139\125\104\121\138\140")))then
+
+_DeSOXn={
+model=_oltrej,
+entityID=_eMcDJg,
+position=_LoduMb
 }
 
-_cehOFA=_fXlenc
+_thKilw=_FcAoWc
 end
 end
 end
 end
-_ldcTQR=956618
-elseif _ldcTQR==617074 then
-_cehOFA=math[__sdec("\116\129\115\113")]
-_ldcTQR=896377
-elseif _ldcTQR==329637 then
-local _udGeQW = false
-_ldcTQR=93885
-elseif _ldcTQR==416141 then
+_zKUevH=56035
+elseif _zKUevH==85363 then
+local _TCXUVp = (4556 * 645)
+_zKUevH=517059
+elseif _zKUevH==341808 then
+if ("x" == "y") then for _WdVVPY = 1, 5 do local _QMnNSH = _WdVVPY * 2292 end end
+_zKUevH=378086
+elseif _zKUevH==343869 then
+_thKilw=math[__sdec("\128\141\127\125")]
+_zKUevH=311007
+elseif _zKUevH==378086 then
+return _DeSOXn
+end
+end
+end
+_ybbORd[153100]=function(_eTbmNk,_pNuQrF,_MzKEIB)local _XDkbzK,_EkQWzD
+local _mojfEz=556254
+while _mojfEz~=0 do
+if _mojfEz==643571 then
+local _DZyoeh = false
+_mojfEz=119336
+elseif _mojfEz==556254 then
+if (3 * 3) == 10 then local _kukyrw = (2406 + 5945); local _rHOpXY = _kukyrw * 2 end
+_mojfEz=566797
+elseif _mojfEz==744165 then
+for _SjRflv in pairs(_oqiWHg)do
+local _WeGFTG=_SjRflv:GetPivot()[__sdec("\104\135\139\129\140\129\135\134")]
+local _iFklsy=_ybbORd[144162](_eTbmNk,_WeGFTG)
 
-_ldcTQR=617074
-elseif _ldcTQR==896377 then
-local _RSHRrJ = (8523 * 1435)
-_ldcTQR=958498
-elseif _ldcTQR==45194 then
-if ("x" == "y") then local _iMWoRO = (3822 + 2773); local _DhfFdN = _iMWoRO * 2 end
-_ldcTQR=329637
-elseif _ldcTQR==956618 then
-return _UgKfGf
-elseif _ldcTQR==958498 then
-if (1 == 2) then for _ijZvON = 1, 3 do local _KjoZKb = _ijZvON * 5 end end
-_ldcTQR=299543
-elseif _ldcTQR==153771 then
-local _fRkynE = (6621 - 6461)
-_ldcTQR=416141
-end
-end
-end
-_CkXnBs[757856]=function(_pUHuEO,_ddVqoC,_wWodPy)local _MgGpyg,_SwtfpD
-local _zOPdSx=566583
-while _zOPdSx~=0 do
-if _zOPdSx==433383 then
-local _YnbJmF = (5100 - 614)
-_zOPdSx=415403
-elseif _zOPdSx==566583 then
+if _iFklsy<=_pNuQrF and _iFklsy<_EkQWzD then
+local _ujEsbS=_SjRflv:GetAttribute(__sdec("\093\134\140\129\140\145\097\092"))
 
-_zOPdSx=503602
-elseif _zOPdSx==503602 then
-if type(1) == "string" then local _slCbzh = (9561 + 693); local _EmnxFj = _slCbzh * 2 end
-_zOPdSx=575263
-elseif _zOPdSx==672052 then
-_SwtfpD=math[__sdec("\116\129\115\113")]
-_zOPdSx=433383
-elseif _zOPdSx==415403 then
-for _UuAMCw in pairs(_QAJQal)do
-local _VfDxpR=_UuAMCw:GetPivot()[__sdec("\092\123\127\117\128\117\123\122")]
-local _rjogMD=_CkXnBs[224608](_pUHuEO,_VfDxpR)
+if _ujEsbS
+and _SjRflv:HasTag(__sdec("\104\129\123\131\141\136"))
+and not _ybbORd[969595](_ujEsbS,_MzKEIB)then
 
-if _rjogMD<=_ddVqoC and _rjogMD<_SwtfpD then
-local _QHYYRs=_UuAMCw:GetAttribute(__sdec("\081\122\128\117\128\133\085\080"))
-
-if _QHYYRs
-and _UuAMCw:HasTag(__sdec("\092\117\111\119\129\124"))
-and not _CkXnBs[993003](_QHYYRs,_wWodPy)then
-
-_MgGpyg={
-model=_UuAMCw,
-entityID=_QHYYRs,
-position=_VfDxpR
+_XDkbzK={
+model=_SjRflv,
+entityID=_ujEsbS,
+position=_WeGFTG
 }
 
-_SwtfpD=_rjogMD
+_EkQWzD=_iFklsy
 end
 end
 end
-_zOPdSx=490349
-elseif _zOPdSx==144061 then
-local _FCWCRW = (2636 * 1529)
-_zOPdSx=0
-elseif _zOPdSx==490349 then
-return _MgGpyg
-elseif _zOPdSx==350995 then
-local _THJGpd = (753 + 6683)
-_zOPdSx=672052
-elseif _zOPdSx==575263 then
-local _bSwzYG = (315 * 8084)
-_zOPdSx=848435
-elseif _zOPdSx==848435 then
-if type(1) == "string" then local _aXZIDj = false; if _aXZIDj then local _EFctoV = 2968 end end
-_zOPdSx=350995
+_mojfEz=643571
+elseif _mojfEz==119336 then
+if (1 == 2) then local _BcYAXQ = false; if _BcYAXQ then local _TkViCA = 253 end end
+_mojfEz=980667
+elseif _mojfEz==980667 then
+return _XDkbzK
+elseif _mojfEz==678580 then
+_EkQWzD=math[__sdec("\128\141\127\125")]
+_mojfEz=347627
+elseif _mojfEz==736390 then
+local _Xdbqtn = true
+_mojfEz=678580
+elseif _mojfEz==163141 then
+local _idDONb = (8132 * 5381) * 1
+_mojfEz=0
+elseif _mojfEz==347627 then
+local _vZmsol = true
+_mojfEz=744165
+elseif _mojfEz==566797 then
+
+_mojfEz=736390
 end
 end
 end
-_CkXnBs[580117]=function(_XCZxpd)local _dKHgCm,_SUsvEm,_njvlif,_WZhNPH,_SaslNd,_FxcXuH,_YBZeQG,_OHeqhR
-local _eUMkIP=701217
-while _eUMkIP~=0 do
-if _eUMkIP==912274 then
-if _HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]~=_JCdItW then
+_ybbORd[856426]=function(_mWAJyz)local _BgrAHV,_heYXgH,_KsZRwF,_OGpPZK,_BTXDxa,_frQbyt,_rnIaAG,_rqASQK
+local _hhAsMn=347010
+while _hhAsMn~=0 do
+if _hhAsMn==657660 then
+_plwGFk=_BTXDxa
+_hhAsMn=474754
+elseif _hhAsMn==20877 then
+if type(1) == "string" then local _AWlvfl = true; if _AWlvfl then local _JONGeN = 3981 end end
+_hhAsMn=0
+elseif _hhAsMn==667202 then
+_OGpPZK=math[__sdec("\133\129\134")]((5 * 5),_wQTKfc[__sdec("\138\121\134\127\125")])
+_hhAsMn=331880
+elseif _hhAsMn==855382 then
+if _BTXDxa-_plwGFk<_EDFpFa then
 return
 end
-_eUMkIP=684305
-elseif _eUMkIP==700135 then
-if not _njvlif then return end
-_eUMkIP=814531
-elseif _eUMkIP==457364 then
-local _xOtJJx = (6178 + 2831) * 8
-_eUMkIP=225126
-elseif _eUMkIP==359634 then
-if _SaslNd-_FxcXuH<_WsLSHv[__sdec("\092\120\109\122\128\094\113\128\126\133")]then
+_hhAsMn=961889
+elseif _hhAsMn==691088 then
+_ybbORd[709990]()
+_hhAsMn=20877
+elseif _hhAsMn==289006 then
+if _aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]~=_pErTNY then
 return
 end
-_eUMkIP=95819
-elseif _eUMkIP==136306 then
-_FxcXuH=_bqKFmo[_XCZxpd[__sdec("\113\122\128\117\128\133\085\080")]]or((0 + 154) - 154)
-_eUMkIP=359634
-elseif _eUMkIP==225126 then
-if _SaslNd-_hwgwlw<_JgzCqz then
+_hhAsMn=49143
+elseif _hhAsMn==347010 then
+if not _dpkEwn or not _wQTKfc then
 return
 end
-_eUMkIP=136306
-elseif _eUMkIP==40000 then
-if _CkXnBs[224608](_njvlif[__sdec("\092\123\127\117\128\117\123\122")],_XCZxpd[__sdec("\124\123\127\117\128\117\123\122")])>_WZhNPH*_WZhNPH then
+_hhAsMn=289006
+elseif _hhAsMn==238235 then
+_BTXDxa=os[__sdec("\123\132\135\123\131")]()
+_hhAsMn=855382
+elseif _hhAsMn==823840 then
+local _BweuSB = (109 - 6656)
+_hhAsMn=581055
+elseif _hhAsMn==49143 then
+_BgrAHV,_heYXgH,_KsZRwF=_ybbORd[705806]()
+_hhAsMn=653940
+elseif _hhAsMn==747671 then
+if _BTXDxa-_frQbyt<_vLPWMF[__sdec("\104\132\121\134\140\106\125\140\138\145")]then
 return
 end
-_eUMkIP=46288
-elseif _eUMkIP==594080 then
-_bqKFmo[_XCZxpd[__sdec("\113\122\128\117\128\133\085\080")]]=_SaslNd
-_eUMkIP=790661
-elseif _eUMkIP==814531 then
-if (1 == 2) then local _OIhNUv = (1258 + 8743); local _TqASpS = _OIhNUv * 2 end
-_eUMkIP=386221
-elseif _eUMkIP==320342 then
-if not _YBZeQG then
-_CkXnBs[803878](__sdec("\124\120\109\122\128"),__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\092\120\109\122\128\044\113\126\126\123\126\070"),_OHeqhR)
+_hhAsMn=823840
+elseif _hhAsMn==961889 then
+_frQbyt=_awIUyR[_mWAJyz[__sdec("\125\134\140\129\140\145\097\092")]]or(6456 + (-6456))
+_hhAsMn=488701
+elseif _hhAsMn==804470 then
+if (1 == 2) then for _yTJJaN = 1, 2 do local _qXqGNF = _yTJJaN * 5959 end end
+_hhAsMn=657660
+elseif _hhAsMn==488701 then
+local _vbJeHt = (7559 + 7668)
+_hhAsMn=115146
+elseif _hhAsMn==418275 then
+if _ybbORd[144162](_KsZRwF[__sdec("\104\135\139\129\140\129\135\134")],_mWAJyz[__sdec("\136\135\139\129\140\129\135\134")])>_OGpPZK*_OGpPZK then
 return
 end
-_eUMkIP=746453
-elseif _eUMkIP==360431 then
-_WZhNPH=math[__sdec("\121\117\122")](((25 + 9262) - 9262),_gwDyDg[__sdec("\126\109\122\115\113")])
-_eUMkIP=40000
-elseif _eUMkIP==95819 then
-_YBZeQG,_OHeqhR=pcall(function()
-_tHekIQ[__sdec("\085\122\128\113\126\109\111\128\095\128\126\129\111\128\129\126\113")][__sdec("\127\113\122\112")]({
-entityID=_XCZxpd[__sdec("\113\122\128\117\128\133\085\080")],
-itemID=_jDTEsW
+_hhAsMn=238235
+elseif _hhAsMn==653940 then
+if not _KsZRwF then return end
+_hhAsMn=667202
+elseif _hhAsMn==581055 then
+_rnIaAG,_rqASQK=pcall(function()
+_MAuvNP[__sdec("\097\134\140\125\138\121\123\140\107\140\138\141\123\140\141\138\125")][__sdec("\139\125\134\124")]({
+entityID=_mWAJyz[__sdec("\125\134\140\129\140\145\097\092")],
+itemID=_mcImxZ
 })
 end)
-_eUMkIP=634971
-elseif _eUMkIP==746453 then
-_hwgwlw=_SaslNd
-_eUMkIP=594080
-elseif _eUMkIP==634971 then
-if type(1) == "string" then local _YFiRCX = (8427 + 7); local _XAxruG = _YFiRCX * 2 end
-_eUMkIP=320342
-elseif _eUMkIP==386221 then
-local _NuRJuZ = (2351 - 7725) * 4
-_eUMkIP=360431
-elseif _eUMkIP==46288 then
-_SaslNd=os[__sdec("\111\120\123\111\119")]()
-_eUMkIP=457364
-elseif _eUMkIP==701217 then
-if not _QwDcvE or not _gwDyDg then
+_hhAsMn=932131
+elseif _hhAsMn==932131 then
+if not _rnIaAG then
+_ybbORd[566950](__sdec("\136\132\121\134\140"),__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\104\132\121\134\140\056\125\138\138\135\138\082"),_rqASQK)
 return
 end
-_eUMkIP=236833
-elseif _eUMkIP==684305 then
-_dKHgCm,_SUsvEm,_njvlif=_CkXnBs[136973]()
-_eUMkIP=700135
-elseif _eUMkIP==551838 then
-local _dRIzhD = (4360 + 4919) * 5
-_eUMkIP=0
-elseif _eUMkIP==236833 then
-local _oNPYII = (343 - 7746) * 3
-_eUMkIP=912274
-elseif _eUMkIP==790661 then
-_CkXnBs[239117]()
-_eUMkIP=551838
+_hhAsMn=804470
+elseif _hhAsMn==331880 then
+local _jEQagy = (4394 - 1718) * 9
+_hhAsMn=418275
+elseif _hhAsMn==115146 then
+local _OQQHRx = (691 - 2537) * 7
+_hhAsMn=747671
+elseif _hhAsMn==474754 then
+_awIUyR[_mWAJyz[__sdec("\125\134\140\129\140\145\097\092")]]=_BTXDxa
+_hhAsMn=691088
 end
 end
 end
-_CkXnBs[783632]=function()local _blQhvW,_tDbAXn,_LTeiiW,_LSsvYn,_WHibRc
-local _ZcGSFf=818564
-while _ZcGSFf~=0 do
-if _ZcGSFf==596492 then
-if not _LTeiiW then return end
-_ZcGSFf=158229
-elseif _ZcGSFf==158229 then
-_LSsvYn=math[__sdec("\121\117\122")](((25 + 4211) - 4211),_gwDyDg[__sdec("\126\109\122\115\113")])
-_ZcGSFf=794108
-elseif _ZcGSFf==472315 then
-if (10 % 3) == 0 then local _VCGohH = (6987 + 2840); local _toPdcx = _VCGohH * 2 end
-_ZcGSFf=792518
-elseif _ZcGSFf==768776 then
-local _oPoZzO = (4931 * 8900)
-_ZcGSFf=63234
-elseif _ZcGSFf==868734 then
-_WHibRc=_CkXnBs[189387](_LTeiiW[__sdec("\092\123\127\117\128\117\123\122")],_LSsvYn*_LSsvYn)
-_ZcGSFf=100421
-elseif _ZcGSFf==37755 then
-if os[__sdec("\111\120\123\111\119")]()-_hwgwlw<_JgzCqz then
+_ybbORd[834814]=function()local _ZewNPo,_HmRotG,_egcyTk,_oMhSmq,_NKlsFs
+local _yNLYyB=99720
+while _yNLYyB~=0 do
+if _yNLYyB==210215 then
+if (10 % 3) == 0 then local _tsFMWH = (4443 + 3899); local _VaVUHD = _tsFMWH * 2 end
+_yNLYyB=120234
+elseif _yNLYyB==467804 then
+local _FLASRG = false
+_yNLYyB=965014
+elseif _yNLYyB==241366 then
+if not _egcyTk then return end
+_yNLYyB=898327
+elseif _yNLYyB==2044 then
+local _MxKPWo = (2693 - 4082)
+_yNLYyB=735495
+elseif _yNLYyB==574114 then
+if _aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]~=_pErTNY then
 return
 end
-_ZcGSFf=472315
-elseif _ZcGSFf==63234 then
-if _HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]~=_JCdItW then
+_yNLYyB=467804
+elseif _yNLYyB==235946 then
+if _NKlsFs then
+_ybbORd[856426](_NKlsFs)
+end
+_yNLYyB=0
+elseif _yNLYyB==898327 then
+_oMhSmq=math[__sdec("\133\129\134")]((5 * 5),_wQTKfc[__sdec("\138\121\134\127\125")])
+_yNLYyB=2044
+elseif _yNLYyB==965014 then
+if os[__sdec("\123\132\135\123\131")]()-_plwGFk<_EDFpFa then
 return
 end
-_ZcGSFf=37755
-elseif _ZcGSFf==100421 then
-if (1 == 2) then for _WEcjpy = 1, 2 do local _BjdZtL = _WEcjpy * 8445 end end
-_ZcGSFf=87993
-elseif _ZcGSFf==794108 then
-local _kzelAl = true
-_ZcGSFf=868734
-elseif _ZcGSFf==163299 then
-local _Usowek = false
-_ZcGSFf=0
-elseif _ZcGSFf==343156 then
-_blQhvW,_tDbAXn,_LTeiiW=_CkXnBs[136973]()
-_ZcGSFf=596492
-elseif _ZcGSFf==87993 then
-if _WHibRc then
-_CkXnBs[580117](_WHibRc)
-end
-_ZcGSFf=163299
-elseif _ZcGSFf==792518 then
-local _OsbTps = true
-_ZcGSFf=343156
-elseif _ZcGSFf==818564 then
-if not _QwDcvE or not _gwDyDg then
+_yNLYyB=814731
+elseif _yNLYyB==120234 then
+local _yJZTos = true
+_yNLYyB=574114
+elseif _yNLYyB==99720 then
+if (10 % 3) == 0 then for _zXGFWW = 1, 4 do local _RodZyf = _zXGFWW * 2901 end end
+_yNLYyB=140055
+elseif _yNLYyB==399741 then
+_NKlsFs=_ybbORd[353336](_egcyTk[__sdec("\104\135\139\129\140\129\135\134")],_oMhSmq*_oMhSmq)
+_yNLYyB=235946
+elseif _yNLYyB==140055 then
+if not _dpkEwn or not _wQTKfc then
 return
 end
-_ZcGSFf=768776
+_yNLYyB=210215
+elseif _yNLYyB==814731 then
+_ZewNPo,_HmRotG,_egcyTk=_ybbORd[705806]()
+_yNLYyB=241366
+elseif _yNLYyB==735495 then
+local _GZsomV = (4010 * 8709)
+_yNLYyB=399741
 end
 end
 end
-_CkXnBs[787474]=function()local _QPXbQg,_zsjtPP,_MOnJVn,_GivqGK,_pFmTNa,_pwKTfF,_TgmMXA
-local _HzCCCP=307205
-while _HzCCCP~=0 do
-if _HzCCCP==556923 then
-_pFmTNa=_MOnJVn[__sdec("\092\123\127\117\128\117\123\122")]
-_HzCCCP=472775
-elseif _HzCCCP==472775 then
-_pwKTfF=_WsLSHv[__sdec("\084\109\126\130\113\127\128\094\109\122\115\113")]*_WsLSHv[__sdec("\084\109\126\130\113\127\128\094\109\122\115\113")]
-_HzCCCP=774779
-elseif _HzCCCP==774779 then
-_TgmMXA=(2 * 0)
-_HzCCCP=826048
-elseif _HzCCCP==680484 then
-local _KylZMY = (5213 + 5050) * 3
-_HzCCCP=294307
-elseif _HzCCCP==535015 then
-if not _MOnJVn then return end
-_HzCCCP=680484
-elseif _HzCCCP==85323 then
-if ("x" == "y") then local _uxZXbc = (7164 + 8364); local _nkkeod = _uxZXbc * 2 end
-_HzCCCP=588382
-elseif _HzCCCP==294307 then
-_GivqGK=os[__sdec("\111\120\123\111\119")]()
-_HzCCCP=246937
-elseif _HzCCCP==195067 then
-local _DVWLbZ = false
-_HzCCCP=228880
-elseif _HzCCCP==246937 then
-if (10 % 3) == 0 then local _OXzumH = (5645 + 4964); local _NDHOGr = _OXzumH * 2 end
-_HzCCCP=195067
-elseif _HzCCCP==307205 then
-if not _PTgneM then
-return
-end
-_HzCCCP=85323
-elseif _HzCCCP==562042 then
-local _UZWXFS = (5859 * 1019)
-_HzCCCP=556923
-elseif _HzCCCP==588382 then
-_QPXbQg,_zsjtPP,_MOnJVn=_CkXnBs[136973]()
-_HzCCCP=535015
-elseif _HzCCCP==228880 then
-local _QRNqfk = true
-_HzCCCP=562042
-elseif _HzCCCP==826048 then
-for _UlUSSg in pairs(_QAJQal)do
-if _TgmMXA>=_WsLSHv[__sdec("\089\109\132\084\109\126\130\113\127\128\092\113\126\096\117\111\119")]then
+_ybbORd[676375]=function()local _pOqdJY,_BTRfba,_NkdfnM,_LoPGVU,_lzfipZ,_QwajJz,_WsAxbt
+local _bwvcTZ=75222
+while _bwvcTZ~=0 do
+if _bwvcTZ==922074 then
+for _WlUXyv in pairs(_oqiWHg)do
+if _WsAxbt>=_vLPWMF[__sdec("\101\121\144\096\121\138\142\125\139\140\104\125\138\108\129\123\131")]then
 break
 end
 
-local _aKInku=_UlUSSg:GetPivot()[__sdec("\092\123\127\117\128\117\123\122")]
+local _gOOHIg=_WlUXyv:GetPivot()[__sdec("\104\135\139\129\140\129\135\134")]
 
-if _CkXnBs[224608](_pFmTNa,_aKInku)<=_pwKTfF then
-local _dupFOz=_UlUSSg:GetAttribute(__sdec("\081\122\128\117\128\133\085\080"))
+if _ybbORd[144162](_lzfipZ,_gOOHIg)<=_QwajJz then
+local _uydHfi=_WlUXyv:GetAttribute(__sdec("\093\134\140\129\140\145\097\092"))
 
-if _dupFOz and _UlUSSg:HasTag(__sdec("\092\117\111\119\129\124"))then
-local _alAqoj=_BRlyLI[_dupFOz]
+if _uydHfi and _WlUXyv:HasTag(__sdec("\104\129\123\131\141\136"))then
+local _GMIMhk=_ftwAkO[_uydHfi]
 
-local _zsUwdS=(2 * 0)
+local _jMEhSM=((0 + 2805) - 2805)
 
-if _alAqoj and _GivqGK-_alAqoj[__sdec("\128\117\121\113")]<(7916 + (-7886))then
-_zsUwdS=_alAqoj[__sdec("\111\123\129\122\128")]
+if _GMIMhk and _LoPGVU-_GMIMhk[__sdec("\140\129\133\125")]<(2734 + (-2704))then
+_jMEhSM=_GMIMhk[__sdec("\123\135\141\134\140")]
 end
 
-local _KBJRDd=_zsUwdS>=(3 * 1)
-and _WsLSHv[__sdec("\084\109\126\130\113\127\128\078\109\111\119\123\114\114")]
-or _WsLSHv[__sdec("\084\109\126\130\113\127\128\094\113\128\126\133")]
+local _UNatji=_jMEhSM>=((3 + 5878) - 5878)
+and _vLPWMF[__sdec("\096\121\138\142\125\139\140\090\121\123\131\135\126\126")]
+or _vLPWMF[__sdec("\096\121\138\142\125\139\140\106\125\140\138\145")]
 
-if not _alAqoj or _GivqGK-_alAqoj[__sdec("\128\117\121\113")]>=_KBJRDd then
-local _lpkBIY,_TAXlRW=pcall(function()
-_tHekIQ[__sdec("\092\117\111\119\129\124")][__sdec("\127\113\122\112")](_dupFOz)
+if not _GMIMhk or _LoPGVU-_GMIMhk[__sdec("\140\129\133\125")]>=_UNatji then
+local _HFhuUF,_ZdfqNL=pcall(function()
+_MAuvNP[__sdec("\104\129\123\131\141\136")][__sdec("\139\125\134\124")](_uydHfi)
 end)
 
-if not _lpkBIY then
-_CkXnBs[803878](__sdec("\116\109\126\130\113\127\128"),__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\084\109\126\130\113\127\128\044\113\126\126\123\126\070"),_TAXlRW)
+if not _HFhuUF then
+_ybbORd[566950](__sdec("\128\121\138\142\125\139\140"),__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\096\121\138\142\125\139\140\056\125\138\138\135\138\082"),_ZdfqNL)
 return
 end
 
-_BRlyLI[_dupFOz]={
-time=_GivqGK,
-count=_zsUwdS+((1 + 9027) - 9027)
+_ftwAkO[_uydHfi]={
+time=_LoPGVU,
+count=_jMEhSM+((1 + 5345) - 5345)
 }
 
-_TgmMXA=_TgmMXA+((1 + 9874) - 9874)
+_WsAxbt=_WsAxbt+((1 + 9318) - 9318)
 end
 end
 end
 end
-_HzCCCP=0
-end
-end
-end
-_CkXnBs[169167]=function()local _wQDqUD=244099
-while _wQDqUD~=0 do
-if _wQDqUD==659463 then
-local _ZYTfqW = (1926 + 4482)
-_wQDqUD=919473
-elseif _wQDqUD==908042 then
-local _XasaNo = (7143 * 5932) * 6
-_wQDqUD=0
-elseif _wQDqUD==919473 then
-_nYAehe=false
-_wQDqUD=288402
-elseif _wQDqUD==823561 then
-if _xWaImZ then
-_xWaImZ:Cancel()
-_xWaImZ=nil
-end
-_wQDqUD=908042
-elseif _wQDqUD==526230 then
-if (10 % 3) == 0 then local _QNFkwM = false; if _QNFkwM then local _VYTWMl = 2695 end end
-_wQDqUD=537161
-elseif _wQDqUD==288402 then
-local _CMRWap = (8745 - 6245)
-_wQDqUD=823561
-elseif _wQDqUD==244099 then
-if (10 % 3) == 0 then local _YalffR = true; if _YalffR then local _DIEVpD = 2277 end end
-_wQDqUD=526230
-elseif _wQDqUD==537161 then
-local _tzwERZ = (497 - 7046)
-_wQDqUD=659463
-end
-end
-end
-_CkXnBs[526080]=function(_mrxoPH)local _RjtoeV
-local _hgbusZ=615078
-while _hgbusZ~=0 do
-if _hgbusZ==585582 then
-if (10 % 3) == 0 then local _nnztwR = (5415 + 3200); local _hLXcap = _nnztwR * 2 end
-_hgbusZ=0
-elseif _hgbusZ==660744 then
-local _GtkllP = (9783 * 8925) * 1
-_hgbusZ=659264
-elseif _hgbusZ==659264 then
-local _FydxDb = (8892 * 4299) * 9
-_hgbusZ=343140
-elseif _hgbusZ==674492 then
-local _iXTqQZ = (9582 * 9271) * 4
-_hgbusZ=563171
-elseif _hgbusZ==563171 then
-local _ZEtsEi = (1088 - 4362)
-_hgbusZ=273399
-elseif _hgbusZ==562727 then
-if _BYCvCv and _BYCvCv[__sdec("\117\112")]==_mrxoPH[__sdec("\113\122\128\117\128\133\085\080")]then
-_BYCvCv[__sdec("\124\123\127\117\128\117\123\122")]=_mrxoPH[__sdec("\124\123\127\117\128\117\123\122")]
+_bwvcTZ=126500
+elseif _bwvcTZ==954519 then
+if not _NkdfnM then return end
+_bwvcTZ=631077
+elseif _bwvcTZ==617993 then
+local _DRgQqd = false
+_bwvcTZ=399598
+elseif _bwvcTZ==404816 then
+_LoPGVU=os[__sdec("\123\132\135\123\131")]()
+_bwvcTZ=617993
+elseif _bwvcTZ==399598 then
+if type(1) == "string" then local _Yauyaz = true; if _Yauyaz then local _eIJCoo = 3308 end end
+_bwvcTZ=552104
+elseif _bwvcTZ==942227 then
+_QwajJz=_vLPWMF[__sdec("\096\121\138\142\125\139\140\106\121\134\127\125")]*_vLPWMF[__sdec("\096\121\138\142\125\139\140\106\121\134\127\125")]
+_bwvcTZ=622705
+elseif _bwvcTZ==282613 then
+if not _TJVKRY then
 return
 end
-_hgbusZ=660744
-elseif _hgbusZ==273399 then
-if (10 % 3) == 0 then for _AdBnRf = 1, 3 do local _KNdwsT = _AdBnRf * 7417 end end
-_hgbusZ=562727
-elseif _hgbusZ==615078 then
-_RjtoeV=os[__sdec("\111\120\123\111\119")]()
-_hgbusZ=674492
-elseif _hgbusZ==343140 then
-_BYCvCv={
-id=_mrxoPH[__sdec("\113\122\128\117\128\133\085\080")],
-position=_mrxoPH[__sdec("\124\123\127\117\128\117\123\122")],
-bestDist=math[__sdec("\116\129\115\113")],
-lastProgress=_RjtoeV,
-lastTick=_RjtoeV
+_bwvcTZ=857164
+elseif _bwvcTZ==126500 then
+local _omIcdo = true
+_bwvcTZ=0
+elseif _bwvcTZ==75222 then
+local _RMFwHi = true
+_bwvcTZ=282613
+elseif _bwvcTZ==552104 then
+_lzfipZ=_NkdfnM[__sdec("\104\135\139\129\140\129\135\134")]
+_bwvcTZ=942227
+elseif _bwvcTZ==857164 then
+_pOqdJY,_BTRfba,_NkdfnM=_ybbORd[705806]()
+_bwvcTZ=954519
+elseif _bwvcTZ==622705 then
+_WsAxbt=(2 * 0)
+_bwvcTZ=922074
+elseif _bwvcTZ==611347 then
+if (1 == 2) then local _dkaJyO = false; if _dkaJyO then local _EYuVaX = 8756 end end
+_bwvcTZ=404816
+elseif _bwvcTZ==631077 then
+local _uwPsMO = (2443 * 7697) * 4
+_bwvcTZ=611347
+end
+end
+end
+_ybbORd[551690]=function()local _TcZhvE=890113
+while _TcZhvE~=0 do
+if _TcZhvE==941210 then
+if _xZBmPj then
+_xZBmPj:Cancel()
+_xZBmPj=nil
+end
+_TcZhvE=437681
+elseif _TcZhvE==334226 then
+local _yBFRih = (1443 * 3244) * 3
+_TcZhvE=941210
+elseif _TcZhvE==437681 then
+if ("x" == "y") then local _OQydXT = (2329 + 6252); local _CpQmly = _OQydXT * 2 end
+_TcZhvE=0
+elseif _TcZhvE==674215 then
+local _nZmlJJ = (626 - 1345) * 3
+_TcZhvE=334226
+elseif _TcZhvE==832266 then
+local _tryhuj = (5951 * 9265)
+_TcZhvE=361288
+elseif _TcZhvE==247166 then
+_tquYFB=false
+_TcZhvE=832266
+elseif _TcZhvE==361288 then
+if (1 == 2) then local _TaIDeT = true; if _TaIDeT then local _CQZpoF = 2383 end end
+_TcZhvE=674215
+elseif _TcZhvE==890113 then
+local _hnCjMP = (796 + 5299) * 8
+_TcZhvE=247166
+end
+end
+end
+_ybbORd[106906]=function(_VLLjvW)local _WWTjeZ
+local _XaVwqP=299073
+while _XaVwqP~=0 do
+if _XaVwqP==17308 then
+local _qEnFaW = (8805 - 4222) * 1
+_XaVwqP=911100
+elseif _XaVwqP==172977 then
+if (1 == 2) then local _vKRRzd = (3601 + 1659); local _VMGeqC = _vKRRzd * 2 end
+_XaVwqP=77145
+elseif _XaVwqP==911100 then
+if (1 == 2) then local _wZPRQF = true; if _wZPRQF then local _bzyAqn = 1278 end end
+_XaVwqP=808760
+elseif _XaVwqP==299073 then
+local _JptfhN = true
+_XaVwqP=172977
+elseif _XaVwqP==77145 then
+_WWTjeZ=os[__sdec("\123\132\135\123\131")]()
+_XaVwqP=129517
+elseif _XaVwqP==624095 then
+local _iZHgos = (5343 + 7694) * 4
+_XaVwqP=69681
+elseif _XaVwqP==129517 then
+if _gicQKI and _gicQKI[__sdec("\129\124")]==_VLLjvW[__sdec("\125\134\140\129\140\145\097\092")]then
+_gicQKI[__sdec("\136\135\139\129\140\129\135\134")]=_VLLjvW[__sdec("\136\135\139\129\140\129\135\134")]
+return
+end
+_XaVwqP=17308
+elseif _XaVwqP==69681 then
+local _YeTeLK = (8800 - 3137) * 4
+_XaVwqP=0
+elseif _XaVwqP==808760 then
+_gicQKI={
+id=_VLLjvW[__sdec("\125\134\140\129\140\145\097\092")],
+position=_VLLjvW[__sdec("\136\135\139\129\140\129\135\134")],
+bestDist=math[__sdec("\128\141\127\125")],
+lastProgress=_WWTjeZ,
+lastTick=_WWTjeZ
 }
-_hgbusZ=585582
+_XaVwqP=624095
 end
 end
 end
-_CkXnBs[640405]=function(_KRJAHq)local _aHpmwi,_nrwOoe,_ydZMRc,_mDLUYw,_fzGPrM,_NJWMFj
-local _xjQTbC=742915
-while _xjQTbC~=0 do
-if _xjQTbC==564312 then
-local _CbYfZP = (4095 * 9802) * 9
-_xjQTbC=765854
-elseif _xjQTbC==220367 then
-print(__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\079\123\129\120\112\122\051\128\044\126\113\109\111\116\044\109\044\092\120\109\122\128\044\078\123\132\056\044\110\120\109\111\119\120\117\127\128\113\112\044\117\128\044\109\122\112\044\121\123\130\117\122\115\044\123\122"))
-_xjQTbC=197567
-elseif _xjQTbC==172856 then
-_CkXnBs[169167]()
-_xjQTbC=49426
-elseif _xjQTbC==175377 then
-_fzGPrM=os[__sdec("\111\120\123\111\119")]()
-_xjQTbC=553833
-elseif _xjQTbC==855918 then
-if _fzGPrM-_aHpmwi[__sdec("\120\109\127\128\092\126\123\115\126\113\127\127")]<_WsLSHv[__sdec("\078\123\132\094\113\109\111\116\096\117\121\113\123\129\128")]then
+_ybbORd[664343]=function(_YgvicJ)local _mAgNyD,_AQhDGy,_FJEsJr,_jOvwpV,_FrzZqK,_KbIqVF
+local _xJFeqF=132024
+while _xJFeqF~=0 do
+if _xJFeqF==475214 then
+if (10 % 3) == 0 then local _PBgpQD = true; if _PBgpQD then local _bdCVRp = 5813 end end
+_xJFeqF=881869
+elseif _xJFeqF==933340 then
+_DFCjCh[_mAgNyD[__sdec("\129\124")]]=true
+_xJFeqF=600458
+elseif _xJFeqF==132024 then
+_mAgNyD=_gicQKI
+_xJFeqF=209145
+elseif _xJFeqF==613602 then
+local _MUBRjg = (2950 - 4997) * 7
+_xJFeqF=322650
+elseif _xJFeqF==285678 then
+print(__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\091\135\141\132\124\134\063\140\056\138\125\121\123\128\056\121\056\104\132\121\134\140\056\090\135\144\068\056\122\132\121\123\131\132\129\139\140\125\124\056\129\140\056\121\134\124\056\133\135\142\129\134\127\056\135\134"))
+_xJFeqF=0
+elseif _xJFeqF==881869 then
+local _sPEmMa = true
+_xJFeqF=872431
+elseif _xJFeqF==111845 then
+_FrzZqK=os[__sdec("\123\132\135\123\131")]()
+_xJFeqF=424729
+elseif _xJFeqF==362675 then
+if _KbIqVF<_mAgNyD[__sdec("\122\125\139\140\092\129\139\140")]-0.75 then
+_mAgNyD[__sdec("\122\125\139\140\092\129\139\140")]=_KbIqVF
+_mAgNyD[__sdec("\132\121\139\140\104\138\135\127\138\125\139\139")]=_FrzZqK
 return
 end
-_xjQTbC=88713
-elseif _xjQTbC==369310 then
-if (1 == 2) then local _OYdIVc = false; if _OYdIVc then local _nLANQi = 5900 end end
-_xjQTbC=414929
-elseif _xjQTbC==339498 then
-local _QRCQoV = (2033 - 135) * 1
-_xjQTbC=432622
-elseif _xjQTbC==900832 then
-if _NJWMFj<_aHpmwi[__sdec("\110\113\127\128\080\117\127\128")]-0.75 then
-_aHpmwi[__sdec("\110\113\127\128\080\117\127\128")]=_NJWMFj
-_aHpmwi[__sdec("\120\109\127\128\092\126\123\115\126\113\127\127")]=_fzGPrM
+_xJFeqF=613602
+elseif _xJFeqF==872431 then
+_JiLBuc=((0 + 9127) - 9127)
+_xJFeqF=956416
+elseif _xJFeqF==956416 then
+if false then local _QUJZlp = (2448 + 486); local _cGTnpZ = _QUJZlp * 2 end
+_xJFeqF=285678
+elseif _xJFeqF==391971 then
+_mAgNyD[__sdec("\132\121\139\140\108\129\123\131")]=_FrzZqK
+_xJFeqF=762941
+elseif _xJFeqF==322650 then
+if _FrzZqK-_mAgNyD[__sdec("\132\121\139\140\104\138\135\127\138\125\139\139")]<_vLPWMF[__sdec("\090\135\144\106\125\121\123\128\108\129\133\125\135\141\140")]then
 return
 end
-_xjQTbC=855918
-elseif _xjQTbC==197739 then
-_nrwOoe,_ydZMRc,_mDLUYw=_CkXnBs[136973]()
-_xjQTbC=450419
-elseif _xjQTbC==164159 then
-_BYCvCv=nil
-_xjQTbC=172856
-elseif _xjQTbC==197567 then
-local _mtYlEz = (867 - 1212)
-_xjQTbC=0
-elseif _xjQTbC==450419 then
-if not _mDLUYw then return end
-_xjQTbC=175377
-elseif _xjQTbC==414929 then
-if not _QwDcvE or not _KRJAHq then
-_BYCvCv=nil
+_xJFeqF=933340
+elseif _xJFeqF==209145 then
+if not _mAgNyD then return end
+_xJFeqF=323075
+elseif _xJFeqF==509953 then
+if not _jOvwpV then return end
+_xJFeqF=111845
+elseif _xJFeqF==762941 then
+_KbIqVF=(_jOvwpV[__sdec("\104\135\139\129\140\129\135\134")]-_mAgNyD[__sdec("\136\135\139\129\140\129\135\134")])[__sdec("\101\121\127\134\129\140\141\124\125")]
+_xJFeqF=362675
+elseif _xJFeqF==323075 then
+local _CCnTTm = false
+_xJFeqF=112957
+elseif _xJFeqF==424729 then
+local _SnDKNa = false
+_xJFeqF=417484
+elseif _xJFeqF==417484 then
+if _FrzZqK-_mAgNyD[__sdec("\132\121\139\140\108\129\123\131")]>1.5 then
+_mAgNyD[__sdec("\122\125\139\140\092\129\139\140")]=math[__sdec("\128\141\127\125")]
+_mAgNyD[__sdec("\132\121\139\140\104\138\135\127\138\125\139\139")]=_FrzZqK
+end
+_xJFeqF=391971
+elseif _xJFeqF==112957 then
+if not _dpkEwn or not _YgvicJ then
+_gicQKI=nil
 return
 end
-_xjQTbC=462627
-elseif _xjQTbC==553833 then
-if _fzGPrM-_aHpmwi[__sdec("\120\109\127\128\096\117\111\119")]>1.5 then
-_aHpmwi[__sdec("\110\113\127\128\080\117\127\128")]=math[__sdec("\116\129\115\113")]
-_aHpmwi[__sdec("\120\109\127\128\092\126\123\115\126\113\127\127")]=_fzGPrM
-end
-_xjQTbC=339498
-elseif _xjQTbC==432622 then
-_aHpmwi[__sdec("\120\109\127\128\096\117\111\119")]=_fzGPrM
-_xjQTbC=611015
-elseif _xjQTbC==909008 then
-local _dwgpKP = (2720 * 558) * 2
-_xjQTbC=220367
-elseif _xjQTbC==462627 then
-if false then local _WKdjJA = false; if _WKdjJA then local _BWzGDI = 808 end end
-_xjQTbC=197739
-elseif _xjQTbC==765854 then
-if not _aHpmwi then return end
-_xjQTbC=369310
-elseif _xjQTbC==88713 then
-_rSTxHF[_aHpmwi[__sdec("\117\112")]]=true
-_xjQTbC=164159
-elseif _xjQTbC==49426 then
-_kPQjve=(1487 + (-1487))
-_xjQTbC=909008
-elseif _xjQTbC==611015 then
-_NJWMFj=(_mDLUYw[__sdec("\092\123\127\117\128\117\123\122")]-_aHpmwi[__sdec("\124\123\127\117\128\117\123\122")])[__sdec("\089\109\115\122\117\128\129\112\113")]
-_xjQTbC=900832
-elseif _xjQTbC==742915 then
-_aHpmwi=_BYCvCv
-_xjQTbC=564312
+_xJFeqF=170122
+elseif _xJFeqF==316068 then
+_ybbORd[551690]()
+_xJFeqF=475214
+elseif _xJFeqF==600458 then
+_gicQKI=nil
+_xJFeqF=316068
+elseif _xJFeqF==170122 then
+_AQhDGy,_FJEsJr,_jOvwpV=_ybbORd[705806]()
+_xJFeqF=509953
 end
 end
 end
-_CkXnBs[626933]=function(_WAVdcD,_UKZRNs)local _YUSAwr,_mRbZHM,_jauKIO,_WTTcSb,_GOhNea,_PxoLun,_XHSRhG,_KqGGBG,_oohqzA,_NXEIFT,_WQjFRz,_jEDkDe,_GTndbi
-local _EVyBza=707007
-while _EVyBza~=0 do
-if _EVyBza==778345 then
-_XHSRhG=Vector3[__sdec("\122\113\131")](
-_WAVdcD[__sdec("\124\123\127\117\128\117\123\122")][__sdec("\100")]+_GOhNea[__sdec("\100")]*_PxoLun,
-_WAVdcD[__sdec("\124\123\127\117\128\117\123\122")][__sdec("\101")]+_mRbZHM[__sdec("\084\117\124\084\113\117\115\116\128")]
-+_jauKIO[__sdec("\095\117\134\113")][__sdec("\101")]/(2 * 1)
-+_WsLSHv[__sdec("\084\113\117\115\116\128\091\114\114\127\113\128")],
-_WAVdcD[__sdec("\124\123\127\117\128\117\123\122")][__sdec("\102")]+_GOhNea[__sdec("\102")]*_PxoLun
+_ybbORd[752174]=function(_wdbzki,_gxTABt)local _QHSCkN,_uRiVxM,_ukjRNx,_CYWjcH,_eFTIiW,_uEYvKS,_McSFNZ,_JrkRra,_jpFeuU,_aKwApk,_WHybsv,_kFySTh,_czKsDh
+local _AaAlwY=808414
+while _AaAlwY~=0 do
+if _AaAlwY==770870 then
+if _JrkRra<(2 * 1)then return end
+_AaAlwY=410017
+elseif _AaAlwY==504163 then
+_xZBmPj=_kFySTh
+_AaAlwY=601894
+elseif _AaAlwY==176695 then
+_McSFNZ=Vector3[__sdec("\134\125\143")](
+_wdbzki[__sdec("\136\135\139\129\140\129\135\134")][__sdec("\112")]+_eFTIiW[__sdec("\112")]*_uEYvKS,
+_wdbzki[__sdec("\136\135\139\129\140\129\135\134")][__sdec("\113")]+_uRiVxM[__sdec("\096\129\136\096\125\129\127\128\140")]
++_ukjRNx[__sdec("\107\129\146\125")][__sdec("\113")]/(2 * 1)
++_vLPWMF[__sdec("\096\125\129\127\128\140\103\126\126\139\125\140")],
+_wdbzki[__sdec("\136\135\139\129\140\129\135\134")][__sdec("\114")]+_eFTIiW[__sdec("\114")]*_uEYvKS
 )
-_EVyBza=127216
-elseif _EVyBza==254194 then
-if (1 == 2) then local _UdJLPN = (6984 + 6453); local _ffTupc = _UdJLPN * 2 end
-_EVyBza=349025
-elseif _EVyBza==127216 then
-_KqGGBG=(_XHSRhG-_jauKIO[__sdec("\092\123\127\117\128\117\123\122")])[__sdec("\089\109\115\122\117\128\129\112\113")]
-_EVyBza=177294
-elseif _EVyBza==813422 then
-_YUSAwr,_mRbZHM,_jauKIO=_CkXnBs[136973]()
-_EVyBza=254194
-elseif _EVyBza==921903 then
-_WQjFRz=math[__sdec("\121\109\132")](
-_KqGGBG/_fWlAwK,
+_AaAlwY=954315
+elseif _AaAlwY==941756 then
+if _eFTIiW[__sdec("\101\121\127\134\129\140\141\124\125")]<0.1 then
+_eFTIiW=Vector3[__sdec("\134\125\143")]((3444 + (-3443)),((-5613) + 5613),(4714 + (-4714)))
+end
+_AaAlwY=196207
+elseif _AaAlwY==808414 then
+if not _NRiyNz then return end
+_AaAlwY=545497
+elseif _AaAlwY==798624 then
+_kFySTh=_RBSqon:Create(
+_ukjRNx,
+TweenInfo[__sdec("\134\125\143")](_WHybsv,Enum[__sdec("\093\121\139\129\134\127\107\140\145\132\125")][__sdec("\100\129\134\125\121\138")]),
+{
+CFrame=_aKwApk
+}
+)
+_AaAlwY=504163
+elseif _AaAlwY==609579 then
+_aKwApk=CFrame[__sdec("\134\125\143")](_McSFNZ)*_jpFeuU
+_AaAlwY=79392
+elseif _AaAlwY==410017 then
+_ybbORd[551690]()
+_AaAlwY=848923
+elseif _AaAlwY==233331 then
+local _WToyAX = (237 + 9431)
+_AaAlwY=204742
+elseif _AaAlwY==760535 then
+if type(1) == "string" then local _ubsCzA = true; if _ubsCzA then local _CNRsjc = 8483 end end
+_AaAlwY=0
+elseif _AaAlwY==954315 then
+_JrkRra=(_McSFNZ-_ukjRNx[__sdec("\104\135\139\129\140\129\135\134")])[__sdec("\101\121\127\134\129\140\141\124\125")]
+_AaAlwY=387415
+elseif _AaAlwY==144723 then
+if _gxTABt==__sdec("\104\132\121\134\140\056\090\135\144")then
+_uEYvKS=math[__sdec("\133\121\144")]((4455 + (-4452)),_wQTKfc[__sdec("\138\121\134\127\125")]*0.55)
+else
+_uEYvKS=(3 * 1)
+end
+_AaAlwY=176695
+elseif _AaAlwY==387415 then
+if _gxTABt==__sdec("\104\132\121\134\140\056\090\135\144")then
+_ybbORd[106906](_wdbzki)
+end
+_AaAlwY=770870
+elseif _AaAlwY==888251 then
+
+_AaAlwY=144723
+elseif _AaAlwY==204742 then
+_czKsDh=_kFySTh[__sdec("\091\135\133\136\132\125\140\125\124")]:Connect(function()
+_czKsDh:Disconnect()
+
+if _xZBmPj==_kFySTh then
+_xZBmPj=nil
+end
+end)
+_AaAlwY=500106
+elseif _AaAlwY==601894 then
+
+_AaAlwY=233331
+elseif _AaAlwY==196207 then
+_eFTIiW=_eFTIiW[__sdec("\109\134\129\140")]
+_AaAlwY=999349
+elseif _AaAlwY==561988 then
+_eFTIiW=Vector3[__sdec("\134\125\143")](
+_CYWjcH[__sdec("\112")],
+((0 + 3020) - 3020),
+_CYWjcH[__sdec("\114")]
+)
+_AaAlwY=941756
+elseif _AaAlwY==296840 then
+local _xPcFdq = false
+_AaAlwY=888251
+elseif _AaAlwY==500106 then
+_kFySTh:Play()
+_AaAlwY=760535
+elseif _AaAlwY==999349 then
+local _sfYmNn = true
+_AaAlwY=296840
+elseif _AaAlwY==115494 then
+if type(1) == "string" then for _kwSGfe = 1, 3 do local _xciKZn = _kwSGfe * 9436 end end
+_AaAlwY=561988
+elseif _AaAlwY==545497 then
+_QHSCkN,_uRiVxM,_ukjRNx=_ybbORd[705806]()
+_AaAlwY=554213
+elseif _AaAlwY==848923 then
+local _xahDfC = false
+_AaAlwY=539066
+elseif _AaAlwY==79392 then
+_WHybsv=math[__sdec("\133\121\144")](
+_JrkRra/_ACshEL,
 0.05
 )
-_EVyBza=104418
-elseif _EVyBza==810827 then
-_oohqzA=_jauKIO[__sdec("\079\082\126\109\121\113")][__sdec("\094\123\128\109\128\117\123\122")]
-_EVyBza=988558
-elseif _EVyBza==788190 then
-local _gdzylU = true
-_EVyBza=83307
-elseif _EVyBza==349025 then
-local _TvfDRu = (4463 * 4307)
-_EVyBza=813107
-elseif _EVyBza==144829 then
-if _UKZRNs==__sdec("\092\120\109\122\128\044\078\123\132")then
-_PxoLun=math[__sdec("\121\109\132")](((-2479) + 2482),_gwDyDg[__sdec("\126\109\122\115\113")]*0.55)
-else
-_PxoLun=(3 * 1)
-end
-_EVyBza=778345
-elseif _EVyBza==600869 then
-local _XvSFqN = true
-_EVyBza=125572
-elseif _EVyBza==309657 then
-if _GOhNea[__sdec("\089\109\115\122\117\128\129\112\113")]<0.1 then
-_GOhNea=Vector3[__sdec("\122\113\131")](((1 + 2132) - 2132),((0 + 9549) - 9549),((0 + 4790) - 4790))
-end
-_EVyBza=788190
-elseif _EVyBza==685483 then
-_GOhNea=Vector3[__sdec("\122\113\131")](
-_WTTcSb[__sdec("\100")],
-(2 * 0),
-_WTTcSb[__sdec("\102")]
-)
-_EVyBza=309657
-elseif _EVyBza==104418 then
-local _GTeUPM = (3116 + 1923)
-_EVyBza=746774
-elseif _EVyBza==707007 then
-if not _XsfoAh then return end
-_EVyBza=813422
-elseif _EVyBza==597266 then
-
-_EVyBza=144829
-elseif _EVyBza==971577 then
-_WTTcSb=_jauKIO[__sdec("\092\123\127\117\128\117\123\122")]-_WAVdcD[__sdec("\124\123\127\117\128\117\123\122")]
-_EVyBza=685483
-elseif _EVyBza==149984 then
-if _KqGGBG<(5374 + (-5372))then return end
-_EVyBza=600869
-elseif _EVyBza==746774 then
-_jEDkDe=_VGOuHF:Create(
-_jauKIO,
-TweenInfo[__sdec("\122\113\131")](_WQjFRz,Enum[__sdec("\081\109\127\117\122\115\095\128\133\120\113")][__sdec("\088\117\122\113\109\126")]),
-{
-CFrame=_NXEIFT
-}
-)
-_EVyBza=528437
-elseif _EVyBza==177294 then
-if _UKZRNs==__sdec("\092\120\109\122\128\044\078\123\132")then
-_CkXnBs[526080](_WAVdcD)
-end
-_EVyBza=765979
-elseif _EVyBza==83307 then
-_GOhNea=_GOhNea[__sdec("\097\122\117\128")]
-_EVyBza=597266
-elseif _EVyBza==765979 then
-if ("x" == "y") then for _SCjZMF = 1, 4 do local _HBXcmQ = _SCjZMF * 683 end end
-_EVyBza=149984
-elseif _EVyBza==917043 then
-_GTndbi=_jEDkDe[__sdec("\079\123\121\124\120\113\128\113\112")]:Connect(function()
-_GTndbi:Disconnect()
-
-if _xWaImZ==_jEDkDe then
-_xWaImZ=nil
-end
-end)
-_EVyBza=174289
-elseif _EVyBza==125572 then
-_CkXnBs[169167]()
-_EVyBza=810827
-elseif _EVyBza==988558 then
-_NXEIFT=CFrame[__sdec("\122\113\131")](_XHSRhG)*_oohqzA
-_EVyBza=921903
-elseif _EVyBza==528437 then
-_xWaImZ=_jEDkDe
-_EVyBza=982047
-elseif _EVyBza==174289 then
-_jEDkDe:Play()
-_EVyBza=0
-elseif _EVyBza==813107 then
-if not _jauKIO or not _gwDyDg then return end
-_EVyBza=971577
-elseif _EVyBza==982047 then
-
-_EVyBza=917043
+_AaAlwY=798624
+elseif _AaAlwY==554213 then
+if not _ukjRNx or not _wQTKfc then return end
+_AaAlwY=549031
+elseif _AaAlwY==549031 then
+_CYWjcH=_ukjRNx[__sdec("\104\135\139\129\140\129\135\134")]-_wdbzki[__sdec("\136\135\139\129\140\129\135\134")]
+_AaAlwY=115494
+elseif _AaAlwY==539066 then
+_jpFeuU=_ukjRNx[__sdec("\091\094\138\121\133\125")][__sdec("\106\135\140\121\140\129\135\134")]
+_AaAlwY=609579
 end
 end
 end
-_CkXnBs[703514]=function(_DGPiIQ)local _jJrdaX,_dLqLwP,_nKalXS,_rBLCqE,_qAHjHV,_IxXWuh,_soyYEw,_AXfVuE,_bKrszY,_cdSBpg,_EqfzhM,_JUNMCX,_KKYnCq,_UWNicN,_OKsBfu,_XtvqvE
-local _IQDMdg=781543
-while _IQDMdg~=0 do
-if _IQDMdg==832579 then
-_nKalXS,_rBLCqE,_qAHjHV=_CkXnBs[136973]()
-_IQDMdg=99418
-elseif _IQDMdg==518604 then
-if not _qAHjHV then return end
-_IQDMdg=106989
-elseif _IQDMdg==99418 then
-local _HLBmlp = (1464 - 9064)
-_IQDMdg=518604
-elseif _IQDMdg==696992 then
-if _zkNbNX==__sdec("\092\120\109\122\128\044\078\123\132\113\127")then
-_cdSBpg,_EqfzhM=_AXfVuE,__sdec("\092\120\109\122\128\044\078\123\132")
-_JUNMCX,_KKYnCq=_bKrszY,__sdec("\092\120\109\122\128")
-else
-_cdSBpg,_EqfzhM=_bKrszY,__sdec("\092\120\109\122\128")
-_JUNMCX,_KKYnCq=_AXfVuE,__sdec("\092\120\109\122\128\044\078\123\132")
-end
-_IQDMdg=373121
-elseif _IQDMdg==373121 then
-_UWNicN=_cdSBpg()
-_IQDMdg=324307
-elseif _IQDMdg==500278 then
-_CkXnBs[640405](_DGPiIQ)
-_IQDMdg=850221
-elseif _IQDMdg==858545 then
-if _dLqLwP-_kPQjve<_FbZXTf then
+_ybbORd[445950]=function(_RTjKOM)local _XBNgZS,_EMHOvY,_DhuybA,_nOpwnk,_PFCISV,_lOvYzS,_ahqIGQ,_JTiGkz,_lsiPaF,_LMVfWd,_uvbroA,_MqnNPa,_yKLkEA,_IsLJxr,_guXQVV,_XbBBab
+local _otapWW=937187
+while _otapWW~=0 do
+if _otapWW==965286 then
+if _XBNgZS and not _tquYFB then
 return
 end
-_IQDMdg=767019
-elseif _IQDMdg==917870 then
-if _UWNicN then
-_CkXnBs[626933](_UWNicN,_OKsBfu)
-_nYAehe=_XtvqvE
+_otapWW=797577
+elseif _otapWW==790058 then
+local _vIQGcH = (7537 + 1215) * 7
+_otapWW=910776
+elseif _otapWW==858209 then
+if ("x" == "y") then local _GpwFVl = false; if _GpwFVl then local _jWXHkk = 6815 end end
+_otapWW=113560
+elseif _otapWW==297761 then
+_IsLJxr=_LMVfWd()
+_otapWW=658581
+elseif _otapWW==689612 then
+local _jUVFWC = (2347 * 4912) * 1
+_otapWW=871522
+elseif _otapWW==820510 then
+_JiLBuc=_EMHOvY
+_otapWW=858209
+elseif _otapWW==406176 then
+if _IsLJxr then
+_ybbORd[752174](_IsLJxr,_guXQVV)
+_tquYFB=_XbBBab
 
-if _OKsBfu~=__sdec("\092\120\109\122\128\044\078\123\132")then
-_BYCvCv=nil
+if _guXQVV~=__sdec("\104\132\121\134\140\056\090\135\144")then
+_gicQKI=nil
 end
 else
-_CkXnBs[169167]()
-_BYCvCv=nil
+_ybbORd[551690]()
+_gicQKI=nil
 end
-_IQDMdg=0
-elseif _IQDMdg==949589 then
-_dLqLwP=os[__sdec("\111\120\123\111\119")]()
-_IQDMdg=79432
-elseif _IQDMdg==106989 then
-_IxXWuh=_qAHjHV[__sdec("\092\123\127\117\128\117\123\122")]
-_IQDMdg=803834
-elseif _IQDMdg==527864 then
-if _jJrdaX and not _UWNicN then
+_otapWW=0
+elseif _otapWW==518662 then
+local _BbEKDT = (8272 - 7128) * 1
+_otapWW=297761
+elseif _otapWW==937187 then
+if not _NRiyNz then
+_ybbORd[551690]()
+_gicQKI=nil
 return
 end
-_IQDMdg=917870
-elseif _IQDMdg==904104 then
-local _bOQwOZ = (9007 * 6268) * 9
-_IQDMdg=527864
-elseif _IQDMdg==982057 then
-_bKrszY=function()
-if _PTgneM then
-return _CkXnBs[757856](_IxXWuh,_soyYEw,_dLqLwP)
+_otapWW=573083
+elseif _otapWW==797577 then
+_EMHOvY=os[__sdec("\123\132\135\123\131")]()
+_otapWW=823650
+elseif _otapWW==658581 then
+_guXQVV=_uvbroA
+_otapWW=588620
+elseif _otapWW==778169 then
+_lOvYzS=_PFCISV[__sdec("\104\135\139\129\140\129\135\134")]
+_otapWW=655498
+elseif _otapWW==910776 then
+_ybbORd[664343](_RTjKOM)
+_otapWW=677758
+elseif _otapWW==39771 then
+if not _PFCISV then return end
+_otapWW=778169
+elseif _otapWW==41150 then
+if _xxYZYj==__sdec("\104\132\121\134\140\056\090\135\144\125\139")then
+_LMVfWd,_uvbroA=_JTiGkz,__sdec("\104\132\121\134\140\056\090\135\144")
+_MqnNPa,_yKLkEA=_lsiPaF,__sdec("\104\132\121\134\140")
+else
+_LMVfWd,_uvbroA=_lsiPaF,__sdec("\104\132\121\134\140")
+_MqnNPa,_yKLkEA=_JTiGkz,__sdec("\104\132\121\134\140\056\090\135\144")
 end
+_otapWW=518662
+elseif _otapWW==871522 then
+local _VlcZTS = (886 + 1402)
+_otapWW=820510
+elseif _otapWW==655498 then
+_ahqIGQ=_ZXMkXO*_ZXMkXO
+_otapWW=671672
+elseif _otapWW==769469 then
+if not _IsLJxr and not _XBNgZS and _vLPWMF[__sdec("\094\121\132\132\122\121\123\131\108\135\103\140\128\125\138\108\121\138\127\125\140")]then
+_IsLJxr=_MqnNPa()
+_guXQVV=_yKLkEA
+_XbBBab=_IsLJxr~=nil
 end
-_IQDMdg=761492
-elseif _IQDMdg==886639 then
-_soyYEw=_BHZFsd*_BHZFsd
-_IQDMdg=266641
-elseif _IQDMdg==682272 then
-if (1 == 2) then for _uqOCuI = 1, 4 do local _ewLczy = _uqOCuI * 1016 end end
-_IQDMdg=949589
-elseif _IQDMdg==495182 then
-if _jJrdaX and not _nYAehe then
-return
-end
-_IQDMdg=682272
-elseif _IQDMdg==324307 then
-_OKsBfu=_EqfzhM
-_IQDMdg=536807
-elseif _IQDMdg==850221 then
-_jJrdaX=_xWaImZ~=nil
-and _xWaImZ[__sdec("\092\120\109\133\110\109\111\119\095\128\109\128\113")]==Enum[__sdec("\092\120\109\133\110\109\111\119\095\128\109\128\113")][__sdec("\092\120\109\133\117\122\115")]
-_IQDMdg=495182
-elseif _IQDMdg==266641 then
-_AXfVuE=function()
-if _QwDcvE and _DGPiIQ then
-return _CkXnBs[189387](_IxXWuh,_soyYEw)
-end
-end
-_IQDMdg=982057
-elseif _IQDMdg==803834 then
-local _vIGigt = (7734 - 1202) * 8
-_IQDMdg=886639
-elseif _IQDMdg==767019 then
-_kPQjve=_dLqLwP
-_IQDMdg=832579
-elseif _IQDMdg==972343 then
-if (1 == 2) then for _rcPGic = 1, 4 do local _KOaeUX = _rcPGic * 9118 end end
-_IQDMdg=858545
-elseif _IQDMdg==761492 then
+_otapWW=674834
+elseif _otapWW==93108 then
 
-_IQDMdg=696992
-elseif _IQDMdg==781543 then
-if not _XsfoAh then
-_CkXnBs[169167]()
-_BYCvCv=nil
+_otapWW=41150
+elseif _otapWW==688679 then
+_lsiPaF=function()
+if _TJVKRY then
+return _ybbORd[153100](_lOvYzS,_ahqIGQ,_EMHOvY)
+end
+end
+_otapWW=93108
+elseif _otapWW==671672 then
+_JTiGkz=function()
+if _dpkEwn and _RTjKOM then
+return _ybbORd[353336](_lOvYzS,_ahqIGQ)
+end
+end
+_otapWW=688679
+elseif _otapWW==588620 then
+_XbBBab=false
+_otapWW=769469
+elseif _otapWW==573083 then
+if (3 * 3) == 10 then local _hjgTEA = true; if _hjgTEA then local _pdLTxp = 9485 end end
+_otapWW=790058
+elseif _otapWW==674834 then
+if _XBNgZS and not _IsLJxr then
 return
 end
-_IQDMdg=500278
-elseif _IQDMdg==528578 then
-if not _UWNicN and not _jJrdaX and _WsLSHv[__sdec("\082\109\120\120\110\109\111\119\096\123\091\128\116\113\126\096\109\126\115\113\128")]then
-_UWNicN=_JUNMCX()
-_OKsBfu=_KKYnCq
-_XtvqvE=_UWNicN~=nil
+_otapWW=406176
+elseif _otapWW==677758 then
+_XBNgZS=_xZBmPj~=nil
+and _xZBmPj[__sdec("\104\132\121\145\122\121\123\131\107\140\121\140\125")]==Enum[__sdec("\104\132\121\145\122\121\123\131\107\140\121\140\125")][__sdec("\104\132\121\145\129\134\127")]
+_otapWW=965286
+elseif _otapWW==823650 then
+if _EMHOvY-_JiLBuc<_ESClMt then
+return
 end
-_IQDMdg=904104
-elseif _IQDMdg==536807 then
-_XtvqvE=false
-_IQDMdg=528578
-elseif _IQDMdg==79432 then
-local _fDiJcB = (4826 + 2290) * 8
-_IQDMdg=972343
-end
+_otapWW=689612
+elseif _otapWW==113560 then
+_DhuybA,_nOpwnk,_PFCISV=_ybbORd[705806]()
+_otapWW=39771
 end
 end
-local _VqIQQR=_zUfVET:FindFirstChild(__sdec("\092\126\123\118\113\111\128\064\062"))
-if _VqIQQR then
-_VqIQQR:Destroy()
 end
-local _gtSFZf=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((320 + 9368) - 9368),(2 * 322))
-local _YcckBD=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((8533 + (-8213)),((74 + 538) - 538))
-local _XAaVZl=Instance[__sdec("\122\113\131")](__sdec("\095\111\126\113\113\122\083\129\117"))
-_XAaVZl[__sdec("\090\109\121\113")]=__sdec("\092\126\123\118\113\111\128\064\062")
-_XAaVZl[__sdec("\094\113\127\113\128\091\122\095\124\109\131\122")]=false
-_XAaVZl[__sdec("\102\085\122\112\113\132\078\113\116\109\130\117\123\126")]=Enum[__sdec("\102\085\122\112\113\132\078\113\116\109\130\117\123\126")][__sdec("\095\117\110\120\117\122\115")]
-_XAaVZl[__sdec("\092\109\126\113\122\128")]=_zUfVET
-local _pcUaPY=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_pcUaPY[__sdec("\090\109\121\113")]=__sdec("\091\129\128\113\126\082\126\109\121\113")
-_pcUaPY[__sdec("\095\117\134\113")]=_gtSFZf
-_pcUaPY[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")]((2 * 0),((-4794) + 4818),0.12,((0 + 4577) - 4577))
-_pcUaPY[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-9035) + 9250),((34 + 5065) - 5065),((48 + 5272) - 5272))
-_pcUaPY[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 5651) - 5651)
-_pcUaPY[__sdec("\092\109\126\113\122\128")]=_XAaVZl
-local _uLrubV=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_uLrubV[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((2705 + (-2705)),((16 + 8422) - 8422))
-_uLrubV[__sdec("\092\109\126\113\122\128")]=_pcUaPY
-local _ZVfsaH=Instance[__sdec("\122\113\131")](__sdec("\097\085\083\126\109\112\117\113\122\128"))
-_ZVfsaH[__sdec("\079\123\120\123\126")]=ColorSequence[__sdec("\122\113\131")]({
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.00,Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 110),(2 * 17),(2 * 24))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.14,Color3[__sdec("\114\126\123\121\094\083\078")]((6319 + (-6064)),(2 * 125),((238 + 6593) - 6593))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.28,Color3[__sdec("\114\126\123\121\094\083\078")](((-1708) + 1734),(9278 + (-9144)),(5053 + (-4979)))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.42,Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 5514) - 5514),(2 * 107),(2 * 48))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.57,Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 110),((34 + 7615) - 7615),(2 * 24))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.71,Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 125),((238 + 2109) - 2109))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.85,Color3[__sdec("\114\126\123\121\094\083\078")](((26 + 1951) - 1951),(731 + (-597)),(2 * 37))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](1.00,Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 4248) - 4248),(5366 + (-5152)),((-220) + 316)))
+local _ocjeRT=_FJGLJH:FindFirstChild(__sdec("\104\138\135\130\125\123\140\076\074"))
+if _ocjeRT then
+_ocjeRT:Destroy()
+end
+local _ERRtzl=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2148 + (-1828)),((644 + 4568) - 4568))
+local _fDCiBX=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 160),(2 * 37))
+local _MFZWHT=Instance[__sdec("\134\125\143")](__sdec("\107\123\138\125\125\134\095\141\129"))
+_MFZWHT[__sdec("\102\121\133\125")]=__sdec("\104\138\135\130\125\123\140\076\074")
+_MFZWHT[__sdec("\106\125\139\125\140\103\134\107\136\121\143\134")]=false
+_MFZWHT[__sdec("\114\097\134\124\125\144\090\125\128\121\142\129\135\138")]=Enum[__sdec("\114\097\134\124\125\144\090\125\128\121\142\129\135\138")][__sdec("\107\129\122\132\129\134\127")]
+_MFZWHT[__sdec("\104\121\138\125\134\140")]=_FJGLJH
+local _qGKwzy=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_qGKwzy[__sdec("\102\121\133\125")]=__sdec("\103\141\140\125\138\094\138\121\133\125")
+_qGKwzy[__sdec("\107\129\146\125")]=_ERRtzl
+_qGKwzy[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](((0 + 9332) - 9332),((24 + 1931) - 1931),0.12,(2 * 0))
+_qGKwzy[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((215 + 4683) - 4683),(2 * 17),(2 * 24))
+_qGKwzy[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-4042) + 4042)
+_qGKwzy[__sdec("\104\121\138\125\134\140")]=_MFZWHT
+local _HeNWjC=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_HeNWjC[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((230 + (-230)),(4470 + (-4454)))
+_HeNWjC[__sdec("\104\121\138\125\134\140")]=_qGKwzy
+local _GliVGm=Instance[__sdec("\134\125\143")](__sdec("\109\097\095\138\121\124\129\125\134\140"))
+_GliVGm[__sdec("\091\135\132\135\138")]=ColorSequence[__sdec("\134\125\143")]({
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.00,Color3[__sdec("\126\138\135\133\106\095\090")](((220 + 7237) - 7237),((34 + 6185) - 6185),((48 + 650) - 650))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.14,Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 4762) - 4762),((-9535) + 9785),(2 * 119))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.28,Color3[__sdec("\126\138\135\133\106\095\090")](((26 + 5332) - 5332),(1585 + (-1451)),((74 + 9856) - 9856))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.42,Color3[__sdec("\126\138\135\133\106\095\090")]((4901 + (-4646)),((214 + 4280) - 4280),((96 + 2040) - 2040))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.57,Color3[__sdec("\126\138\135\133\106\095\090")](((220 + 5506) - 5506),((34 + 3716) - 3716),((48 + 199) - 199))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.71,Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 5190) - 5190),((250 + 9302) - 9302),((238 + 1142) - 1142))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.85,Color3[__sdec("\126\138\135\133\106\095\090")](((-8554) + 8580),(2 * 67),(2 * 37))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](1.00,Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 3472) - 3472),((214 + 6324) - 6324),(7914 + (-7818))))
 })
-_ZVfsaH[__sdec("\094\123\128\109\128\117\123\122")]=(5 * 7)
-_ZVfsaH[__sdec("\092\109\126\113\122\128")]=_pcUaPY
-local _ubZZHB=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_ubZZHB[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 4816) - 4816),(2 * 110),(5593 + (-5478)))
-_ubZZHB[__sdec("\096\116\117\111\119\122\113\127\127")]=2.4
-_ubZZHB[__sdec("\092\109\126\113\122\128")]=_pcUaPY
-local _xvIbFR=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_xvIbFR[__sdec("\090\109\121\113")]=__sdec("\089\109\117\122\082\126\109\121\113")
-_xvIbFR[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")]((9683 + (-9682)),-(2 * 4),(7391 + (-7390)),-(2 * 4))
-_xvIbFR[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 2),((4 + 4433) - 4433))
-_xvIbFR[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 6),((28 + 5889) - 5889),((-5014) + 5037))
-_xvIbFR[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(5735 + (-5735))
-_xvIbFR[__sdec("\079\120\117\124\127\080\113\127\111\113\122\112\109\122\128\127")]=true
-_xvIbFR[__sdec("\092\109\126\113\122\128")]=_pcUaPY
-local _kxjOVM=Instance[__sdec("\122\113\131")](__sdec("\097\085\083\126\109\112\117\113\122\128"))
-_kxjOVM[__sdec("\079\123\120\123\126")]=ColorSequence[__sdec("\122\113\131")]({
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.0,Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 5),((40 + 4797) - 4797),(3 * 11))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.55,Color3[__sdec("\114\126\123\121\094\083\078")]((4086 + (-4075)),(2 * 12),((-5915) + 5944))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](1.0,Color3[__sdec("\114\126\123\121\094\083\078")](((38 + 2446) - 2446),((14 + 2778) - 2778),((22 + 1285) - 1285)))
+_GliVGm[__sdec("\106\135\140\121\140\129\135\134")]=(5 * 7)
+_GliVGm[__sdec("\104\121\138\125\134\140")]=_qGKwzy
+local _ifjJpH=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_ifjJpH[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((220 + 8474) - 8474),((-2716) + 2831))
+_ifjJpH[__sdec("\108\128\129\123\131\134\125\139\139")]=2.4
+_ifjJpH[__sdec("\104\121\138\125\134\140")]=_qGKwzy
+local _dCbaaZ=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_dCbaaZ[__sdec("\102\121\133\125")]=__sdec("\101\121\129\134\094\138\121\133\125")
+_dCbaaZ[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")]((6630 + (-6629)),-((8 + 6138) - 6138),((-7440) + 7441),-((8 + 9396) - 9396))
+_dCbaaZ[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((4 + 7962) - 7962),(2 * 2))
+_dCbaaZ[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 6),((28 + 3884) - 3884),((23 + 7659) - 7659))
+_dCbaaZ[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-743) + 743)
+_dCbaaZ[__sdec("\091\132\129\136\139\092\125\139\123\125\134\124\121\134\140\139")]=true
+_dCbaaZ[__sdec("\104\121\138\125\134\140")]=_qGKwzy
+local _mMqDuz=Instance[__sdec("\134\125\143")](__sdec("\109\097\095\138\121\124\129\125\134\140"))
+_mMqDuz[__sdec("\091\135\132\135\138")]=ColorSequence[__sdec("\134\125\143")]({
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.0,Color3[__sdec("\126\138\135\133\106\095\090")](((15 + 3914) - 3914),((40 + 8946) - 8946),(3 * 11))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.55,Color3[__sdec("\126\138\135\133\106\095\090")](((11 + 2965) - 2965),(2 * 12),((29 + 3050) - 3050))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](1.0,Color3[__sdec("\126\138\135\133\106\095\090")](((-5807) + 5845),(3272 + (-3258)),(2 * 11)))
 })
-_kxjOVM[__sdec("\094\123\128\109\128\117\123\122")]=(2 * 70)
-_kxjOVM[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _oTZcCW=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_oTZcCW[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((2 * 0),((13 + 1797) - 1797))
-_oTZcCW[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _NYHLux=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_NYHLux[__sdec("\090\109\121\113")]=__sdec("\095\122\123\131\088\109\133\113\126")
-_NYHLux[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 5625) - 5625),(8339 + (-8339)),((1 + 1067) - 1067),(8371 + (-8371)))
-_NYHLux[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=(4032 + (-4031))
-_NYHLux[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 4343) - 4343)
-_NYHLux[__sdec("\102\085\122\112\113\132")]=((9 + 3213) - 3213)
-_NYHLux[__sdec("\079\120\117\124\127\080\113\127\111\113\122\112\109\122\128\127")]=true
-_NYHLux[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _yWaQXZ=(2 * 0)
-local _FTYLNw=((-8640) + 8682)
-_CkXnBs[781649]=function()local _DkLjzw,_KdZPvt,_dUYogC,_RtOVjH,_bFDNOU,_bBhdZn,_XVWwon,_xVctxC,_OfirFd,_eSDrti
-local _hldEog=364025
-while _hldEog~=0 do
-if _hldEog==521068 then
-_yWaQXZ=_yWaQXZ+((1 + 7913) - 7913)
-_hldEog=236218
-elseif _hldEog==904794 then
-_bBhdZn=_bFDNOU+math[__sdec("\126\109\122\112\123\121")](-(2 * 18),((-1593) + 1629))
-_hldEog=511770
-elseif _hldEog==697141 then
-if (10 % 3) == 0 then for _FjTkqu = 1, 3 do local _fgHAmh = _FjTkqu * 8347 end end
-_hldEog=240669
-elseif _hldEog==236218 then
-local _kdKWXm = true
-_hldEog=66327
-elseif _hldEog==304092 then
-_xVctxC[__sdec("\090\109\121\113")]=__sdec("\095\122\123\131")
-_hldEog=861683
-elseif _hldEog==364025 then
-if not _rKWwUc or not _WsLSHv[__sdec("\095\122\123\131\081\122\109\110\120\113\112")]then return end
-_hldEog=400541
-elseif _hldEog==108371 then
-_eSDrti:Play()
-_hldEog=186314
-elseif _hldEog==66327 then
-if ("x" == "y") then local _qmKETH = false; if _qmKETH then local _UwmMJs = 9553 end end
-_hldEog=976672
-elseif _hldEog==803752 then
-if _yWaQXZ>=_FTYLNw then return end
-_hldEog=774706
-elseif _hldEog==400541 then
-if not _pcUaPY[__sdec("\098\117\127\117\110\120\113")]or minimized then return end
-_hldEog=803752
-elseif _hldEog==704075 then
-_xVctxC[__sdec("\092\109\126\113\122\128")]=_NYHLux
-_hldEog=692584
-elseif _hldEog==655040 then
-_bFDNOU=math[__sdec("\126\109\122\112\123\121")](((6 + 8673) - 8673),math[__sdec("\121\109\132")](((14 + 1698) - 1698),_DkLjzw-(2 * 8)))
-_hldEog=904794
-elseif _hldEog==511770 then
-_XVWwon=math[__sdec("\126\109\122\112\123\121")]((2864 + (-2836)),((52 + 7977) - 7977))/((10 + 6204) - 6204)
-_hldEog=779143
-elseif _hldEog==976672 then
-_dUYogC=math[__sdec("\126\109\122\112\123\121")]()>0.45
-_hldEog=616693
-elseif _hldEog==299240 then
-_eSDrti[__sdec("\079\123\121\124\120\113\128\113\112")]:Connect(function()
-_xVctxC:Destroy()
-_yWaQXZ=math[__sdec("\121\109\132")]((4732 + (-4732)),_yWaQXZ-((1 + 4147) - 4147))
-end)
-_hldEog=0
-elseif _hldEog==305982 then
-_xVctxC[__sdec("\102\085\122\112\113\132")]=((9 + 5588) - 5588)
-_hldEog=704075
-elseif _hldEog==759189 then
-_eSDrti=_VGOuHF:Create(
-_xVctxC,
-TweenInfo[__sdec("\122\113\131")](_XVWwon,Enum[__sdec("\081\109\127\117\122\115\095\128\133\120\113")][__sdec("\088\117\122\113\109\126")]),
-_OfirFd
+_mMqDuz[__sdec("\106\135\140\121\140\129\135\134")]=(2 * 70)
+_mMqDuz[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _uHmhEM=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_uHmhEM[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((2 * 0),((13 + 1014) - 1014))
+_uHmhEM[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _hcTLVe=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_hcTLVe[__sdec("\102\121\133\125")]=__sdec("\107\134\135\143\100\121\145\125\138")
+_hcTLVe[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 7124) - 7124),((0 + 468) - 468),((1 + 6487) - 6487),((0 + 1269) - 1269))
+_hcTLVe[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 9042) - 9042)
+_hcTLVe[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_hcTLVe[__sdec("\114\097\134\124\125\144")]=(3 * 3)
+local _RPcOcT = true
+_hcTLVe[__sdec("\091\132\129\136\139\092\125\139\123\125\134\124\121\134\140\139")]=true
+_hcTLVe[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _SNmPCo=(5420 + (-5420))
+local _GwoJxP=(5982 + (-5940))
+_ybbORd[931352]=function()local _FiBMfc,_WsSkmy,_cIlghJ,_QpCADw,_KubSYH,_oBRJkM,_uxpODS,_LqTVNs,_mKyxnQ,_yegVxk
+local _brBdtU=948860
+while _brBdtU~=0 do
+if _brBdtU==636657 then
+if _cIlghJ then
+local _RwmoCT={__sdec("\066"),__sdec("\250\152\186"),__sdec("\067")}
+_LqTVNs=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\100\121\122\125\132"))
+_LqTVNs[__sdec("\108\125\144\140")]=_RwmoCT[math[__sdec("\138\121\134\124\135\133")](((1 + 916) - 916),#_RwmoCT)]
+_LqTVNs[__sdec("\108\125\144\140\091\135\132\135\138\075")]=math[__sdec("\138\121\134\124\135\133")]()>0.22
+and Color3[__sdec("\126\138\135\133\106\095\090")]((1972 + (-1717)),(3 * 85),(3 * 85))
+or Color3[__sdec("\126\138\135\133\106\095\090")](((-1387) + 1642),((232 + 6563) - 6563),(5 * 29))
+_LqTVNs[__sdec("\108\125\144\140\108\138\121\134\139\136\121\138\125\134\123\145")]=math[__sdec("\138\121\134\124\135\133")](((-1919) + 1919),(121 + (-101)))/((100 + 316) - 316)
+_LqTVNs[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_LqTVNs[__sdec("\108\125\144\140\107\129\146\125")]=_QpCADw
+_LqTVNs[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((-4729) + 4730)
+
+local _tlKbyG=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_tlKbyG[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((7575 + (-7559)),(2 * 24),(2504 + (-2436)))
+_tlKbyG[__sdec("\108\128\129\123\131\134\125\139\139")]=1.1
+_tlKbyG[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.25
+_tlKbyG[__sdec("\104\121\138\125\134\140")]=_LqTVNs
+else
+_LqTVNs=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_LqTVNs[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=math[__sdec("\138\121\134\124\135\133")]()>0.2
+and Color3[__sdec("\126\138\135\133\106\095\090")]((822 + (-567)),((-7461) + 7716),(3 * 85))
+or Color3[__sdec("\126\138\135\133\106\095\090")](((232 + 5575) - 5575),(8676 + (-8428)),(3 * 85))
+_LqTVNs[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=math[__sdec("\138\121\134\124\135\133")](((5 + 2682) - 2682),((25 + 4131) - 4131))/((-1564) + 1664)
+_LqTVNs[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(8198 + (-8198))
+
+local _dvxkjv=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_dvxkjv[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 4800) - 4800),(2 * 0))
+_dvxkjv[__sdec("\104\121\138\125\134\140")]=_LqTVNs
+
+local _EamWgc=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_EamWgc[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 65),(4756 + (-4558)),(2 * 120))
+_EamWgc[__sdec("\108\128\129\123\131\134\125\139\139")]=((1 + 3081) - 3081)
+_EamWgc[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.35
+_EamWgc[__sdec("\104\121\138\125\134\140")]=_LqTVNs
+end
+_brBdtU=24921
+elseif _brBdtU==854584 then
+_LqTVNs[__sdec("\114\097\134\124\125\144")]=((9 + 9776) - 9776)
+_brBdtU=514697
+elseif _brBdtU==615566 then
+if type(1) == "string" then local _bVLREs = false; if _bVLREs then local _TgnThX = 2725 end end
+_brBdtU=156007
+elseif _brBdtU==156007 then
+_QpCADw=_cIlghJ and math[__sdec("\138\121\134\124\135\133")](((12 + 8639) - 8639),((18 + 3227) - 3227))or math[__sdec("\138\121\134\124\135\133")]((2 * 3),((11 + 9375) - 9375))
+_brBdtU=146122
+elseif _brBdtU==118556 then
+_SNmPCo=_SNmPCo+((1 + 6615) - 6615)
+_brBdtU=713925
+elseif _brBdtU==146122 then
+_KubSYH=math[__sdec("\138\121\134\124\135\133")]((2157 + (-2151)),math[__sdec("\133\121\144")]((6248 + (-6234)),_FiBMfc-((16 + 6650) - 6650)))
+_brBdtU=369757
+elseif _brBdtU==549984 then
+_yegVxk=_RBSqon:Create(
+_LqTVNs,
+TweenInfo[__sdec("\134\125\143")](_uxpODS,Enum[__sdec("\093\121\139\129\134\127\107\140\145\132\125")][__sdec("\100\129\134\125\121\138")]),
+_mKyxnQ
 )
-_hldEog=108371
-elseif _hldEog==186314 then
-local _IbDtUb = false
-_hldEog=299240
-elseif _hldEog==861683 then
-_xVctxC[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_RtOVjH,_RtOVjH)
-_hldEog=285414
-elseif _hldEog==58753 then
-_DkLjzw=_xvIbFR[__sdec("\077\110\127\123\120\129\128\113\095\117\134\113")][__sdec("\100")]
-_hldEog=140874
-elseif _hldEog==240669 then
+_brBdtU=426733
+elseif _brBdtU==144185 then
 
-_hldEog=810371
-elseif _hldEog==779143 then
-local _zjpcYy = true
-_hldEog=697141
-elseif _hldEog==285414 then
-_xVctxC[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_bFDNOU,-_RtOVjH)
-_hldEog=305982
-elseif _hldEog==616693 then
-_RtOVjH=_dUYogC and math[__sdec("\126\109\122\112\123\121")](((-2766) + 2778),((18 + 1943) - 1943))or math[__sdec("\126\109\122\112\123\121")]((9806 + (-9800)),((11 + 4723) - 4723))
-_hldEog=655040
-elseif _hldEog==774706 then
-local _isMEyD = (3874 - 6607)
-_hldEog=58753
-elseif _hldEog==890491 then
-if _DkLjzw<((40 + 2671) - 2671)or _KdZPvt<(8155 + (-8075))then return end
-_hldEog=521068
-elseif _hldEog==692584 then
-_OfirFd={
-Position=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_bBhdZn,_KdZPvt+_RtOVjH)
+_brBdtU=700055
+elseif _brBdtU==690658 then
+_WsSkmy=_dCbaaZ[__sdec("\089\122\139\135\132\141\140\125\107\129\146\125")][__sdec("\113")]
+_brBdtU=928579
+elseif _brBdtU==514697 then
+_LqTVNs[__sdec("\104\121\138\125\134\140")]=_hcTLVe
+_brBdtU=203874
+elseif _brBdtU==843299 then
+if false then local _CgSOJi = (4974 + 6690); local _qIBjJc = _CgSOJi * 2 end
+_brBdtU=700781
+elseif _brBdtU==671708 then
+if _cIlghJ then
+_mKyxnQ[__sdec("\108\125\144\140\108\138\121\134\139\136\121\138\125\134\123\145")]=0.85
+_mKyxnQ[__sdec("\106\135\140\121\140\129\135\134")]=math[__sdec("\138\121\134\124\135\133")](-(2 * 45),(2 * 45))
+else
+_mKyxnQ[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=0.85
+end
+_brBdtU=549984
+elseif _brBdtU==415656 then
+_yegVxk:Play()
+_brBdtU=127065
+elseif _brBdtU==307739 then
+local _mHNjun = (9046 * 7425)
+_brBdtU=110503
+elseif _brBdtU==928579 then
+if _FiBMfc<(5725 + (-5685))or _WsSkmy<((-5614) + 5694)then return end
+_brBdtU=118556
+elseif _brBdtU==284950 then
+_LqTVNs[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_KubSYH,-_QpCADw)
+_brBdtU=854584
+elseif _brBdtU==24921 then
+_LqTVNs[__sdec("\102\121\133\125")]=__sdec("\107\134\135\143")
+_brBdtU=279516
+elseif _brBdtU==369757 then
+_oBRJkM=_KubSYH+math[__sdec("\138\121\134\124\135\133")](-((36 + 7240) - 7240),(2 * 18))
+_brBdtU=307739
+elseif _brBdtU==110503 then
+_uxpODS=math[__sdec("\138\121\134\124\135\133")]((5434 + (-5406)),(2 * 26))/((10 + 6043) - 6043)
+_brBdtU=144185
+elseif _brBdtU==700055 then
+local _qXrYvN = true
+_brBdtU=636657
+elseif _brBdtU==948860 then
+if not _TufYqX or not _vLPWMF[__sdec("\107\134\135\143\093\134\121\122\132\125\124")]then return end
+_brBdtU=843299
+elseif _brBdtU==203874 then
+_mKyxnQ={
+Position=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_oBRJkM,_WsSkmy+_QpCADw)
 }
-_hldEog=984282
-elseif _hldEog==810371 then
-if _dUYogC then
-local _vJbUKw={__sdec("\054"),__sdec("\238\140\174"),__sdec("\055")}
-_xVctxC=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\088\109\110\113\120"))
-_xVctxC[__sdec("\096\113\132\128")]=_vJbUKw[math[__sdec("\126\109\122\112\123\121")](((1 + 8917) - 8917),#_vJbUKw)]
-_xVctxC[__sdec("\096\113\132\128\079\123\120\123\126\063")]=math[__sdec("\126\109\122\112\123\121")]()>0.22
-and Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((255 + 3744) - 3744),((255 + 9974) - 9974))
-or Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 325) - 325),((232 + 4074) - 4074),((145 + 9495) - 9495))
-_xVctxC[__sdec("\096\113\132\128\096\126\109\122\127\124\109\126\113\122\111\133")]=math[__sdec("\126\109\122\112\123\121")](((-5192) + 5192),(9315 + (-9295)))/((100 + 9664) - 9664)
-_xVctxC[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_xVctxC[__sdec("\096\113\132\128\095\117\134\113")]=_RtOVjH
-_xVctxC[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((-8126) + 8127)
-
-local _TBWEHs=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_TBWEHs[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((16 + 6591) - 6591),((48 + 4995) - 4995),((68 + 4324) - 4324))
-_TBWEHs[__sdec("\096\116\117\111\119\122\113\127\127")]=1.1
-_TBWEHs[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.25
-_TBWEHs[__sdec("\092\109\126\113\122\128")]=_xVctxC
-else
-_xVctxC=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_xVctxC[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=math[__sdec("\126\109\122\112\123\121")]()>0.2
-and Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((-6330) + 6585),(3 * 85))
-or Color3[__sdec("\114\126\123\121\094\083\078")](((-6773) + 7005),((248 + 736) - 736),((255 + 4799) - 4799))
-_xVctxC[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=math[__sdec("\126\109\122\112\123\121")]((3623 + (-3618)),(5 * 5))/(7269 + (-7169))
-_xVctxC[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 9835) - 9835)
-
-local _BYqoKh=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_BYqoKh[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-9099) + 9100),(2 * 0))
-_BYqoKh[__sdec("\092\109\126\113\122\128")]=_xVctxC
-
-local _MpUsRb=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_MpUsRb[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-9164) + 9294),((198 + 4941) - 4941),(1819 + (-1579)))
-_MpUsRb[__sdec("\096\116\117\111\119\122\113\127\127")]=(3935 + (-3934))
-_MpUsRb[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.35
-_MpUsRb[__sdec("\092\109\126\113\122\128")]=_xVctxC
-end
-_hldEog=304092
-elseif _hldEog==140874 then
-_KdZPvt=_xvIbFR[__sdec("\077\110\127\123\120\129\128\113\095\117\134\113")][__sdec("\101")]
-_hldEog=890491
-elseif _hldEog==984282 then
-if _dUYogC then
-_OfirFd[__sdec("\096\113\132\128\096\126\109\122\127\124\109\126\113\122\111\133")]=0.85
-_OfirFd[__sdec("\094\123\128\109\128\117\123\122")]=math[__sdec("\126\109\122\112\123\121")](-(2 * 45),((-4088) + 4178))
-else
-_OfirFd[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=0.85
-end
-_hldEog=759189
+_brBdtU=671708
+elseif _brBdtU==713925 then
+_cIlghJ=math[__sdec("\138\121\134\124\135\133")]()>0.45
+_brBdtU=615566
+elseif _brBdtU==180664 then
+if _SNmPCo>=_GwoJxP then return end
+_brBdtU=212167
+elseif _brBdtU==345350 then
+_LqTVNs[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_QpCADw,_QpCADw)
+_brBdtU=284950
+elseif _brBdtU==212167 then
+_FiBMfc=_dCbaaZ[__sdec("\089\122\139\135\132\141\140\125\107\129\146\125")][__sdec("\112")]
+_brBdtU=690658
+elseif _brBdtU==279516 then
+local _IgDKoA = false
+_brBdtU=345350
+elseif _brBdtU==426733 then
+local _uHQVkQ = (6893 + 4716) * 9
+_brBdtU=415656
+elseif _brBdtU==700781 then
+if not _qGKwzy[__sdec("\110\129\139\129\122\132\125")]or _cAsget then return end
+_brBdtU=180664
+elseif _brBdtU==127065 then
+_yegVxk[__sdec("\091\135\133\136\132\125\140\125\124")]:Connect(function()
+_LqTVNs:Destroy()
+_SNmPCo=math[__sdec("\133\121\144")]((3590 + (-3590)),_SNmPCo-((1 + 8556) - 8556))
+end)
+_brBdtU=0
 end
 end
 end
-if (1 == 2) then local _BiPgTZ = (1653 + 7778); local _iBxwuB = _BiPgTZ * 2 end
-task[__sdec("\127\124\109\131\122")](function()local _VaGioW=870217
-while _VaGioW~=0 do
-if _VaGioW==791285 then
-local _jYaiig = (2915 + 8196) * 8
-_VaGioW=990120
-elseif _VaGioW==343579 then
-if (10 % 3) == 0 then for _axbmbL = 1, 5 do local _kenXgl = _axbmbL * 2361 end end
-_VaGioW=612914
-elseif _VaGioW==990120 then
-if (10 % 3) == 0 then local _GmMYhC = (4742 + 2333); local _SgWAqU = _GmMYhC * 2 end
-_VaGioW=343579
-elseif _VaGioW==612914 then
-while _rKWwUc do
-_CkXnBs[781649]()
-task[__sdec("\131\109\117\128")](_WsLSHv[__sdec("\095\122\123\131\095\124\109\131\122\085\122\128\113\126\130\109\120")])
+task[__sdec("\139\136\121\143\134")](function()local _ZpRuLH=694903
+while _ZpRuLH~=0 do
+if _ZpRuLH==676353 then
+if (1 == 2) then local _vDuJmi = true; if _vDuJmi then local _VdOxCY = 5336 end end
+_ZpRuLH=616307
+elseif _ZpRuLH==385624 then
+local _HtSevM = true
+_ZpRuLH=980253
+elseif _ZpRuLH==112985 then
+local _bArYIt = true
+_ZpRuLH=676353
+elseif _ZpRuLH==694903 then
+if (10 % 3) == 0 then local _QzPJDK = false; if _QzPJDK then local _TBsSOJ = 3152 end end
+_ZpRuLH=737171
+elseif _ZpRuLH==737171 then
+while _TufYqX do
+_ybbORd[931352]()
+task[__sdec("\143\121\129\140")](_vLPWMF[__sdec("\107\134\135\143\107\136\121\143\134\097\134\140\125\138\142\121\132")])
 end
-_VaGioW=444982
-elseif _VaGioW==679654 then
-local _xMlNiz = false
-_VaGioW=791285
-elseif _VaGioW==444982 then
-local _wstytr = (4883 * 917) * 9
-_VaGioW=0
-elseif _VaGioW==870217 then
-local _KXWKtF = (4660 * 2851)
-_VaGioW=679654
+_ZpRuLH=112985
+elseif _ZpRuLH==616307 then
+local _eWtNHx = (1400 + 8387)
+_ZpRuLH=385624
+elseif _ZpRuLH==980253 then
+local _otnMlt = (9020 + 1918)
+_ZpRuLH=0
 end
 end
 end)
-local _nEEXni=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_nEEXni[__sdec("\090\109\121\113")]=__sdec("\084\113\109\112\113\126")
-_nEEXni[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((-9627) + 9628),(2 * 0),((0 + 6634) - 6634),((-5428) + 5494))
-_nEEXni[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((172 + 520) - 520),((24 + 2775) - 2775),(2 * 19))
-_nEEXni[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 351) - 351)
-_nEEXni[__sdec("\102\085\122\112\113\132")]=((4 + 8255) - 8255)
-_nEEXni[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _iKEeRv=Instance[__sdec("\122\113\131")](__sdec("\097\085\083\126\109\112\117\113\122\128"))
-_iKEeRv[__sdec("\079\123\120\123\126")]=ColorSequence[__sdec("\122\113\131")]({
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.0,Color3[__sdec("\114\126\123\121\094\083\078")](((212 + 1248) - 1248),((-1132) + 1166),((48 + 4953) - 4953))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.6,Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 77),(6901 + (-6883)),((32 + 1660) - 1660))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](1.0,Color3[__sdec("\114\126\123\121\094\083\078")](((104 + 3754) - 3754),(1038 + (-1026)),((-2065) + 2087)))
+local _BQvfIx=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_BQvfIx[__sdec("\102\121\133\125")]=__sdec("\096\125\121\124\125\138")
+_BQvfIx[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 3498) - 3498),((0 + 5456) - 5456),(2 * 0),((66 + 7185) - 7185))
+_BQvfIx[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((8602 + (-8430)),(2 * 12),(2 * 19))
+_BQvfIx[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 2722) - 2722)
+_BQvfIx[__sdec("\114\097\134\124\125\144")]=((4 + 8202) - 8202)
+_BQvfIx[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _qltWgP=Instance[__sdec("\134\125\143")](__sdec("\109\097\095\138\121\124\129\125\134\140"))
+_qltWgP[__sdec("\091\135\132\135\138")]=ColorSequence[__sdec("\134\125\143")]({
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.0,Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 106),(2 * 17),((-5113) + 5161))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.6,Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 77),(8079 + (-8061)),(2 * 16))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](1.0,Color3[__sdec("\126\138\135\133\106\095\090")](((-2646) + 2750),((12 + 8242) - 8242),((22 + 6177) - 6177)))
 })
-_iKEeRv[__sdec("\094\123\128\109\128\117\123\122")]=((90 + 9388) - 9388)
-local _PzTIKi = (595 * 6840)
-if (10 % 3) == 0 then for _fvyyPT = 1, 5 do local _nbhdwE = _fvyyPT * 1352 end end
-_iKEeRv[__sdec("\092\109\126\113\122\128")]=_nEEXni
-local _RhNOCF=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-local _LsLiKP = false
-_RhNOCF[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-3982) + 3982),((-7972) + 7984))
-_RhNOCF[__sdec("\092\109\126\113\122\128")]=_nEEXni
-local _ADgVhw=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_ADgVhw[__sdec("\090\109\121\113")]=__sdec("\095\122\123\131\079\109\124")
-_ADgVhw[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 195) - 195),((0 + 8266) - 8266),((-1294) + 1294),((-6365) + 6374))
-_ADgVhw[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")]((2 * 0),((0 + 8326) - 8326),((1 + 8251) - 8251),-((4 + 9730) - 9730))
-_ADgVhw[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((250 + 2705) - 2705),((253 + 4521) - 4521),((-1918) + 2173))
-_ADgVhw[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 2318) - 2318)
-_ADgVhw[__sdec("\102\085\122\112\113\132")]=(2 * 3)
-_ADgVhw[__sdec("\092\109\126\113\122\128")]=_nEEXni
-for _zQafpO=(7346 + (-7346)),(2 * 5)do
-local _LlGTjl=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-local _DjCcef=(_zQafpO%((2 + 6036) - 6036)==(2 * 0))and((-9421) + 9463)or((34 + 2160) - 2160)
-_LlGTjl[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_DjCcef,(2 * 7))
-_LlGTjl[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_zQafpO*((30 + 3550) - 3550)-((5 + 2975) - 2975),-(2 * 2))
-_LlGTjl[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((1955 + (-1703)),((254 + 689) - 689),((255 + 2405) - 2405))
-_LlGTjl[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(8655 + (-8655))
-_LlGTjl[__sdec("\102\085\122\112\113\132")]=((-8826) + 8832)
-_LlGTjl[__sdec("\092\109\126\113\122\128")]=_ADgVhw
+_qltWgP[__sdec("\106\135\140\121\140\129\135\134")]=((-812) + 902)
+_qltWgP[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+local _JpLxHt=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_JpLxHt[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((0 + 2163) - 2163),((-1135) + 1147))
+_JpLxHt[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+local _UvtNRv=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_UvtNRv[__sdec("\102\121\133\125")]=__sdec("\107\134\135\143\091\121\136")
+_UvtNRv[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 2036) - 2036),(7428 + (-7428)),(2 * 0),((9 + 7870) - 7870))
+_UvtNRv[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")]((2 * 0),(9447 + (-9447)),((1 + 3597) - 3597),-((4 + 297) - 297))
+_UvtNRv[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((250 + 3777) - 3777),((253 + 4952) - 4952),(7266 + (-7011)))
+_UvtNRv[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 506) - 506)
+_UvtNRv[__sdec("\114\097\134\124\125\144")]=(2 * 3)
+_UvtNRv[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+for _DaGOvk=(3245 + (-3245)),(2 * 5)do
+local _geSeYW=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+local _ArSXsY=(_DaGOvk%((2 + 2270) - 2270)==(2 * 0))and(1489 + (-1447))or(1137 + (-1103))
+_geSeYW[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_ArSXsY,(7084 + (-7070)))
+_geSeYW[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_DaGOvk*(2 * 15)-((5 + 4880) - 4880),-((4 + 4919) - 4919))
+_geSeYW[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 126),(2 * 127),(1531 + (-1276)))
+_geSeYW[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-3557) + 3557)
+_geSeYW[__sdec("\114\097\134\124\125\144")]=(2 * 3)
+_geSeYW[__sdec("\104\121\138\125\134\140")]=_UvtNRv
 
-local _vOFQEY=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_vOFQEY[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 1191) - 1191),((-8933) + 8933))
-_vOFQEY[__sdec("\092\109\126\113\122\128")]=_LlGTjl
+local _uKBCGg=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_uKBCGg[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 6979) - 6979),(2 * 0))
+_uKBCGg[__sdec("\104\121\138\125\134\140")]=_geSeYW
 end
-_CkXnBs[898406]=function(_WGjrpB,_iiqNpi)local _leTKUN,_SJFoQp,_NtZvlS,_MhKUcU
-local _Illvrz=713017
-while _Illvrz~=0 do
-if _Illvrz==713017 then
-_leTKUN=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_Illvrz=577655
-elseif _Illvrz==178370 then
-_NtZvlS[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((14 + 186) - 186),((7 + 1242) - 1242))
-_Illvrz=304889
-elseif _Illvrz==266281 then
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_NtZvlS)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 8704) - 8704),((-6427) + 6427))
-_Illvrz=657251
-elseif _Illvrz==969249 then
-_NtZvlS[__sdec("\102\085\122\112\113\132")]=((8 + 4201) - 4201)
-_Illvrz=742497
-elseif _Illvrz==678573 then
-_SJFoQp[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-7335) + 7336),((-8858) + 8865))
-_Illvrz=995693
-elseif _Illvrz==577655 then
-local _REDkwq = true
-_Illvrz=33286
-elseif _Illvrz==383688 then
-local _hSZYLi = (2191 - 4561) * 6
-_Illvrz=543228
-elseif _Illvrz==840207 then
-_leTKUN[__sdec("\102\085\122\112\113\132")]=((8 + 1683) - 1683)
-_Illvrz=754621
-elseif _Illvrz==754621 then
-if type(1) == "string" then local _ZuxFoL = true; if _ZuxFoL then local _XqLOKN = 7172 end end
-_Illvrz=548715
-elseif _Illvrz==183992 then
-_leTKUN[__sdec("\092\123\127\117\128\117\123\122")]=_iiqNpi
-_Illvrz=487129
-elseif _Illvrz==995693 then
-_SJFoQp[__sdec("\094\123\128\109\128\117\123\122")]=-((-8596) + 8624)
-_Illvrz=162189
-elseif _Illvrz==543228 then
-for _bwegGr,_vaFLyr in ipairs(_MhKUcU)do
-local _SuBCsM=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_SuBCsM[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 3),((-8678) + 8684))
-_SuBCsM[__sdec("\092\123\127\117\128\117\123\122")]=_vaFLyr
-_SuBCsM[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 18),((-3079) + 3131))
-_SuBCsM[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_SuBCsM[__sdec("\102\085\122\112\113\132")]=(3 * 3)
-_SuBCsM[__sdec("\092\109\126\113\122\128")]=_leTKUN
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_SuBCsM)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-6733) + 6734),((-929) + 929))
+_ybbORd[999100]=function(_HvWRNk,_amAyOr)local _ydPOgJ,_Ztdgpq,_gQcrxP,_eTBctO
+local _qCQHTn=714509
+while _qCQHTn~=0 do
+if _qCQHTn==138931 then
+local _ecgyyR = false
+_qCQHTn=530953
+elseif _qCQHTn==879902 then
+_gQcrxP[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-8554) + 8568),(5008 + (-5001)))
+_qCQHTn=622647
+elseif _qCQHTn==812885 then
+_gQcrxP=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_qCQHTn=879902
+elseif _qCQHTn==471304 then
+if type(1) == "string" then for _MybDsl = 1, 3 do local _ZatOLc = _MybDsl * 8769 end end
+_qCQHTn=309991
+elseif _qCQHTn==630526 then
+_ydPOgJ[__sdec("\114\097\134\124\125\144")]=((8 + 4004) - 4004)
+_qCQHTn=138931
+elseif _qCQHTn==714509 then
+_ydPOgJ=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_qCQHTn=235767
+elseif _qCQHTn==691468 then
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_Ztdgpq)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 8761) - 8761),((0 + 6206) - 6206))
+_qCQHTn=812885
+elseif _qCQHTn==804459 then
+_Ztdgpq[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((1 + 3684) - 3684),(7 * 1))
+_qCQHTn=280306
+elseif _qCQHTn==280306 then
+local _timfRG = (8686 * 3027)
+_qCQHTn=836136
+elseif _qCQHTn==164025 then
+_Ztdgpq=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_qCQHTn=428037
+elseif _qCQHTn==661378 then
+_gQcrxP[__sdec("\106\135\140\121\140\129\135\134")]=((26 + 8810) - 8810)
+_qCQHTn=471304
+elseif _qCQHTn==714807 then
+_Ztdgpq[__sdec("\104\121\138\125\134\140")]=_ydPOgJ
+_qCQHTn=691468
+elseif _qCQHTn==783581 then
+_ydPOgJ[__sdec("\104\135\139\129\140\129\135\134")]=_amAyOr
+_qCQHTn=599879
+elseif _qCQHTn==428037 then
+_Ztdgpq[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((6846 + (-6832)),(7 * 1))
+_qCQHTn=804459
+elseif _qCQHTn==97038 then
+local _BkLvUm = true
+_qCQHTn=927312
+elseif _qCQHTn==836136 then
+_Ztdgpq[__sdec("\106\135\140\121\140\129\135\134")]=-(2 * 14)
+_qCQHTn=814382
+elseif _qCQHTn==479101 then
+if ("x" == "y") then local _QYghEj = (1604 + 6526); local _VWioOo = _QYghEj * 2 end
+_qCQHTn=164025
+elseif _qCQHTn==490357 then
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_gQcrxP)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 7211) - 7211),((0 + 7569) - 7569))
+_qCQHTn=429512
+elseif _qCQHTn==872307 then
+_gQcrxP[__sdec("\104\121\138\125\134\140")]=_ydPOgJ
+_qCQHTn=490357
+elseif _qCQHTn==814382 then
+local _RlZSyu = (1041 * 5710) * 2
+_qCQHTn=876122
+elseif _qCQHTn==622647 then
+_gQcrxP[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 5),(2 * 4))
+_qCQHTn=661378
+elseif _qCQHTn==547834 then
+_gQcrxP[__sdec("\114\097\134\124\125\144")]=((8 + 838) - 838)
+_qCQHTn=872307
+elseif _qCQHTn==993892 then
+for _RmNEqZ,_iCKRqn in ipairs(_eTBctO)do
+local _jChDDz=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_jChDDz[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 3),((6 + 6940) - 6940))
+_jChDDz[__sdec("\104\135\139\129\140\129\135\134")]=_iCKRqn
+_jChDDz[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((36 + 7221) - 7221),((-5750) + 5802))
+_jChDDz[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 1564) - 1564)
+_jChDDz[__sdec("\114\097\134\124\125\144")]=((9 + 8514) - 8514)
+_jChDDz[__sdec("\104\121\138\125\134\140")]=_ydPOgJ
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_jChDDz)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((-5892) + 5893),(2 * 0))
 end
-_Illvrz=0
-elseif _Illvrz==331997 then
-_SJFoQp[__sdec("\102\085\122\112\113\132")]=((-4486) + 4494)
-_Illvrz=562118
-elseif _Illvrz==324836 then
-_SJFoQp[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 7),(9684 + (-9677)))
-_Illvrz=678573
-elseif _Illvrz==742497 then
-_NtZvlS[__sdec("\092\109\126\113\122\128")]=_leTKUN
-_Illvrz=266281
-elseif _Illvrz==121976 then
-_NtZvlS=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_Illvrz=178370
-elseif _Illvrz==562118 then
-_SJFoQp[__sdec("\092\109\126\113\122\128")]=_leTKUN
-_Illvrz=157746
-elseif _Illvrz==162189 then
-local _tKDrqf = (6132 + 2450)
-_Illvrz=552199
-elseif _Illvrz==332315 then
-_NtZvlS[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_Illvrz=418899
-elseif _Illvrz==380425 then
-_SJFoQp=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_Illvrz=324836
-elseif _Illvrz==418899 then
-local _MLWWgi = (7689 + 6240) * 9
-_Illvrz=969249
-elseif _Illvrz==153238 then
-_NtZvlS[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((20 + 2717) - 2717),(4274 + (-4156)),((-8371) + 8427))
-_Illvrz=332315
-elseif _Illvrz==552199 then
-_SJFoQp[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((5995 + (-5969)),(100 + 42),(2 * 34))
-_Illvrz=459252
-elseif _Illvrz==33286 then
-_leTKUN[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((26 + 8464) - 8464),((-5835) + 5857))
-_Illvrz=183992
-elseif _Illvrz==459252 then
-_SJFoQp[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_Illvrz=331997
-elseif _Illvrz==95709 then
-_NtZvlS[__sdec("\094\123\128\109\128\117\123\122")]=((-8534) + 8560)
-_Illvrz=153238
-elseif _Illvrz==548715 then
-_leTKUN[__sdec("\092\109\126\113\122\128")]=_WGjrpB
-_Illvrz=380425
-elseif _Illvrz==157746 then
-if false then local _spCzHq = (8926 + 3274); local _nVkOZm = _spCzHq * 2 end
-_Illvrz=94787
-elseif _Illvrz==94787 then
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_SJFoQp)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-3942) + 3943),((0 + 6289) - 6289))
-_Illvrz=121976
-elseif _Illvrz==304889 then
-_NtZvlS[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((10 + 6947) - 6947),((8 + 4174) - 4174))
-_Illvrz=95709
-elseif _Illvrz==657251 then
-_MhKUcU={
-UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-7473) + 7481),(5 * 1)),
-UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((13 + 318) - 318),(2 * 3)),
-UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 5),((10 + 8252) - 8252))
+_qCQHTn=0
+elseif _qCQHTn==235767 then
+_ydPOgJ[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 13),(2 * 11))
+_qCQHTn=783581
+elseif _qCQHTn==309991 then
+_gQcrxP[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 10),((-3150) + 3268),(2 * 28))
+_qCQHTn=153002
+elseif _qCQHTn==876122 then
+_Ztdgpq[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 13),((142 + 2256) - 2256),((-5584) + 5652))
+_qCQHTn=112147
+elseif _qCQHTn==429512 then
+_eTBctO={
+UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 4),((5 + 210) - 210)),
+UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((13 + 8622) - 8622),((-4138) + 4144)),
+UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((10 + 9849) - 9849),(2 * 5))
 }
-_Illvrz=383688
-elseif _Illvrz==487129 then
-_leTKUN[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 1946) - 1946)
-_Illvrz=840207
+_qCQHTn=993892
+elseif _qCQHTn==599879 then
+_ydPOgJ[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 7956) - 7956)
+_qCQHTn=630526
+elseif _qCQHTn==530953 then
+_ydPOgJ[__sdec("\104\121\138\125\134\140")]=_HvWRNk
+_qCQHTn=479101
+elseif _qCQHTn==112147 then
+_Ztdgpq[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 472) - 472)
+_qCQHTn=97038
+elseif _qCQHTn==153002 then
+_gQcrxP[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 4509) - 4509)
+_qCQHTn=547834
+elseif _qCQHTn==927312 then
+_Ztdgpq[__sdec("\114\097\134\124\125\144")]=((8 + 8393) - 8393)
+_qCQHTn=714807
 end
 end
 end
-_CkXnBs[898406](_nEEXni,UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 3),((4 + 6332) - 6332)))
-local _LDhWKS=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\088\109\110\113\120"))
-_LDhWKS[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 7190) - 7190),-(7639 + (-7527)),(2 * 0),(9192 + (-9162)))
-_LDhWKS[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 17),(2 * 3))
-_LDhWKS[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 9521) - 9521)
-_LDhWKS[__sdec("\096\113\132\128")]=__sdec("\082\094\097\085\096\044\077\097\096\091\044\082\077\094\089")
-_LDhWKS[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((-5306) + 5546),(1343 + (-1163)))
-_LDhWKS[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_LDhWKS[__sdec("\096\113\132\128\095\117\134\113")]=(9623 + (-9607))
-_LDhWKS[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")]=Enum[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")][__sdec("\088\113\114\128")]
-_LDhWKS[__sdec("\096\113\132\128\096\126\129\122\111\109\128\113")]=Enum[__sdec("\096\113\132\128\096\126\129\122\111\109\128\113")][__sdec("\077\128\081\122\112")]
-_LDhWKS[__sdec("\102\085\122\112\113\132")]=(7 * 1)
-_LDhWKS[__sdec("\092\109\126\113\122\128")]=_nEEXni
-local _DRbgSo=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_DRbgSo[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((70 + 7231) - 7231),((10 + 9971) - 9971),((16 + 2668) - 2668))
-_DRbgSo[__sdec("\096\116\117\111\119\122\113\127\127")]=1.4
-_DRbgSo[__sdec("\092\109\126\113\122\128")]=_LDhWKS
-local _reEeYK=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\088\109\110\113\120"))
-_reEeYK[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")]((8065 + (-8064)),-(2 * 48),(2019 + (-2019)),((18 + 6967) - 6967))
-_reEeYK[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 7),((37 + 4405) - 4405))
-_reEeYK[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 3829) - 3829)
-_reEeYK[__sdec("\096\113\132\128")]=__sdec("\054\044\092\094\091\086\081\079\096\044\064\062\044\044\238\140\174\044\044\079\084\094\085\095\096\089\077\095\044\081\080\085\096\085\091\090\044\054")
-_reEeYK[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 195) - 195),((248 + 243) - 243),((-4784) + 5008))
-_reEeYK[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\123\120\112")]
-_reEeYK[__sdec("\096\113\132\128\095\117\134\113")]=((10 + 5311) - 5311)
-_reEeYK[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")]=Enum[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")][__sdec("\088\113\114\128")]
-_reEeYK[__sdec("\102\085\122\112\113\132")]=((-676) + 683)
-_reEeYK[__sdec("\092\109\126\113\122\128")]=_nEEXni
-local _GJyrSN=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_GJyrSN[__sdec("\090\109\121\113")]=__sdec("\095\128\126\117\122\115\088\117\115\116\128\127")
-_GJyrSN[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 7489) - 7489),-((-61) + 73),(2 * 0),((34 + 4385) - 4385))
-_GJyrSN[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 3),(9340 + (-9272)))
-_GJyrSN[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((-9630) + 9631)
-_GJyrSN[__sdec("\102\085\122\112\113\132")]=(2022 + (-2016))
-_GJyrSN[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _xsqaim=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_xsqaim[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")]((6247 + (-6246)),-(2 * 4),(2 * 0),((-7167) + 7169))
-_xsqaim[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((8014 + (-8010)),(7055 + (-7052)))
-_xsqaim[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((4900 + (-4876)),((58 + 7055) - 7055),((-7957) + 7995))
-_xsqaim[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 6182) - 6182)
-_xsqaim[__sdec("\102\085\122\112\113\132")]=((6 + 6317) - 6317)
-_xsqaim[__sdec("\092\109\126\113\122\128")]=_GJyrSN
-local _YlqoNz=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_YlqoNz[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 9555) - 9555),-((16 + 3584) - 3584),(3495 + (-3495)),((2 + 5064) - 5064))
-_YlqoNz[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((8 + 4297) - 4297),((19 + 1803) - 1803))
-_YlqoNz[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((24 + 6961) - 6961),(8619 + (-8561)),(2 * 19))
-_YlqoNz[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(6449 + (-6449))
-_YlqoNz[__sdec("\102\085\122\112\113\132")]=((-3280) + 3286)
-_YlqoNz[__sdec("\092\109\126\113\122\128")]=_GJyrSN
-local _kLOoGh={
-Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 4539) - 4539),(2 * 26),(2 * 34)),
-Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 108),(2709 + (-2645))),
-Color3[__sdec("\114\126\123\121\094\083\078")](((52 + 5421) - 5421),(8436 + (-8198)),(2 * 61)),
-Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 41),((218 + 8926) - 8926),(9929 + (-9674))),
-Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(1777 + (-1529)),((228 + 1550) - 1550))
+_ybbORd[999100](_BQvfIx,UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((6 + 8819) - 8819),((4 + 9689) - 9689)))
+local _ophdJs = true
+local _EMJJIn=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\100\121\122\125\132"))
+_EMJJIn[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 5713) - 5713),-(2 * 56),((0 + 1685) - 1685),((30 + 5688) - 5688))
+_EMJJIn[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((8216 + (-8182)),(2 * 3))
+_EMJJIn[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 9368) - 9368)
+_EMJJIn[__sdec("\108\125\144\140")]=__sdec("\094\106\109\097\108\056\089\109\108\103\056\094\089\106\101")
+_EMJJIn[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 6496) - 6496),((240 + 2774) - 2774),((180 + 1446) - 1446))
+_EMJJIn[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_EMJJIn[__sdec("\108\125\144\140\107\129\146\125")]=((16 + 4301) - 4301)
+_EMJJIn[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")]=Enum[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")][__sdec("\100\125\126\140")]
+_EMJJIn[__sdec("\108\125\144\140\108\138\141\134\123\121\140\125")]=Enum[__sdec("\108\125\144\140\108\138\141\134\123\121\140\125")][__sdec("\089\140\093\134\124")]
+_EMJJIn[__sdec("\114\097\134\124\125\144")]=(7 * 1)
+_EMJJIn[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+local _onCdPK=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_onCdPK[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 35),(9646 + (-9636)),(2 * 8))
+_onCdPK[__sdec("\108\128\129\123\131\134\125\139\139")]=1.4
+_onCdPK[__sdec("\104\121\138\125\134\140")]=_EMJJIn
+local _Moiska=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\100\121\122\125\132"))
+_Moiska[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 8912) - 8912),-((-13) + 109),(2 * 0),(2 * 9))
+_Moiska[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2919 + (-2905)),((37 + 106) - 106))
+_Moiska[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((-7899) + 7900)
+_Moiska[__sdec("\108\125\144\140")]=__sdec("\066\056\104\106\103\098\093\091\108\056\076\074\056\056\250\152\186\056\056\091\096\106\097\107\108\101\089\107\056\093\092\097\108\097\103\102\056\066")
+_Moiska[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((5894 + (-5639)),(2 * 124),(2 * 112))
+_Moiska[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\135\132\124")]
+_Moiska[__sdec("\108\125\144\140\107\129\146\125")]=(7160 + (-7150))
+_Moiska[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")]=Enum[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")][__sdec("\100\125\126\140")]
+_Moiska[__sdec("\114\097\134\124\125\144")]=((7 + 9644) - 9644)
+_Moiska[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+local _RyjOuJ=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_RyjOuJ[__sdec("\102\121\133\125")]=__sdec("\107\140\138\129\134\127\100\129\127\128\140\139")
+_RyjOuJ[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 8305) - 8305),-(2 * 6),((0 + 9226) - 9226),(6490 + (-6456)))
+_RyjOuJ[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((6 + 7394) - 7394),((-8793) + 8861))
+_RyjOuJ[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 6451) - 6451)
+_RyjOuJ[__sdec("\114\097\134\124\125\144")]=((6 + 5373) - 5373)
+_RyjOuJ[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _vBwrec=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_vBwrec[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 4657) - 4657),-(6790 + (-6782)),(2 * 0),(2 * 1))
+_vBwrec[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-2127) + 2131),((3 + 2243) - 2243))
+_vBwrec[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((24 + 8130) - 8130),((-4046) + 4104),((38 + 8891) - 8891))
+_vBwrec[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 1959) - 1959)
+_vBwrec[__sdec("\114\097\134\124\125\144")]=((6 + 5209) - 5209)
+_vBwrec[__sdec("\104\121\138\125\134\140")]=_RyjOuJ
+local _tYdJUf=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_tYdJUf[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 6495) - 6495),-(4124 + (-4108)),(2 * 0),(3549 + (-3547)))
+_tYdJUf[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((8 + 4982) - 4982),((19 + 5596) - 5596))
+_tYdJUf[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-237) + 261),((58 + 4890) - 4890),((38 + 3496) - 3496))
+_tYdJUf[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-6078) + 6078)
+_tYdJUf[__sdec("\114\097\134\124\125\144")]=(2 * 3)
+_tYdJUf[__sdec("\104\121\138\125\134\140")]=_RyjOuJ
+local _yTgdRP={
+Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 5453) - 5453),(3701 + (-3649)),(2 * 34)),
+Color3[__sdec("\126\138\135\133\106\095\090")]((7375 + (-7120)),((-3622) + 3838),(3492 + (-3428))),
+Color3[__sdec("\126\138\135\133\106\095\090")](((52 + 2156) - 2156),((238 + 387) - 387),((122 + 8248) - 8248)),
+Color3[__sdec("\126\138\135\133\106\095\090")]((762 + (-680)),((218 + 2119) - 2119),(8313 + (-8058))),
+Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((-2597) + 2845),((228 + 318) - 318))
 }
-local _TewbSs={}
-_CkXnBs[946723]=function(_uqyisE,_OZOgLx,_nPNekg)local _SswwJQ=357705
-while _SswwJQ~=0 do
-if _SswwJQ==731403 then
-if (10 % 3) == 0 then local _MaUKst = true; if _MaUKst then local _ViqHIg = 5539 end end
-_SswwJQ=542098
-elseif _SswwJQ==45299 then
-if type(1) == "string" then for _lApBUd = 1, 2 do local _Uucrtq = _lApBUd * 1137 end end
-_SswwJQ=0
-elseif _SswwJQ==357705 then
-local _FMTwTl = (9023 + 1195) * 7
-_SswwJQ=515727
-elseif _SswwJQ==515727 then
-local _BbpJoc = (5742 + 5479)
-_SswwJQ=613537
-elseif _SswwJQ==656982 then
-local _rCCGug = (5593 + 1229) * 9
-_SswwJQ=731403
-elseif _SswwJQ==613537 then
-local _OcoWAz = false
-_SswwJQ=656982
-elseif _SswwJQ==542098 then
-for _oYEyOk=(8728 + (-8727)),_OZOgLx do
-local _CvrNBu=((_oYEyOk-0.5)/_OZOgLx)+(_nPNekg or((0 + 6641) - 6641))
-_CvrNBu=math[__sdec("\111\120\109\121\124")](_CvrNBu,0.05,0.95)
-local _Wftzua=_kLOoGh[((_oYEyOk+math[__sdec("\114\120\123\123\126")](_uqyisE))%#_kLOoGh)+((1 + 2463) - 2463)]
+local _hmPuAF={}
+_ybbORd[566549]=function(_XXYmVL,_pVEmfK,_WDfITC)local _fikuwL=56744
+while _fikuwL~=0 do
+if _fikuwL==943080 then
+if (3 * 3) == 10 then for _XinhFd = 1, 5 do local _eQWJJn = _XinhFd * 7223 end end
+_fikuwL=5739
+elseif _fikuwL==221590 then
+local _jchQHJ = (8330 - 5859) * 4
+_fikuwL=0
+elseif _fikuwL==782440 then
+for _RamaYn=((1 + 3775) - 3775),_pVEmfK do
+local _fUBuNw=((_RamaYn-0.5)/_pVEmfK)+(_WDfITC or((0 + 7468) - 7468))
+_fUBuNw=math[__sdec("\123\132\121\133\136")](_fUBuNw,0.05,0.95)
+local _KdRSKG=_yTgdRP[((_RamaYn+math[__sdec("\126\132\135\135\138")](_XXYmVL))%#_yTgdRP)+((1 + 1093) - 1093)]
 
-local _MhzoDx=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_MhzoDx[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 3),((-3522) + 3526))
-_MhzoDx[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,(2 * 0))
-_MhzoDx[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](_CvrNBu,(2 * 0),(2756 + (-2756)),_uqyisE)
-_MhzoDx[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((48 + 9053) - 9053),((82 + 5237) - 5237),(8124 + (-8068)))
-_MhzoDx[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 2976) - 2976)
-_MhzoDx[__sdec("\102\085\122\112\113\132")]=((7 + 6330) - 6330)
-_MhzoDx[__sdec("\092\109\126\113\122\128")]=_GJyrSN
+local _EzyBoU=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_EzyBoU[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((4604 + (-4598)),(3982 + (-3978)))
+_EzyBoU[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,((0 + 1980) - 1980))
+_EzyBoU[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](_fUBuNw,((0 + 9389) - 9389),(9926 + (-9926)),_XXYmVL)
+_EzyBoU[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 24),(2 * 41),((56 + 2177) - 2177))
+_EzyBoU[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_EzyBoU[__sdec("\114\097\134\124\125\144")]=((7 + 7938) - 7938)
+_EzyBoU[__sdec("\104\121\138\125\134\140")]=_RyjOuJ
 
-local _yDYXtq=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_yDYXtq[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((3 * 3),((11 + 2744) - 2744))
-_yDYXtq[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,((0 + 8437) - 8437))
-_yDYXtq[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](_CvrNBu,((0 + 6989) - 6989),((-658) + 658),_uqyisE+(5703 + (-5700)))
-_yDYXtq[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_Wftzua
-_yDYXtq[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((-4234) + 4234)
-_yDYXtq[__sdec("\102\085\122\112\113\132")]=(58 + (-51))
-_yDYXtq[__sdec("\092\109\126\113\122\128")]=_GJyrSN
+local _knXFfV=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_knXFfV[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((3 * 3),((-3533) + 3544))
+_knXFfV[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,((0 + 9397) - 9397))
+_knXFfV[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](_fUBuNw,((-730) + 730),((-9037) + 9037),_XXYmVL+((3 + 371) - 371))
+_knXFfV[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_KdRSKG
+_knXFfV[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 914) - 914)
+_knXFfV[__sdec("\114\097\134\124\125\144")]=(7 * 1)
+_knXFfV[__sdec("\104\121\138\125\134\140")]=_RyjOuJ
 
-local _XwyjbC=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_XwyjbC[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 7193) - 7193),(2 * 0))
-_XwyjbC[__sdec("\092\109\126\113\122\128")]=_yDYXtq
+local _nyutCX=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_nyutCX[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 5162) - 5162),((0 + 2726) - 2726))
+_nyutCX[__sdec("\104\121\138\125\134\140")]=_knXFfV
 
-local _CMKzlp=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_CMKzlp[__sdec("\079\123\120\123\126")]=_Wftzua
-_CMKzlp[__sdec("\096\116\117\111\119\122\113\127\127")]=2.2
-_CMKzlp[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.25
-_CMKzlp[__sdec("\092\109\126\113\122\128")]=_yDYXtq
+local _ZgBUSP=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_ZgBUSP[__sdec("\091\135\132\135\138")]=_KdRSKG
+_ZgBUSP[__sdec("\108\128\129\123\131\134\125\139\139")]=2.2
+_ZgBUSP[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.25
+_ZgBUSP[__sdec("\104\121\138\125\134\140")]=_knXFfV
 
-table[__sdec("\117\122\127\113\126\128")](_TewbSs,{[__sdec("\114\126\109\121\113")]=_yDYXtq,[__sdec("\127\128\126\123\119\113")]=_CMKzlp,[__sdec("\115\126\123\129\124")]=(_oYEyOk+math[__sdec("\114\120\123\123\126")](_uqyisE))%(1790 + (-1788))})
+table[__sdec("\129\134\139\125\138\140")](_hmPuAF,{[__sdec("\126\138\121\133\125")]=_knXFfV,[__sdec("\139\140\138\135\131\125")]=_ZgBUSP,[__sdec("\127\138\135\141\136")]=(_RamaYn+math[__sdec("\126\132\135\135\138")](_XXYmVL))%(1589 + (-1587))})
 end
-_SswwJQ=45299
-end
-end
-end
-_CkXnBs[946723](((3 + 7744) - 7744),(6083 + (-6071)),((-3304) + 3304))
-_CkXnBs[946723](((19 + 8635) - 8635),(2 * 5),0.02)
-_CkXnBs[352788]=function(_iGeQiv,_JNlDpK,_aCuchQ)local _JvGbsd,_sBlLnI,_GIWhBo,_AHXfXu,_OLMQhQ
-local _vRGqoB=705734
-while _vRGqoB~=0 do
-if _vRGqoB==407081 then
-_OLMQhQ=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vRGqoB=612045
-elseif _vRGqoB==295653 then
-_AHXfXu[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 7),((14 + 246) - 246))
-_vRGqoB=214909
-elseif _vRGqoB==227035 then
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_OLMQhQ)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 6957) - 6957),(2 * 0))
-_vRGqoB=0
-elseif _vRGqoB==259586 then
-_OLMQhQ[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((4 + 1024) - 1024),(7703 + (-7700)))
-_vRGqoB=562947
-elseif _vRGqoB==443843 then
-_OLMQhQ[__sdec("\102\085\122\112\113\132")]=((-3353) + 3362)
-_vRGqoB=942828
-elseif _vRGqoB==932886 then
-_JvGbsd[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((18 + 1651) - 1651),_aCuchQ+(2 * 7))
-_vRGqoB=573962
-elseif _vRGqoB==612102 then
-_GIWhBo[__sdec("\102\085\122\112\113\132")]=((8 + 3047) - 3047)
-_vRGqoB=986347
-elseif _vRGqoB==562947 then
-_OLMQhQ[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((252 + 177) - 177),(2 * 120))
-_vRGqoB=702860
-elseif _vRGqoB==613524 then
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_AHXfXu)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 4292) - 4292),(2 * 0))
-_vRGqoB=407081
-elseif _vRGqoB==832388 then
-_AHXfXu[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 9731) - 9731)
-_vRGqoB=51724
-elseif _vRGqoB==599714 then
-local _MYyoIx = false
-_vRGqoB=910246
-elseif _vRGqoB==583853 then
-if (1 == 2) then for _hwsGYN = 1, 5 do local _yRwNOw = _hwsGYN * 9490 end end
-_vRGqoB=955057
-elseif _vRGqoB==766777 then
-_JvGbsd[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-_vRGqoB=950437
-elseif _vRGqoB==950437 then
-_sBlLnI=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vRGqoB=662865
-elseif _vRGqoB==763359 then
-if (1 == 2) then local _wBSwZF = (8136 + 8142); local _NkYFzr = _wBSwZF * 2 end
-_vRGqoB=612102
-elseif _vRGqoB==337992 then
-_GIWhBo[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 1010) - 1010)
-_vRGqoB=763359
-elseif _vRGqoB==51724 then
-_AHXfXu[__sdec("\102\085\122\112\113\132")]=(2 * 4)
-_vRGqoB=773065
-elseif _vRGqoB==942828 then
-_OLMQhQ[__sdec("\092\109\126\113\122\128")]=_AHXfXu
-_vRGqoB=227035
-elseif _vRGqoB==661589 then
-_GIWhBo[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-933) + 1188),((224 + 332) - 332),((124 + 2231) - 2231))
-_vRGqoB=337992
-elseif _vRGqoB==573962 then
-_JvGbsd[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_iGeQiv,(9553 + (-9453)))
-_vRGqoB=362884
-elseif _vRGqoB==773065 then
-_AHXfXu[__sdec("\092\109\126\113\122\128")]=_JvGbsd
-_vRGqoB=912191
-elseif _vRGqoB==912191 then
-local _xFyXtE = true
-_vRGqoB=613524
-elseif _vRGqoB==612045 then
-_OLMQhQ[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((5126 + (-5122)),(2 * 2))
-_vRGqoB=607302
-elseif _vRGqoB==575668 then
-_GIWhBo[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 3),(2 * 2))
-_vRGqoB=355139
-elseif _vRGqoB==955057 then
-_sBlLnI[__sdec("\092\109\126\113\122\128")]=_JvGbsd
-_vRGqoB=415818
-elseif _vRGqoB==415818 then
-_GIWhBo=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vRGqoB=575668
-elseif _vRGqoB==607302 then
-local _pbWriA = true
-_vRGqoB=259586
-elseif _vRGqoB==55240 then
-_JvGbsd[__sdec("\102\085\122\112\113\132")]=((-6960) + 6967)
-_vRGqoB=766777
-elseif _vRGqoB==705734 then
-_JvGbsd=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vRGqoB=932886
-elseif _vRGqoB==986347 then
-_GIWhBo[__sdec("\092\109\126\113\122\128")]=_JvGbsd
-_vRGqoB=459089
-elseif _vRGqoB==662865 then
-_sBlLnI[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((2 + 3832) - 3832),_aCuchQ)
-_vRGqoB=745791
-elseif _vRGqoB==910246 then
-_AHXfXu[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_JNlDpK
-_vRGqoB=832388
-elseif _vRGqoB==459089 then
-_AHXfXu=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vRGqoB=810528
-elseif _vRGqoB==745791 then
-_sBlLnI[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-2030) + 2038),(2 * 0))
-_vRGqoB=673919
-elseif _vRGqoB==362884 then
-_JvGbsd[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 3447) - 3447)
-_vRGqoB=55240
-elseif _vRGqoB==702860 then
-_OLMQhQ[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 4302) - 4302)
-_vRGqoB=443843
-elseif _vRGqoB==738690 then
-_sBlLnI[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(7529 + (-7529))
-_vRGqoB=434014
-elseif _vRGqoB==434014 then
-_sBlLnI[__sdec("\102\085\122\112\113\132")]=(7 * 1)
-_vRGqoB=583853
-elseif _vRGqoB==673919 then
-_sBlLnI[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((245 + 7183) - 7183),((-2865) + 3073),(5789 + (-5681)))
-_vRGqoB=738690
-elseif _vRGqoB==810528 then
-local _faZrrs = (8425 + 5804) * 1
-_vRGqoB=295653
-elseif _vRGqoB==214909 then
-_AHXfXu[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 1),_aCuchQ+(2 * 1))
-_vRGqoB=599714
-elseif _vRGqoB==355139 then
-_GIWhBo[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-367) + 373),_aCuchQ-((1 + 5251) - 5251))
-_vRGqoB=661589
+_fikuwL=366123
+elseif _fikuwL==366123 then
+if (3 * 3) == 10 then for _zPTdbP = 1, 4 do local _yRrFcd = _zPTdbP * 8242 end end
+_fikuwL=855814
+elseif _fikuwL==5739 then
+local _heIwvO = false
+_fikuwL=782440
+elseif _fikuwL==855814 then
+local _MgHZBC = (2022 - 2230)
+_fikuwL=221590
+elseif _fikuwL==56744 then
+local _lMljZv = (745 * 2937) * 5
+_fikuwL=943080
 end
 end
 end
-_CkXnBs[352788](((12 + 5904) - 5904),Color3[__sdec("\114\126\123\121\094\083\078")](((235 + 9489) - 9489),(2 * 19),((54 + 9078) - 9078)),((-4023) + 4033))
-_CkXnBs[352788]((2 * 141),Color3[__sdec("\114\126\123\121\094\083\078")](((28 + 1022) - 1022),((-22) + 170),((-6273) + 6355)),(7614 + (-7604)))
-task[__sdec("\127\124\109\131\122")](function()local _HooTrA
-local _iANHtd=378630
-while _iANHtd~=0 do
-if _iANHtd==598258 then
-local _FSDnRY = (3254 + 2413)
-_iANHtd=879538
-elseif _iANHtd==378630 then
-local _wUTsAG = (681 + 1117)
-_iANHtd=598258
-elseif _iANHtd==616523 then
-if (3 * 3) == 10 then for _CniSMV = 1, 5 do local _lhNmkx = _CniSMV * 3540 end end
-_iANHtd=750453
-elseif _iANHtd==172374 then
-_HooTrA=(6725 + (-6725))
-_iANHtd=616523
-elseif _iANHtd==962001 then
-while _rKWwUc and _GJyrSN[__sdec("\092\109\126\113\122\128")]do
-_HooTrA=((1 + 4536) - 4536)-_HooTrA
-for _qKzfAg,_feBfwR in ipairs(_TewbSs)do
-local _xTUDzU=(_feBfwR[__sdec("\115\126\123\129\124")]==_HooTrA)
-_VGOuHF:Create(
-_feBfwR[__sdec("\114\126\109\121\113")],
-TweenInfo[__sdec("\122\113\131")](0.55,Enum[__sdec("\081\109\127\117\122\115\095\128\133\120\113")][__sdec("\095\117\122\113")],Enum[__sdec("\081\109\127\117\122\115\080\117\126\113\111\128\117\123\122")][__sdec("\085\122\091\129\128")]),
-{[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=_xTUDzU and((-1186) + 1186)or 0.55}
+_ybbORd[566549]((8973 + (-8970)),(2 * 6),(1846 + (-1846)))
+_ybbORd[566549]((231 + (-212)),(9518 + (-9508)),0.02)
+_ybbORd[984625]=function(_PKzJfC,_oUrvHz,_UPUPbC)local _qQZCfG,_HKYjWC,_gHiAID,_WNtxvg,_QxjLYx
+local _JQlisR=253171
+while _JQlisR~=0 do
+if _JQlisR==370091 then
+_WNtxvg[__sdec("\114\097\134\124\125\144")]=((8 + 3832) - 3832)
+_JQlisR=58233
+elseif _JQlisR==622463 then
+_QxjLYx[__sdec("\104\121\138\125\134\140")]=_WNtxvg
+_JQlisR=702809
+elseif _JQlisR==343049 then
+_gHiAID[__sdec("\104\121\138\125\134\140")]=_qQZCfG
+_JQlisR=911844
+elseif _JQlisR==351060 then
+_QxjLYx[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((3396 + (-3392)),(2 * 2))
+_JQlisR=922362
+elseif _JQlisR==565104 then
+_HKYjWC[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((5 * 49),(2 * 104),((-7444) + 7552))
+_JQlisR=370835
+elseif _JQlisR==15615 then
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_WNtxvg)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 8443) - 8443),(2 * 0))
+_JQlisR=304385
+elseif _JQlisR==92738 then
+_QxjLYx[__sdec("\114\097\134\124\125\144")]=((9 + 4519) - 4519)
+_JQlisR=622463
+elseif _JQlisR==215658 then
+_QxjLYx[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_JQlisR=92738
+elseif _JQlisR==581820 then
+_WNtxvg[__sdec("\104\121\138\125\134\140")]=_qQZCfG
+_JQlisR=264511
+elseif _JQlisR==680011 then
+_gHiAID[__sdec("\114\097\134\124\125\144")]=(2 * 4)
+_JQlisR=343049
+elseif _JQlisR==243117 then
+_qQZCfG[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_PKzJfC,((100 + 3016) - 3016))
+_JQlisR=297960
+elseif _JQlisR==830919 then
+_HKYjWC[__sdec("\114\097\134\124\125\144")]=(5600 + (-5593))
+_JQlisR=660279
+elseif _JQlisR==370835 then
+local _nOaYYv = (2716 + 9446) * 3
+_JQlisR=673738
+elseif _JQlisR==188781 then
+_gHiAID[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((6 + 4913) - 4913),(4170 + (-4166)))
+_JQlisR=761428
+elseif _JQlisR==681740 then
+_WNtxvg[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 7),(2 * 7))
+_JQlisR=711862
+elseif _JQlisR==702809 then
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_QxjLYx)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((1432 + (-1431)),((0 + 4184) - 4184))
+_JQlisR=0
+elseif _JQlisR==253171 then
+_qQZCfG=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_JQlisR=74636
+elseif _JQlisR==572851 then
+_gHiAID=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_JQlisR=188781
+elseif _JQlisR==322895 then
+local _oFkywA = false
+_JQlisR=565104
+elseif _JQlisR==761428 then
+_gHiAID[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-8659) + 8665),_UPUPbC-(1079 + (-1078)))
+_JQlisR=13076
+elseif _JQlisR==620373 then
+if type(1) == "string" then local _kntwEK = (4306 + 3430); local _uYqQCu = _kntwEK * 2 end
+_JQlisR=581820
+elseif _JQlisR==264511 then
+local _YJsdCU = (735 * 4447)
+_JQlisR=15615
+elseif _JQlisR==749586 then
+_QxjLYx[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((4682 + (-4427)),(2 * 126),((-1566) + 1806))
+_JQlisR=215658
+elseif _JQlisR==673738 then
+_HKYjWC[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 2059) - 2059)
+_JQlisR=830919
+elseif _JQlisR==911844 then
+_WNtxvg=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_JQlisR=681740
+elseif _JQlisR==29731 then
+_HKYjWC[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-5003) + 5005),_UPUPbC)
+_JQlisR=485421
+elseif _JQlisR==74636 then
+_qQZCfG[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((18 + 75) - 75),_UPUPbC+(2 * 7))
+_JQlisR=243117
+elseif _JQlisR==711862 then
+_WNtxvg[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 1),_UPUPbC+((-7099) + 7101))
+_JQlisR=80669
+elseif _JQlisR==58233 then
+if (3 * 3) == 10 then local _ZAxuaQ = (8994 + 528); local _oXpoDb = _ZAxuaQ * 2 end
+_JQlisR=620373
+elseif _JQlisR==80669 then
+_WNtxvg[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_oUrvHz
+_JQlisR=691095
+elseif _JQlisR==363702 then
+_gHiAID[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_JQlisR=680011
+elseif _JQlisR==660279 then
+local _YqFYix = (519 * 9883) * 5
+_JQlisR=636726
+elseif _JQlisR==13076 then
+_gHiAID[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),(2 * 112),((124 + 3539) - 3539))
+_JQlisR=363702
+elseif _JQlisR==304385 then
+_QxjLYx=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_JQlisR=351060
+elseif _JQlisR==691095 then
+_WNtxvg[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_JQlisR=370091
+elseif _JQlisR==485421 then
+_HKYjWC[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 4),((0 + 1342) - 1342))
+_JQlisR=322895
+elseif _JQlisR==636726 then
+_HKYjWC[__sdec("\104\121\138\125\134\140")]=_qQZCfG
+_JQlisR=572851
+elseif _JQlisR==41897 then
+_qQZCfG[__sdec("\114\097\134\124\125\144")]=(7 * 1)
+_JQlisR=861245
+elseif _JQlisR==297960 then
+_qQZCfG[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 412) - 412)
+_JQlisR=41897
+elseif _JQlisR==861245 then
+_qQZCfG[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+_JQlisR=162521
+elseif _JQlisR==922362 then
+_QxjLYx[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((4 + 5713) - 5713),((-8473) + 8476))
+_JQlisR=749586
+elseif _JQlisR==162521 then
+_HKYjWC=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_JQlisR=29731
+end
+end
+end
+_ybbORd[984625]((2 * 6),Color3[__sdec("\126\138\135\133\106\095\090")](((-2189) + 2424),((38 + 1043) - 1043),((54 + 412) - 412)),((10 + 6719) - 6719))
+_ybbORd[984625](((282 + 8317) - 8317),Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 14),(2 * 74),(8292 + (-8210))),(2 * 5))
+task[__sdec("\139\136\121\143\134")](function()local _OCrINR
+local _dLwoex=79966
+while _dLwoex~=0 do
+if _dLwoex==128987 then
+local _UIYmzY = (282 + 4444) * 6
+_dLwoex=688981
+elseif _dLwoex==688981 then
+if (10 % 3) == 0 then local _OxwzIT = false; if _OxwzIT then local _qgtejL = 280 end end
+_dLwoex=851429
+elseif _dLwoex==700029 then
+_OCrINR=(2 * 0)
+_dLwoex=128987
+elseif _dLwoex==953941 then
+while _TufYqX and _RyjOuJ[__sdec("\104\121\138\125\134\140")]do
+_OCrINR=((1 + 7977) - 7977)-_OCrINR
+for _ariLdK,_RbCcis in ipairs(_hmPuAF)do
+local _chHHOg=(_RbCcis[__sdec("\127\138\135\141\136")]==_OCrINR)
+_RBSqon:Create(
+_RbCcis[__sdec("\126\138\121\133\125")],
+TweenInfo[__sdec("\134\125\143")](0.55,Enum[__sdec("\093\121\139\129\134\127\107\140\145\132\125")][__sdec("\107\129\134\125")],Enum[__sdec("\093\121\139\129\134\127\092\129\138\125\123\140\129\135\134")][__sdec("\097\134\103\141\140")]),
+{[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=_chHHOg and(5038 + (-5038))or 0.55}
 ):Play()
-_VGOuHF:Create(
-_feBfwR[__sdec("\127\128\126\123\119\113")],
-TweenInfo[__sdec("\122\113\131")](0.55,Enum[__sdec("\081\109\127\117\122\115\095\128\133\120\113")][__sdec("\095\117\122\113")],Enum[__sdec("\081\109\127\117\122\115\080\117\126\113\111\128\117\123\122")][__sdec("\085\122\091\129\128")]),
-{[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=_xTUDzU and 0.1 or 0.85}
+_RBSqon:Create(
+_RbCcis[__sdec("\139\140\138\135\131\125")],
+TweenInfo[__sdec("\134\125\143")](0.55,Enum[__sdec("\093\121\139\129\134\127\107\140\145\132\125")][__sdec("\107\129\134\125")],Enum[__sdec("\093\121\139\129\134\127\092\129\138\125\123\140\129\135\134")][__sdec("\097\134\103\141\140")]),
+{[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=_chHHOg and 0.1 or 0.85}
 ):Play()
 end
-task[__sdec("\131\109\117\128")](0.6)
+task[__sdec("\143\121\129\140")](0.6)
 end
-_iANHtd=848253
-elseif _iANHtd==750453 then
-local _hPPQzk = true
-_iANHtd=962001
-elseif _iANHtd==848253 then
-local _GsWulS = true
-_iANHtd=0
-elseif _iANHtd==879538 then
-if false then local _zkjkZK = true; if _zkjkZK then local _vhztqE = 3279 end end
-_iANHtd=172374
+_dLwoex=513804
+elseif _dLwoex==79966 then
+if (1 == 2) then for _YBxdLE = 1, 5 do local _Iqruwo = _YBxdLE * 7426 end end
+_dLwoex=700029
+elseif _dLwoex==292727 then
+local _vwTfWs = (6803 - 3123) * 6
+_dLwoex=0
+elseif _dLwoex==851429 then
+local _BoBgrM = (5644 * 1423)
+_dLwoex=953941
+elseif _dLwoex==513804 then
+local _vyhdTQ = (4124 + 6057)
+_dLwoex=292727
 end
 end
 end)
-local _whtdyc=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_whtdyc[__sdec("\090\109\121\113")]=__sdec("\082\113\127\128\117\130\113\078\109\122\122\113\126")
-_whtdyc[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")]((8014 + (-8013)),-(2 * 12),(2 * 0),((62 + 9433) - 9433))
-_whtdyc[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((12 + 6749) - 6749),((-9644) + 9748))
-_whtdyc[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3324 + (-3308)),((44 + 5699) - 5699),((52 + 6112) - 6112))
-_whtdyc[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_whtdyc[__sdec("\079\120\117\124\127\080\113\127\111\113\122\112\109\122\128\127")]=true
-_whtdyc[__sdec("\102\085\122\112\113\132")]=((4 + 7498) - 7498)
-_whtdyc[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _BIiplf=Instance[__sdec("\122\113\131")](__sdec("\097\085\083\126\109\112\117\113\122\128"))
-_BIiplf[__sdec("\079\123\120\123\126")]=ColorSequence[__sdec("\122\113\131")]({
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.0,Color3[__sdec("\114\126\123\121\094\083\078")](((14 + 5679) - 5679),((34 + 9791) - 9791),(9431 + (-9375)))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](0.65,Color3[__sdec("\114\126\123\121\094\083\078")](((22 + 6732) - 6732),(2 * 29),((-7433) + 7485))),
-ColorSequenceKeypoint[__sdec("\122\113\131")](1.0,Color3[__sdec("\114\126\123\121\094\083\078")](((64 + 63) - 63),(1353 + (-1333)),(5409 + (-5375))))
+local _icAHlY=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_icAHlY[__sdec("\102\121\133\125")]=__sdec("\094\125\139\140\129\142\125\090\121\134\134\125\138")
+_icAHlY[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((-694) + 695),-(2 * 12),(2 * 0),((62 + 2228) - 2228))
+_icAHlY[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 6),(2 * 52))
+_icAHlY[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2871 + (-2855)),(2 * 22),(2 * 26))
+_icAHlY[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_icAHlY[__sdec("\091\132\129\136\139\092\125\139\123\125\134\124\121\134\140\139")]=true
+_icAHlY[__sdec("\114\097\134\124\125\144")]=(6190 + (-6186))
+_icAHlY[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _BwzHGx=Instance[__sdec("\134\125\143")](__sdec("\109\097\095\138\121\124\129\125\134\140"))
+_BwzHGx[__sdec("\091\135\132\135\138")]=ColorSequence[__sdec("\134\125\143")]({
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.0,Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 7),(2441 + (-2407)),((56 + 1458) - 1458))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](0.65,Color3[__sdec("\126\138\135\133\106\095\090")](((-6368) + 6390),((58 + 4501) - 4501),(2 * 26))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](1.0,Color3[__sdec("\126\138\135\133\106\095\090")](((64 + 4139) - 4139),((-3080) + 3100),((34 + 8373) - 8373)))
 })
-_BIiplf[__sdec("\094\123\128\109\128\117\123\122")]=(3 * 5)
-_BIiplf[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _EbTysN=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_EbTysN[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((2 * 0),((10 + 1472) - 1472))
-_EbTysN[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _gxvtid=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_gxvtid[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")]((5 * 49),(2 * 102),(2 * 51))
-_gxvtid[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.35
-_gxvtid[__sdec("\096\116\117\111\119\122\113\127\127")]=1.4
-_gxvtid[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _qJWPEA=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_qJWPEA[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 8748) - 8748),((-2810) + 2830),((-2737) + 2737),(3 * 5))
-_qJWPEA[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((0 + 9671) - 9671),-((10 + 9819) - 9819),(4556 + (-4555)),-((11 + 3944) - 3944))
-_qJWPEA[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((244 + 5793) - 5793),((251 + 4311) - 4311),((255 + 7310) - 7310))
-_qJWPEA[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 6638) - 6638)
-_qJWPEA[__sdec("\102\085\122\112\113\132")]=(120 + (-115))
-_qJWPEA[__sdec("\092\109\126\113\122\128")]=_whtdyc
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_qJWPEA)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 8228) - 8228),((0 + 4133) - 4133))
-local _kPwHtQ=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_kPwHtQ[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 24),((54 + 1296) - 1296))
-_kPwHtQ[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 4),(2 * 2))
-_kPwHtQ[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=(776 + (-775))
-_kPwHtQ[__sdec("\102\085\122\112\113\132")]=(2 * 3)
-_kPwHtQ[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _QoIVpD=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-local _WDTABV = false
-_QoIVpD[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-6976) + 6984),((10 + 3548) - 3548))
-_QoIVpD[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,(2 * 0))
-_QoIVpD[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 12),(2 * 21))
-_QoIVpD[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((5 * 23),(2 * 34),(7338 + (-7302)))
-_QoIVpD[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 6189) - 6189)
-_QoIVpD[__sdec("\102\085\122\112\113\132")]=((-702) + 708)
-_QoIVpD[__sdec("\092\109\126\113\122\128")]=_kPwHtQ
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_QoIVpD)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((0 + 119) - 119),((2 + 3736) - 3736))
-local _biRaYW={
-{[__sdec("\131")]=(2 * 19),[__sdec("\116")]=((14 + 5656) - 5656),[__sdec("\133")]=(2 * 15),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-2682) + 2702),((118 + 288) - 288),(2 * 31))},
-{[__sdec("\131")]=((30 + 8776) - 8776),[__sdec("\116")]=((13 + 2655) - 2655),[__sdec("\133")]=(2 * 10),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")]((5590 + (-5562)),((-5136) + 5280),((76 + 9348) - 9348))},
-{[__sdec("\131")]=((20 + 5400) - 5400),[__sdec("\116")]=(2 * 6),[__sdec("\133")]=((11 + 7992) - 7992),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 20),((172 + 2022) - 2022),(2026 + (-1934)))}
+_BwzHGx[__sdec("\106\135\140\121\140\129\135\134")]=((15 + 6241) - 6241)
+_BwzHGx[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _YYhGEb=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_YYhGEb[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((2 * 0),((10 + 7009) - 7009))
+_YYhGEb[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _bEohZj=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_bEohZj[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((9007 + (-8762)),((-9237) + 9441),((102 + 5213) - 5213))
+_bEohZj[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.35
+_bEohZj[__sdec("\108\128\129\123\131\134\125\139\139")]=1.4
+_bEohZj[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _EIaSKx=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_EIaSKx[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 4717) - 4717),(2 * 10),(2 * 0),((-5327) + 5342))
+_EIaSKx[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](((0 + 6044) - 6044),-((-8713) + 8723),((1 + 4253) - 4253),-((11 + 7365) - 7365))
+_EIaSKx[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((244 + 4310) - 4310),((-7819) + 8070),((-3509) + 3764))
+_EIaSKx[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(3636 + (-3636))
+_EIaSKx[__sdec("\114\097\134\124\125\144")]=(9788 + (-9783))
+_EIaSKx[__sdec("\104\121\138\125\134\140")]=_icAHlY
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_EIaSKx)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((7146 + (-7145)),(1954 + (-1954)))
+local _MIZqbT=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_MIZqbT[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((48 + 2843) - 2843),((-1083) + 1137))
+_MIZqbT[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 4),(4016 + (-4012)))
+_MIZqbT[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 8386) - 8386)
+_MIZqbT[__sdec("\114\097\134\124\125\144")]=((-7008) + 7014)
+_MIZqbT[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _PHJcuo=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_PHJcuo[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-4872) + 4880),(2 * 5))
+_PHJcuo[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,((0 + 1635) - 1635))
+if ("x" == "y") then local _nXhPwQ = (568 + 4680); local _WOvSfQ = _nXhPwQ * 2 end
+_PHJcuo[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-2806) + 2830),(2 * 21))
+_PHJcuo[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((8518 + (-8403)),((68 + 9612) - 9612),(5762 + (-5726)))
+_PHJcuo[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_PHJcuo[__sdec("\114\097\134\124\125\144")]=((6 + 5024) - 5024)
+_PHJcuo[__sdec("\104\121\138\125\134\140")]=_MIZqbT
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_PHJcuo)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((7134 + (-7134)),((-3348) + 3350))
+local _DObiIW={
+{[__sdec("\143")]=((38 + 9937) - 9937),[__sdec("\128")]=((-2594) + 2608),[__sdec("\145")]=(2 * 15),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")]((5727 + (-5707)),(2 * 59),(2 * 31))},
+{[__sdec("\143")]=((30 + 5182) - 5182),[__sdec("\128")]=((13 + 6952) - 6952),[__sdec("\145")]=((20 + 5873) - 5873),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")](((28 + 9699) - 9699),((144 + 583) - 583),((76 + 6893) - 6893))},
+{[__sdec("\143")]=(2 * 10),[__sdec("\128")]=(2 * 6),[__sdec("\145")]=((11 + 8890) - 8890),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-3520) + 3560),((172 + 795) - 795),((-6095) + 6187))}
 }
-for _IIFFSk,_sgufcm in ipairs(_biRaYW)do
-local _cXdCiU=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_cXdCiU[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_sgufcm[__sdec("\131")],_sgufcm[__sdec("\116")])
-_cXdCiU[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,(2 * 0))
-_cXdCiU[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 12),_sgufcm[__sdec("\133")])
-_cXdCiU[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_sgufcm[__sdec("\111\123\120")]
-_cXdCiU[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2071 + (-2071))
-_cXdCiU[__sdec("\102\085\122\112\113\132")]=(7 * 1)
-_cXdCiU[__sdec("\092\109\126\113\122\128")]=_kPwHtQ
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_cXdCiU)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((2 * 0),((5 + 3696) - 3696))
+for _UOpuYs,_oGMnaS in ipairs(_DObiIW)do
+local _OJbhFa=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_OJbhFa[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_oGMnaS[__sdec("\143")],_oGMnaS[__sdec("\128")])
+_OJbhFa[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,(634 + (-634)))
+_OJbhFa[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-8594) + 8618),_oGMnaS[__sdec("\145")])
+_OJbhFa[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_oGMnaS[__sdec("\123\135\132")]
+_OJbhFa[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 8320) - 8320)
+_OJbhFa[__sdec("\114\097\134\124\125\144")]=((7 + 3215) - 3215)
+_OJbhFa[__sdec("\104\121\138\125\134\140")]=_MIZqbT
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_OJbhFa)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((-2514) + 2514),(4180 + (-4175)))
 end
-local _xatFeo={
-{[__sdec("\132")]=((15 + 431) - 431),[__sdec("\133")]=((-4393) + 4427),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((56 + 4083) - 4083),(2 * 35))},
-{[__sdec("\132")]=((31 + 3510) - 3510),[__sdec("\133")]=(947 + (-912)),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((214 + 6148) - 6148),(2229 + (-2157)))},
-{[__sdec("\132")]=((23 + 6773) - 6773),[__sdec("\133")]=((31 + 338) - 338),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 44),(2 * 109),(9975 + (-9720)))},
-{[__sdec("\132")]=((-8643) + 8660),[__sdec("\133")]=((23 + 6568) - 6568),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 6996) - 6996),((214 + 2592) - 2592),(2 * 36))},
-{[__sdec("\132")]=(7217 + (-7188)),[__sdec("\133")]=((24 + 1263) - 1263),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 8498) - 8498),((56 + 4784) - 4784),((70 + 6489) - 6489))},
-{[__sdec("\132")]=((-5472) + 5495),[__sdec("\133")]=((-9483) + 9498),[__sdec("\111\123\120")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-8628) + 8883),((248 + 850) - 850),(2 * 112))}
+local _SrjmSu={
+{[__sdec("\144")]=((15 + 9827) - 9827),[__sdec("\145")]=(2 * 17),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 8357) - 8357),((-456) + 512),((70 + 2129) - 2129))},
+{[__sdec("\144")]=((31 + 2390) - 2390),[__sdec("\145")]=(5 * 7),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")]((94 + 161),(2 * 107),((72 + 8004) - 8004))},
+{[__sdec("\144")]=(8990 + (-8967)),[__sdec("\145")]=((-2083) + 2114),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-617) + 705),((218 + 2809) - 2809),((255 + 5940) - 5940))},
+{[__sdec("\144")]=((17 + 339) - 339),[__sdec("\145")]=((23 + 329) - 329),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),(2 * 107),((72 + 8842) - 8842))},
+{[__sdec("\144")]=((-2760) + 2789),[__sdec("\145")]=(2 * 12),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")]((9946 + (-9691)),(2 * 28),((-8638) + 8708))},
+{[__sdec("\144")]=((23 + 7358) - 7358),[__sdec("\145")]=(3 * 5),[__sdec("\123\135\132")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((248 + 1713) - 1713),(2 * 112))}
 }
-for _odZAVY,_LhhtoV in ipairs(_xatFeo)do
-local _MYqPhi=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_MYqPhi[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((121 + (-117)),((4 + 1574) - 1574))
-_MYqPhi[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_LhhtoV[__sdec("\132")],_LhhtoV[__sdec("\133")])
-_MYqPhi[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_LhhtoV[__sdec("\111\123\120")]
-_MYqPhi[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2027 + (-2027))
-_MYqPhi[__sdec("\102\085\122\112\113\132")]=((-490) + 498)
-_MYqPhi[__sdec("\092\109\126\113\122\128")]=_kPwHtQ
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_MYqPhi)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 3771) - 3771),((0 + 1287) - 1287))
+for _oIxhDJ,_CtvAGE in ipairs(_SrjmSu)do
+local _QcGAxX=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_QcGAxX[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 2),(2 * 2))
+_QcGAxX[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_CtvAGE[__sdec("\144")],_CtvAGE[__sdec("\145")])
+_QcGAxX[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_CtvAGE[__sdec("\123\135\132")]
+_QcGAxX[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_QcGAxX[__sdec("\114\097\134\124\125\144")]=(2 * 4)
+_QcGAxX[__sdec("\104\121\138\125\134\140")]=_MIZqbT
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_QcGAxX)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 5994) - 5994),((-6811) + 6811))
 end
-local _AlXFDw=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_AlXFDw[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((8 + 1228) - 1228),((8 + 1345) - 1345))
-_AlXFDw[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,0.5)
-_AlXFDw[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((6250 + (-6226)),(5555 + (-5549)))
-_AlXFDw[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 114),(2 * 46))
-_AlXFDw[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((-9684) + 9684)
-_AlXFDw[__sdec("\102\085\122\112\113\132")]=((-8802) + 8811)
-_AlXFDw[__sdec("\092\109\126\113\122\128")]=_kPwHtQ
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_AlXFDw)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 3715) - 3715),((0 + 5714) - 5714))
-local _srqVJz=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"),_AlXFDw)
-_srqVJz[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")]((6676 + (-6421)),((246 + 6821) - 6821),(8668 + (-8493)))
-_srqVJz[__sdec("\096\116\117\111\119\122\113\127\127")]=((-3529) + 3531)
-local _xGbrzg=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_xGbrzg[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((11 + 4989) - 4989),(4135 + (-4125)))
-_xGbrzg[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((42 + 5841) - 5841),(7640 + (-7599)))
-_xGbrzg[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-2110) + 2335),(2 * 21),(6933 + (-6875)))
-_xGbrzg[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(7322 + (-7322))
-_xGbrzg[__sdec("\102\085\122\112\113\132")]=(9869 + (-9862))
-_xGbrzg[__sdec("\092\109\126\113\122\128")]=_kPwHtQ
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_xGbrzg)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-6792) + 6792),((-4415) + 4417))
-local _kVjEXN=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_kVjEXN[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((0 + 779) - 779),(3 * 1),((1 + 4280) - 4280),(2 * 0))
-_kVjEXN[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((4 + 4361) - 4361),((0 + 1922) - 1922))
-_kVjEXN[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-952) + 1207),((216 + 1082) - 1082),((92 + 4644) - 4644))
-_kVjEXN[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((-8538) + 8538)
-_kVjEXN[__sdec("\102\085\122\112\113\132")]=(1112 + (-1104))
-_kVjEXN[__sdec("\092\109\126\113\122\128")]=_xGbrzg
-local _kWxEet=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_kWxEet[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-103) + 125),((-7529) + 7551))
-_kWxEet[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((1 + 2737) - 2737),-((28 + 3077) - 3077),(2 * 0),((-2192) + 2197))
-_kWxEet[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((-8090) + 8091)
-_kWxEet[__sdec("\102\085\122\112\113\132")]=(352 + (-345))
-_kWxEet[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _UeTpEk=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_UeTpEk[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((9964 + (-9946)),(2 * 9))
-_UeTpEk[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((-4214) + 4216),(3916 + (-3914)))
-_UeTpEk[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=(5955 + (-5954))
-_UeTpEk[__sdec("\102\085\122\112\113\132")]=((7 + 8000) - 8000)
-_UeTpEk[__sdec("\092\109\126\113\122\128")]=_kWxEet
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_UeTpEk)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 3369) - 3369),((0 + 7763) - 7763))
-local _vUDEOF=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"),_UeTpEk)
-_vUDEOF[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 17),(2 * 79),(1175 + (-1093)))
-_vUDEOF[__sdec("\096\116\117\111\119\122\113\127\127")]=3.5
-local _vjZLbq=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_vjZLbq[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 4),(2 * 3))
-_vjZLbq[__sdec("\077\122\111\116\123\126\092\123\117\122\128")]=Vector2[__sdec("\122\113\131")](0.5,0.5)
-_vjZLbq[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((11 + 9533) - 9533),(3075 + (-3073)))
-_vjZLbq[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 22),(9935 + (-9873)))
-_vjZLbq[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_vjZLbq[__sdec("\102\085\122\112\113\132")]=((8 + 6760) - 6760)
-_vjZLbq[__sdec("\092\109\126\113\122\128")]=_kWxEet
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_vjZLbq)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 35) - 35),((-9076) + 9076))
-local _DqiPRB=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\088\109\110\113\120"))
-_DqiPRB[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 8991) - 8991),-(2 * 48),((0 + 5089) - 5089),((16 + 1805) - 1805))
-_DqiPRB[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((4073 + (-4009)),(4085 + (-4077)))
-_DqiPRB[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 5892) - 5892)
-_DqiPRB[__sdec("\096\113\132\128")]=__sdec("\082\077\094\089\044\095\096\077\096\097\095")
-_DqiPRB[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(2 * 113),(2 * 67))
-_DqiPRB[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_DqiPRB[__sdec("\096\113\132\128\095\117\134\113")]=((10 + 6199) - 6199)
-_DqiPRB[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")]=Enum[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")][__sdec("\088\113\114\128")]
-_DqiPRB[__sdec("\102\085\122\112\113\132")]=((-2067) + 2074)
-_DqiPRB[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _kiwRrx=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\088\109\110\113\120"))
-_kiwRrx[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 1020) - 1020),-(2 * 38),(2 * 0),((-6066) + 6090))
-_kiwRrx[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((8190 + (-8126)),((24 + 1674) - 1674))
-_kiwRrx[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((-4169) + 4170)
-_kiwRrx[__sdec("\096\113\132\128")]=__sdec("\085\122\117\128\117\109\120\117\134\117\122\115\058\058\058")
-_kiwRrx[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((198 + 2992) - 2992),(3 * 85),(2 * 110))
-_kiwRrx[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\095\113\121\117\110\123\120\112")]
-_kiwRrx[__sdec("\096\113\132\128\095\117\134\113")]=(5638 + (-5627))
-_kiwRrx[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")]=Enum[__sdec("\096\113\132\128\100\077\120\117\115\122\121\113\122\128")][__sdec("\088\113\114\128")]
-_kiwRrx[__sdec("\096\113\132\128\096\126\129\122\111\109\128\113")]=Enum[__sdec("\096\113\132\128\096\126\129\122\111\109\128\113")][__sdec("\077\128\081\122\112")]
-_kiwRrx[__sdec("\102\085\122\112\113\132")]=((-2587) + 2594)
-_kiwRrx[__sdec("\092\109\126\113\122\128")]=_whtdyc
-local _gIEwXl=__sdec("\085\122\117\128\117\109\120\117\134\117\122\115\058\058\058")
-_CkXnBs[829600]=function(_aUqCkv)local _KnTibf=730244
-while _KnTibf~=0 do
-if _KnTibf==420609 then
-local _MhqWLO = (8845 - 1096)
-_KnTibf=0
-elseif _KnTibf==332374 then
-local _BtwZRc = (4859 + 5263) * 5
-_KnTibf=37702
-elseif _KnTibf==37702 then
-local _LHTJOp = (3779 + 3884) * 1
-_KnTibf=764025
-elseif _KnTibf==392526 then
-if false then for _DvVYbB = 1, 5 do local _EYvCtt = _DvVYbB * 9621 end end
-_KnTibf=420609
-elseif _KnTibf==264598 then
-_kiwRrx[__sdec("\096\113\132\128")]=_aUqCkv
-_KnTibf=392526
-elseif _KnTibf==764025 then
-local _DCccXZ = false
-_KnTibf=267701
-elseif _KnTibf==771727 then
-_gIEwXl=_aUqCkv
-_KnTibf=332374
-elseif _KnTibf==267701 then
-if ("x" == "y") then local _KVIGAm = false; if _KVIGAm then local _sVlsDz = 8026 end end
-_KnTibf=264598
-elseif _KnTibf==730244 then
-if _aUqCkv==_gIEwXl then return end
-_KnTibf=771727
+local _UcnZhL=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_UcnZhL[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((8 + 9063) - 9063),(2 * 4))
+_UcnZhL[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,0.5)
+_UcnZhL[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((24 + 5516) - 5516),(2 * 3))
+_UcnZhL[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 3580) - 3580),(2 * 114),((92 + 74) - 74))
+_UcnZhL[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 8066) - 8066)
+_UcnZhL[__sdec("\114\097\134\124\125\144")]=((9 + 4740) - 4740)
+_UcnZhL[__sdec("\104\121\138\125\134\140")]=_MIZqbT
+local _aQXGeV = (6909 + 9721)
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_UcnZhL)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 7255) - 7255),(3104 + (-3104)))
+local _iTjMej=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"),_UcnZhL)
+_iTjMej[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 2516) - 2516),((-7229) + 7475),(5 * 35))
+_iTjMej[__sdec("\108\128\129\123\131\134\125\139\139")]=(2 * 1)
+local _CwOwUY=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_CwOwUY[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((11 + 5634) - 5634),((10 + 4033) - 4033))
+_CwOwUY[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 21),((41 + 9015) - 9015))
+_CwOwUY[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-5522) + 5747),((42 + 3467) - 3467),((-6140) + 6198))
+_CwOwUY[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 9829) - 9829)
+_CwOwUY[__sdec("\114\097\134\124\125\144")]=((7 + 9948) - 9948)
+_CwOwUY[__sdec("\104\121\138\125\134\140")]=_MIZqbT
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_CwOwUY)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((8144 + (-8144)),((2 + 8102) - 8102))
+local _lpZFUQ=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_lpZFUQ[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((0 + 9274) - 9274),((3 + 3638) - 3638),(3700 + (-3699)),(2 * 0))
+_lpZFUQ[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 2),((0 + 2308) - 2308))
+_lpZFUQ[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((216 + 7089) - 7089),((92 + 6463) - 6463))
+_lpZFUQ[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-953) + 953)
+_lpZFUQ[__sdec("\114\097\134\124\125\144")]=((-2336) + 2344)
+_lpZFUQ[__sdec("\104\121\138\125\134\140")]=_CwOwUY
+local _pPSyHj=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_pPSyHj[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 11),((22 + 7345) - 7345))
+_pPSyHj[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](((1 + 770) - 770),-((28 + 1163) - 1163),((-5414) + 5414),((5 + 5814) - 5814))
+if ("x" == "y") then local _nhygyf = false; if _nhygyf then local _ZdqSbV = 9327 end end
+_pPSyHj[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 5366) - 5366)
+_pPSyHj[__sdec("\114\097\134\124\125\144")]=(7 * 1)
+_pPSyHj[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _AswSBH=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_AswSBH[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 9),(2 * 9))
+_AswSBH[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 1),((-7192) + 7194))
+_AswSBH[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 1399) - 1399)
+_AswSBH[__sdec("\114\097\134\124\125\144")]=((7 + 5091) - 5091)
+_AswSBH[__sdec("\104\121\138\125\134\140")]=_pPSyHj
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_AswSBH)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 3619) - 3619),(2 * 0))
+local _bUTwuo=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"),_AswSBH)
+_bUTwuo[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 17),(2 * 79),((82 + 2392) - 2392))
+_bUTwuo[__sdec("\108\128\129\123\131\134\125\139\139")]=3.5
+local _TOEVDo=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_TOEVDo[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 4),((-3697) + 3703))
+_TOEVDo[__sdec("\089\134\123\128\135\138\104\135\129\134\140")]=Vector2[__sdec("\134\125\143")](0.5,0.5)
+_TOEVDo[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-833) + 844),((2 + 8301) - 8301))
+_TOEVDo[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),(2 * 22),(2 * 31))
+_TOEVDo[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 9558) - 9558)
+_TOEVDo[__sdec("\114\097\134\124\125\144")]=(3380 + (-3372))
+_TOEVDo[__sdec("\104\121\138\125\134\140")]=_pPSyHj
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_TOEVDo)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((-8154) + 8155),((0 + 5321) - 5321))
+local _WmovTx=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\100\121\122\125\132"))
+_WmovTx[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 7459) - 7459),-((96 + 1196) - 1196),((-5430) + 5430),((16 + 2571) - 2571))
+_WmovTx[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 32),(2 * 4))
+_WmovTx[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 8625) - 8625)
+_WmovTx[__sdec("\108\125\144\140")]=__sdec("\094\089\106\101\056\107\108\089\108\109\107")
+_WmovTx[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((226 + 889) - 889),(2 * 67))
+_WmovTx[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_WmovTx[__sdec("\108\125\144\140\107\129\146\125")]=((-4778) + 4788)
+_WmovTx[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")]=Enum[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")][__sdec("\100\125\126\140")]
+_WmovTx[__sdec("\114\097\134\124\125\144")]=(6008 + (-6001))
+_WmovTx[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _JdiVwO=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\100\121\122\125\132"))
+_JdiVwO[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((-3875) + 3876),-((-9496) + 9572),((-4579) + 4579),((-2483) + 2507))
+_JdiVwO[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2915 + (-2851)),((24 + 8277) - 8277))
+_JdiVwO[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 5279) - 5279)
+_JdiVwO[__sdec("\108\125\144\140")]=__sdec("\097\134\129\140\129\121\132\129\146\129\134\127\070\070\070")
+_JdiVwO[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((198 + 1332) - 1332),((255 + 4816) - 4816),(2 * 110))
+_JdiVwO[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\107\125\133\129\122\135\132\124")]
+_JdiVwO[__sdec("\108\125\144\140\107\129\146\125")]=((11 + 2599) - 2599)
+_JdiVwO[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")]=Enum[__sdec("\108\125\144\140\112\089\132\129\127\134\133\125\134\140")][__sdec("\100\125\126\140")]
+_JdiVwO[__sdec("\108\125\144\140\108\138\141\134\123\121\140\125")]=Enum[__sdec("\108\125\144\140\108\138\141\134\123\121\140\125")][__sdec("\089\140\093\134\124")]
+_JdiVwO[__sdec("\114\097\134\124\125\144")]=((-6000) + 6007)
+_JdiVwO[__sdec("\104\121\138\125\134\140")]=_icAHlY
+local _XSKZCL=__sdec("\097\134\129\140\129\121\132\129\146\129\134\127\070\070\070")
+_ybbORd[246306]=function(_OlsQvF)local _Pchroc=194709
+while _Pchroc~=0 do
+if _Pchroc==242721 then
+local _PbsVIZ = false
+_Pchroc=278759
+elseif _Pchroc==938081 then
+local _drhjyc = (7455 - 1481) * 2
+_Pchroc=775971
+elseif _Pchroc==278759 then
+_XSKZCL=_OlsQvF
+_Pchroc=85457
+elseif _Pchroc==153677 then
+_JdiVwO[__sdec("\108\125\144\140")]=_OlsQvF
+_Pchroc=90456
+elseif _Pchroc==90456 then
+if false then local _oHegVd = true; if _oHegVd then local _ZuWJhH = 4688 end end
+_Pchroc=0
+elseif _Pchroc==194709 then
+local _nIvHfb = (8345 * 8716)
+_Pchroc=938081
+elseif _Pchroc==775971 then
+if (3 * 3) == 10 then for _GlXLgI = 1, 5 do local _nWzWlv = _GlXLgI * 1960 end end
+_Pchroc=102978
+elseif _Pchroc==85457 then
+local _nkhpEP = (4328 + 4022)
+_Pchroc=153677
+elseif _Pchroc==102978 then
+if _OlsQvF==_XSKZCL then return end
+_Pchroc=242721
 end
 end
 end
-local _xqfryr=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\078\129\128\128\123\122"))
-_xqfryr[__sdec("\090\109\121\113")]=__sdec("\094\113\123\124\113\122\078\129\128\128\123\122")
-_xqfryr[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 73),((-544) + 578))
-_xqfryr[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((0 + 9780) - 9780),(2 * 12),0.12,(2122 + (-2122)))
-_xqfryr[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-1810) + 1982),(2 * 12),((38 + 4292) - 4292))
-_xqfryr[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_xqfryr[__sdec("\096\113\132\128")]=__sdec("\054\044\092\126\123\118\113\111\128\044\064\062\044\100\121\109\127\044\054")
-_xqfryr[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((7800 + (-7545)),(2 * 120),(3839 + (-3659)))
-local _JAhyQb = (3153 * 2567)
-_xqfryr[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_xqfryr[__sdec("\096\113\132\128\095\117\134\113")]=(2 * 6)
-_xqfryr[__sdec("\098\117\127\117\110\120\113")]=false
-_xqfryr[__sdec("\092\109\126\113\122\128")]=_XAaVZl
-local _VGmgJY=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_VGmgJY[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-667) + 667),(2 * 5))
-_VGmgJY[__sdec("\092\109\126\113\122\128")]=_xqfryr
-local _wtsJHZ=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_wtsJHZ[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),(4794 + (-4576)),(2 * 54))
-_wtsJHZ[__sdec("\096\116\117\111\119\122\113\127\127")]=((2 + 8087) - 8087)
-_wtsJHZ[__sdec("\092\109\126\113\122\128")]=_xqfryr
-local _RbODHU=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\078\129\128\128\123\122"))
-_RbODHU[__sdec("\090\109\121\113")]=__sdec("\089\117\122\117\121\117\134\113\078\129\128\128\123\122")
-_RbODHU[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 14),(2 * 13))
-_RbODHU[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((1 + 6533) - 6533),-((68 + 2417) - 2417),((-2916) + 2916),(2 * 4))
-_RbODHU[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((28 + 6258) - 6258),(9343 + (-9225)),(2 * 34))
-_RbODHU[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 614) - 614)
-_RbODHU[__sdec("\096\113\132\128")]=__sdec("\057")
-_RbODHU[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\122\113\131")]((1715 + (-1714)),((-5684) + 5685),((1 + 3977) - 3977))
-_RbODHU[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_RbODHU[__sdec("\096\113\132\128\095\117\134\113")]=(9992 + (-9972))
-_RbODHU[__sdec("\102\085\122\112\113\132")]=(2 * 4)
-_RbODHU[__sdec("\092\109\126\113\122\128")]=_nEEXni
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_RbODHU)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((3693 + (-3693)),(7 * 1))
-local _yLBlOC=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"),_RbODHU)
-_yLBlOC[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 5538) - 5538),((224 + 1508) - 1508),((130 + 2164) - 2164))
-_yLBlOC[__sdec("\096\116\117\111\119\122\113\127\127")]=((-9468) + 9469)
-local _oeDxIj=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\078\129\128\128\123\122"))
-_oeDxIj[__sdec("\090\109\121\113")]=__sdec("\079\120\123\127\113\078\129\128\128\123\122")
-_oeDxIj[__sdec("\095\117\134\113")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((2 * 14),(2 * 13))
-_oeDxIj[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((1 + 7769) - 7769),-(5 * 7),(2 * 0),(8509 + (-8501)))
-_oeDxIj[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((96 + 1899) - 1899),(2918 + (-2900)),(2 * 14))
-_oeDxIj[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 6066) - 6066)
-_oeDxIj[__sdec("\096\113\132\128")]=__sdec("\100")
-_oeDxIj[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\122\113\131")](((1 + 7203) - 7203),((1 + 8285) - 8285),((-6881) + 6882))
-_oeDxIj[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\120\109\111\119")]
-_oeDxIj[__sdec("\096\113\132\128\095\117\134\113")]=(3918 + (-3903))
-_oeDxIj[__sdec("\102\085\122\112\113\132")]=(2 * 4)
-_oeDxIj[__sdec("\092\109\126\113\122\128")]=_nEEXni
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_oeDxIj)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((-3137) + 3137),((-5351) + 5358))
-local _tvStsf=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"),_oeDxIj)
-_tvStsf[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 5801) - 5801),(9221 + (-8997)),(5901 + (-5771)))
-_tvStsf[__sdec("\096\116\117\111\119\122\113\127\127")]=((1 + 3045) - 3045)
-_CkXnBs[238606](_oeDxIj[__sdec("\089\123\129\127\113\078\129\128\128\123\122\061\079\120\117\111\119")]:Connect(function()local _ghLSaH=179037
-while _ghLSaH~=0 do
-if _ghLSaH==32327 then
-if false then local _WOaCNM = false; if _WOaCNM then local _DJXWIy = 6330 end end
-_ghLSaH=640180
-elseif _ghLSaH==216670 then
-local _OOsDYP = (6114 - 6769) * 1
-_ghLSaH=473419
-elseif _ghLSaH==45682 then
-local _ZdbyDp = (1633 + 8434) * 2
-_ghLSaH=783584
-elseif _ghLSaH==448535 then
-local _UlnXms = (4082 + 811)
-_ghLSaH=45682
-elseif _ghLSaH==179037 then
-_xqfryr[__sdec("\092\123\127\117\128\117\123\122")]=_pcUaPY[__sdec("\092\123\127\117\128\117\123\122")]
-_ghLSaH=448535
-elseif _ghLSaH==783584 then
-_pcUaPY[__sdec("\098\117\127\117\110\120\113")]=false
-_ghLSaH=32327
-elseif _ghLSaH==640180 then
-_xqfryr[__sdec("\098\117\127\117\110\120\113")]=true
-_ghLSaH=291643
-elseif _ghLSaH==291643 then
-local _vVAIOp = (8013 * 6281)
-_ghLSaH=216670
-elseif _ghLSaH==473419 then
-if (1 == 2) then local _RRvXLM = true; if _RRvXLM then local _rcKApv = 7224 end end
-_ghLSaH=0
+local _JSjNym=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\090\141\140\140\135\134"))
+_JSjNym[__sdec("\102\121\133\125")]=__sdec("\106\125\135\136\125\134\090\141\140\140\135\134")
+_JSjNym[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((146 + 5984) - 5984),(2 * 17))
+_JSjNym[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](((-5458) + 5458),((24 + 8005) - 8005),0.12,((-876) + 876))
+_JSjNym[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((172 + 377) - 377),(2 * 12),((-6015) + 6053))
+_JSjNym[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((0 + 6507) - 6507)
+_JSjNym[__sdec("\108\125\144\140")]=__sdec("\066\056\104\138\135\130\125\123\140\056\076\074\056\112\133\121\139\056\066")
+_JSjNym[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 7613) - 7613),(2 * 120),(2 * 90))
+_JSjNym[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_JSjNym[__sdec("\108\125\144\140\107\129\146\125")]=((-9205) + 9217)
+_JSjNym[__sdec("\110\129\139\129\122\132\125")]=false
+_JSjNym[__sdec("\104\121\138\125\134\140")]=_MFZWHT
+local _sSqSUe=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_sSqSUe[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((2 * 0),(2 * 5))
+_sSqSUe[__sdec("\104\121\138\125\134\140")]=_JSjNym
+local _ovnFGq=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_ovnFGq[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 9752) - 9752),((218 + 169) - 169),((108 + 7352) - 7352))
+_ovnFGq[__sdec("\108\128\129\123\131\134\125\139\139")]=(2 * 1)
+_ovnFGq[__sdec("\104\121\138\125\134\140")]=_JSjNym
+local _smovlf=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\090\141\140\140\135\134"))
+_smovlf[__sdec("\102\121\133\125")]=__sdec("\101\129\134\129\133\129\146\125\090\141\140\140\135\134")
+_smovlf[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 14),((26 + 9457) - 9457))
+_smovlf[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")](((-2436) + 2437),-(8739 + (-8671)),((0 + 7708) - 7708),((-54) + 62))
+_smovlf[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 14),((-1619) + 1737),((68 + 974) - 974))
+_smovlf[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=((-5007) + 5007)
+_smovlf[__sdec("\108\125\144\140")]=__sdec("\069")
+_smovlf[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\134\125\143")](((1 + 2316) - 2316),((1 + 520) - 520),(3151 + (-3150)))
+_smovlf[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_smovlf[__sdec("\108\125\144\140\107\129\146\125")]=((-6262) + 6282)
+_smovlf[__sdec("\114\097\134\124\125\144")]=((-6818) + 6826)
+_smovlf[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_smovlf)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")]((2 * 0),(7 * 1))
+local _pXJMpm=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"),_smovlf)
+_pXJMpm[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 3965) - 3965),(2 * 112),((130 + 2148) - 2148))
+_pXJMpm[__sdec("\108\128\129\123\131\134\125\139\139")]=((1 + 722) - 722)
+local _YRpwfU=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\090\141\140\140\135\134"))
+_YRpwfU[__sdec("\102\121\133\125")]=__sdec("\091\132\135\139\125\090\141\140\140\135\134")
+_YRpwfU[__sdec("\107\129\146\125")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((-3018) + 3046),((26 + 8348) - 8348))
+_YRpwfU[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")]((3491 + (-3490)),-((35 + 4635) - 4635),((0 + 7573) - 7573),((8 + 4736) - 4736))
+_YRpwfU[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 48),(2 * 9),((-936) + 964))
+_YRpwfU[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_YRpwfU[__sdec("\108\125\144\140")]=__sdec("\112")
+_YRpwfU[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\134\125\143")](((1 + 2360) - 2360),((1 + 8711) - 8711),((1 + 5358) - 5358))
+_YRpwfU[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\132\121\123\131")]
+_YRpwfU[__sdec("\108\125\144\140\107\129\146\125")]=(6292 + (-6277))
+_YRpwfU[__sdec("\114\097\134\124\125\144")]=(994 + (-986))
+_YRpwfU[__sdec("\104\121\138\125\134\140")]=_BQvfIx
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_YRpwfU)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((0 + 3752) - 3752),((-4727) + 4734))
+local _FLbXWl=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"),_YRpwfU)
+_FLbXWl[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 618) - 618),(2 * 112),(2 * 65))
+_FLbXWl[__sdec("\108\128\129\123\131\134\125\139\139")]=((1 + 3317) - 3317)
+_ybbORd[840807](_YRpwfU[__sdec("\101\135\141\139\125\090\141\140\140\135\134\073\091\132\129\123\131")]:Connect(function()local _HoitnV=796851
+while _HoitnV~=0 do
+if _HoitnV==127323 then
+_qGKwzy[__sdec("\110\129\139\129\122\132\125")]=false
+_HoitnV=733987
+elseif _HoitnV==67897 then
+local _TwKpIp = (7846 + 4988)
+_HoitnV=0
+elseif _HoitnV==733987 then
+_JSjNym[__sdec("\110\129\139\129\122\132\125")]=true
+_HoitnV=79311
+elseif _HoitnV==796851 then
+if type(1) == "string" then local _RBLxTc = (4759 + 3186); local _QlBHUZ = _RBLxTc * 2 end
+_HoitnV=6570
+elseif _HoitnV==6570 then
+if ("x" == "y") then local _XBEqKH = (3154 + 1036); local _xXFBCu = _XBEqKH * 2 end
+_HoitnV=312392
+elseif _HoitnV==312392 then
+_JSjNym[__sdec("\104\135\139\129\140\129\135\134")]=_qGKwzy[__sdec("\104\135\139\129\140\129\135\134")]
+_HoitnV=84685
+elseif _HoitnV==84685 then
+local _bAWHha = (1913 - 9209)
+_HoitnV=968712
+elseif _HoitnV==968712 then
+local _baxsey = true
+_HoitnV=127323
+elseif _HoitnV==79311 then
+local _KtNAyZ = false
+_HoitnV=67897
 end
 end
 end))
-_CkXnBs[238606](_xqfryr[__sdec("\089\123\129\127\113\078\129\128\128\123\122\061\079\120\117\111\119")]:Connect(function()local _qxoDjB=573854
-while _qxoDjB~=0 do
-if _qxoDjB==511714 then
-local _ZfHZLK = (7112 + 9075)
-_qxoDjB=588279
-elseif _qxoDjB==885734 then
-local _tjLkfA = true
-_qxoDjB=511714
-elseif _qxoDjB==573854 then
-_pcUaPY[__sdec("\092\123\127\117\128\117\123\122")]=_xqfryr[__sdec("\092\123\127\117\128\117\123\122")]
-_qxoDjB=245878
-elseif _qxoDjB==745247 then
-local _jllTsz = (388 * 2476)
-_qxoDjB=418496
-elseif _qxoDjB==245878 then
-_pcUaPY[__sdec("\098\117\127\117\110\120\113")]=true
-_qxoDjB=898130
-elseif _qxoDjB==418496 then
-if false then local _vrSkZz = (8855 + 5673); local _JvMBry = _vrSkZz * 2 end
-_qxoDjB=0
-elseif _qxoDjB==588279 then
-if (1 == 2) then local _BmtUqa = true; if _BmtUqa then local _mmlRZx = 2585 end end
-_qxoDjB=745247
-elseif _qxoDjB==898130 then
-_xqfryr[__sdec("\098\117\127\117\110\120\113")]=false
-_qxoDjB=236570
-elseif _qxoDjB==236570 then
-local _xLJUEH = (4363 * 5970) * 3
-_qxoDjB=885734
+_ybbORd[840807](_JSjNym[__sdec("\101\135\141\139\125\090\141\140\140\135\134\073\091\132\129\123\131")]:Connect(function()local _RayMkY=236959
+while _RayMkY~=0 do
+if _RayMkY==498170 then
+local _YMIJwx = true
+_RayMkY=0
+elseif _RayMkY==917196 then
+local _PXfjRv = (2985 * 9180) * 1
+_RayMkY=430081
+elseif _RayMkY==939144 then
+_qGKwzy[__sdec("\110\129\139\129\122\132\125")]=true
+_RayMkY=405974
+elseif _RayMkY==430081 then
+_qGKwzy[__sdec("\104\135\139\129\140\129\135\134")]=_JSjNym[__sdec("\104\135\139\129\140\129\135\134")]
+_RayMkY=594184
+elseif _RayMkY==146192 then
+if (10 % 3) == 0 then local _MsQPGl = (8745 + 7870); local _VjkOOu = _MsQPGl * 2 end
+_RayMkY=917196
+elseif _RayMkY==236959 then
+local _JrXipo = (2621 - 1299) * 1
+_RayMkY=146192
+elseif _RayMkY==658013 then
+if type(1) == "string" then for _tfjEVd = 1, 5 do local _xcISpz = _tfjEVd * 3273 end end
+_RayMkY=498170
+elseif _RayMkY==405974 then
+_JSjNym[__sdec("\110\129\139\129\122\132\125")]=false
+_RayMkY=658013
+elseif _RayMkY==594184 then
+local _xAeowf = (4197 - 9887) * 6
+_RayMkY=939144
 end
 end
 end))
-local _dJuhax=false
-local _yKVdJn=nil
-local _gVxIOI=nil
-local _onBCoC,_hcBbno=((0 + 2823) - 2823),((0 + 6655) - 6655)
-local _xoOtnL=nil
-_CkXnBs[383641]=function()local _rMMGfp=181445
-while _rMMGfp~=0 do
-if _rMMGfp==65031 then
-local _fhozwD = (8534 - 9389)
-_rMMGfp=13794
-elseif _rMMGfp==873018 then
-_yKVdJn=nil
-_rMMGfp=555863
-elseif _rMMGfp==555863 then
-local _qxfXje = false
-_rMMGfp=973644
-elseif _rMMGfp==13794 then
-if (3 * 3) == 10 then local _ZYKBUA = true; if _ZYKBUA then local _hpGwyR = 9894 end end
-_rMMGfp=873018
-elseif _rMMGfp==181445 then
-_dJuhax=false
-_rMMGfp=425420
-elseif _rMMGfp==425420 then
-local _BWUhgc = true
-_rMMGfp=65031
-elseif _rMMGfp==302820 then
-if _xoOtnL then
-_xoOtnL:Disconnect()
-_xoOtnL=nil
+local _qmdEIb=false
+local _rwkbHl=nil
+local _yZRcdf=nil
+local _KWalkV,_EwzNPp=(2 * 0),((-2426) + 2426)
+local _wjdalS=nil
+_ybbORd[278586]=function()local _sZjefO=149041
+while _sZjefO~=0 do
+if _sZjefO==185217 then
+_qmdEIb=false
+_sZjefO=860742
+elseif _sZjefO==860742 then
+local _OxjOwz = false
+_sZjefO=923285
+elseif _sZjefO==149041 then
+if (1 == 2) then local _RBdBZc = true; if _RBdBZc then local _BPGEdU = 7991 end end
+_sZjefO=701743
+elseif _sZjefO==701743 then
+local _whedVL = (7866 * 8313) * 6
+_sZjefO=378657
+elseif _sZjefO==468419 then
+if _wjdalS then
+_wjdalS:Disconnect()
+_wjdalS=nil
 end
-_rMMGfp=0
-elseif _rMMGfp==973644 then
-local _uodxPd = (1272 * 2145) * 3
-_rMMGfp=656598
-elseif _rMMGfp==656598 then
-if (1 == 2) then local _otbXpI = (3669 + 9432); local _ajgtuh = _otbXpI * 2 end
-_rMMGfp=302820
-end
-end
-end
-_CkXnBs[504735]=function(_elnCHZ)local _EGOKlh=865523
-while _EGOKlh~=0 do
-if _EGOKlh==865523 then
-if not _dJuhax then return end
-_EGOKlh=792743
-elseif _EGOKlh==414768 then
-if _elnCHZ==_yKVdJn
-or _elnCHZ[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")]==Enum[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")][__sdec("\089\123\129\127\113\089\123\130\113\121\113\122\128")]then
-
-local _XsxXcF=_elnCHZ[__sdec("\092\123\127\117\128\117\123\122")]-_gVxIOI
-
-local _TtqPLG=_XAaVZl[__sdec("\077\110\127\123\120\129\128\113\095\117\134\113")]
-local _NmEvwk=_pcUaPY[__sdec("\077\110\127\123\120\129\128\113\095\117\134\113")]
-
-local _DoCQvq=math[__sdec("\111\120\109\121\124")](_onBCoC+_XsxXcF[__sdec("\100")],(2 * 0),math[__sdec("\121\109\132")](((-3091) + 3091),_TtqPLG[__sdec("\100")]-_NmEvwk[__sdec("\100")]))
-local _NIHVjf=math[__sdec("\111\120\109\121\124")](_hcBbno+_XsxXcF[__sdec("\101")],((0 + 4495) - 4495),math[__sdec("\121\109\132")](((-7365) + 7365),_TtqPLG[__sdec("\101")]-((74 + 940) - 940)))
-
-_pcUaPY[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](_DoCQvq,_NIHVjf)
-end
-_EGOKlh=977536
-elseif _EGOKlh==894137 then
-local _GFURQx = false
-_EGOKlh=305704
-elseif _EGOKlh==792743 then
-local _BFMidY = true
-_EGOKlh=22684
-elseif _EGOKlh==991528 then
-local _YeHTIk = (2904 - 1121)
-_EGOKlh=414768
-elseif _EGOKlh==305704 then
-if (10 % 3) == 0 then local _UAruXf = false; if _UAruXf then local _KvYnst = 8804 end end
-_EGOKlh=0
-elseif _EGOKlh==22684 then
-local _yCXSTP = true
-_EGOKlh=991528
-elseif _EGOKlh==977536 then
-if (1 == 2) then local _fOZZgF = true; if _fOZZgF then local _JnRkwN = 3 end end
-_EGOKlh=894137
+_sZjefO=0
+elseif _sZjefO==597392 then
+local _dhtIgu = (6068 * 8096)
+_sZjefO=185217
+elseif _sZjefO==923285 then
+_rwkbHl=nil
+_sZjefO=685941
+elseif _sZjefO==685941 then
+local _qxYoWJ = (468 * 516)
+_sZjefO=468419
+elseif _sZjefO==378657 then
+if (10 % 3) == 0 then local _hMWNnr = (1837 + 155); local _xJISPf = _hMWNnr * 2 end
+_sZjefO=597392
 end
 end
 end
-_CkXnBs[238606](_nEEXni[__sdec("\085\122\124\129\128\078\113\115\109\122")]:Connect(function(_wemrPV)local _NcdkoX=543876
-while _NcdkoX~=0 do
-if _NcdkoX==551689 then
-if _wemrPV[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")]==Enum[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")][__sdec("\089\123\129\127\113\078\129\128\128\123\122\061")]
-or _wemrPV[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")]==Enum[__sdec("\097\127\113\126\085\122\124\129\128\096\133\124\113")][__sdec("\096\123\129\111\116")]then
+_ybbORd[634249]=function(_MaqWpw)local _YvWMMi=34039
+while _YvWMMi~=0 do
+if _YvWMMi==34039 then
+local _RplvKl = (4194 * 1509)
+_YvWMMi=186039
+elseif _YvWMMi==186039 then
+if type(1) == "string" then for _AgLVPf = 1, 5 do local _pIRAIF = _AgLVPf * 1920 end end
+_YvWMMi=777347
+elseif _YvWMMi==721129 then
+local _IJruFZ = (3279 * 7388)
+_YvWMMi=448940
+elseif _YvWMMi==494086 then
+if not _qmdEIb then return end
+_YvWMMi=721129
+elseif _YvWMMi==608995 then
+if (3 * 3) == 10 then local _jsLZzi = false; if _jsLZzi then local _LAfvcV = 9831 end end
+_YvWMMi=158469
+elseif _YvWMMi==448940 then
+if _MaqWpw==_rwkbHl
+or _MaqWpw[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")]==Enum[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")][__sdec("\101\135\141\139\125\101\135\142\125\133\125\134\140")]then
 
-_CkXnBs[383641]()
+local _NhFZij=_MaqWpw[__sdec("\104\135\139\129\140\129\135\134")]-_yZRcdf
 
-_dJuhax=true
-_yKVdJn=_wemrPV
-_gVxIOI=_wemrPV[__sdec("\092\123\127\117\128\117\123\122")]
+local _ivnIYJ=_MFZWHT[__sdec("\089\122\139\135\132\141\140\125\107\129\146\125")]
+local _bifOoE=_qGKwzy[__sdec("\089\122\139\135\132\141\140\125\107\129\146\125")]
 
-local _cAJTmR=_pcUaPY[__sdec("\077\110\127\123\120\129\128\113\092\123\127\117\128\117\123\122")]-_XAaVZl[__sdec("\077\110\127\123\120\129\128\113\092\123\127\117\128\117\123\122")]
-_onBCoC,_hcBbno=_cAJTmR[__sdec("\100")],_cAJTmR[__sdec("\101")]
+local _MqptRn=math[__sdec("\123\132\121\133\136")](_KWalkV+_NhFZij[__sdec("\112")],(3081 + (-3081)),math[__sdec("\133\121\144")](((0 + 5880) - 5880),_ivnIYJ[__sdec("\112")]-_bifOoE[__sdec("\112")]))
+local _XBMOnI=math[__sdec("\123\132\121\133\136")](_EwzNPp+_NhFZij[__sdec("\113")],((0 + 8319) - 8319),math[__sdec("\133\121\144")]((2 * 0),_ivnIYJ[__sdec("\113")]-(3423 + (-3349))))
 
-_xoOtnL=_FyGvJO[__sdec("\085\122\124\129\128\079\116\109\122\115\113\112")]:Connect(_CkXnBs[504735])
+_qGKwzy[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](_MqptRn,_XBMOnI)
+end
+_YvWMMi=608995
+elseif _YvWMMi==777347 then
+local _fWIwim = (3551 * 5822) * 2
+_YvWMMi=494086
+elseif _YvWMMi==158469 then
+local _HhWCmY = true
+_YvWMMi=0
+end
+end
+end
+_ybbORd[840807](_BQvfIx[__sdec("\097\134\136\141\140\090\125\127\121\134")]:Connect(function(_saDJLM)local _cBLpET=52708
+while _cBLpET~=0 do
+if _cBLpET==301681 then
+local _dsZVyI = (4334 * 1096) * 2
+_cBLpET=483169
+elseif _cBLpET==59428 then
+if false then for _WRZbrE = 1, 2 do local _hAOzlz = _WRZbrE * 7512 end end
+_cBLpET=34458
+elseif _cBLpET==483169 then
+if _saDJLM[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")]==Enum[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")][__sdec("\101\135\141\139\125\090\141\140\140\135\134\073")]
+or _saDJLM[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")]==Enum[__sdec("\109\139\125\138\097\134\136\141\140\108\145\136\125")][__sdec("\108\135\141\123\128")]then
 
-local _UwlTNM
-_UwlTNM=_wemrPV[__sdec("\079\116\109\122\115\113\112")]:Connect(function()
-if _wemrPV[__sdec("\097\127\113\126\085\122\124\129\128\095\128\109\128\113")]==Enum[__sdec("\097\127\113\126\085\122\124\129\128\095\128\109\128\113")][__sdec("\081\122\112")]then
-_UwlTNM:Disconnect()
+_ybbORd[278586]()
 
-if _yKVdJn==_wemrPV then
-_CkXnBs[383641]()
+_qmdEIb=true
+_rwkbHl=_saDJLM
+_yZRcdf=_saDJLM[__sdec("\104\135\139\129\140\129\135\134")]
+
+local _DYCgUL=_qGKwzy[__sdec("\089\122\139\135\132\141\140\125\104\135\139\129\140\129\135\134")]-_MFZWHT[__sdec("\089\122\139\135\132\141\140\125\104\135\139\129\140\129\135\134")]
+_KWalkV,_EwzNPp=_DYCgUL[__sdec("\112")],_DYCgUL[__sdec("\113")]
+
+_wjdalS=_yVDpLm[__sdec("\097\134\136\141\140\091\128\121\134\127\125\124")]:Connect(_ybbORd[634249])
+
+local _LJkIGU
+_LJkIGU=_saDJLM[__sdec("\091\128\121\134\127\125\124")]:Connect(function()
+if _saDJLM[__sdec("\109\139\125\138\097\134\136\141\140\107\140\121\140\125")]==Enum[__sdec("\109\139\125\138\097\134\136\141\140\107\140\121\140\125")][__sdec("\093\134\124")]then
+_LJkIGU:Disconnect()
+
+if _rwkbHl==_saDJLM then
+_ybbORd[278586]()
 end
 end
 end)
 end
-_NcdkoX=776756
-elseif _NcdkoX==136516 then
-local _PtsWgw = (1733 - 8465) * 2
-_NcdkoX=0
-elseif _NcdkoX==329003 then
-local _XemzoQ = (8638 - 4682)
-_NcdkoX=551689
-elseif _NcdkoX==543876 then
-if type(1) == "string" then local _mMwJiC = (7959 + 2867); local _IJNPIk = _mMwJiC * 2 end
-_NcdkoX=407712
-elseif _NcdkoX==407712 then
-local _wlhArU = false
-_NcdkoX=785130
-elseif _NcdkoX==785130 then
-local _KAFqsP = false
-_NcdkoX=329003
-elseif _NcdkoX==776756 then
-if (3 * 3) == 10 then local _VNotGs = true; if _VNotGs then local _CYhrMn = 4884 end end
-_NcdkoX=136516
+_cBLpET=239764
+elseif _cBLpET==239764 then
+local _ccKobl = (3886 + 1487) * 5
+_cBLpET=0
+elseif _cBLpET==34458 then
+if type(1) == "string" then for _NGvKfN = 1, 2 do local _jIXgTm = _NGvKfN * 3734 end end
+_cBLpET=301681
+elseif _cBLpET==52708 then
+local _fycdIi = (81 * 1027) * 6
+_cBLpET=763294
+elseif _cBLpET==763294 then
+local _QpyWnN = true
+_cBLpET=59428
 end
 end
 end))
-local _AGBjNn=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_AGBjNn[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((-7659) + 7660),-((24 + 6281) - 6281),((1 + 8485) - 8485),-((184 + 6788) - 6788))
-_AGBjNn[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")](((12 + 4032) - 4032),((172 + 6216) - 6216))
-_AGBjNn[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=((1 + 7626) - 7626)
-_AGBjNn[__sdec("\102\085\122\112\113\132")]=(2 * 2)
-_AGBjNn[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-local _MoFuXJ=Instance[__sdec("\122\113\131")](__sdec("\097\085\088\117\127\128\088\109\133\123\129\128"))
-_MoFuXJ[__sdec("\092\109\112\112\117\122\115")]=UDim[__sdec("\122\113\131")](((-586) + 586),((-5296) + 5302))
-_MoFuXJ[__sdec("\095\123\126\128\091\126\112\113\126")]=Enum[__sdec("\095\123\126\128\091\126\112\113\126")][__sdec("\088\109\133\123\129\128\091\126\112\113\126")]
-_MoFuXJ[__sdec("\092\109\126\113\122\128")]=_AGBjNn
-local _gpwrtP=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_gpwrtP[__sdec("\090\109\121\113")]=__sdec("\078\123\128\128\123\121\095\122\123\131")
-_gpwrtP[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 880) - 880),(2 * 8),(2 * 0),(2 * 7))
-_gpwrtP[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\122\113\131")](((0 + 6511) - 6511),-(2 * 4),((1 + 3176) - 3176),-(7151 + (-7143)))
-_gpwrtP[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-9363) + 9609),((252 + 7558) - 7558),(3 * 85))
-_gpwrtP[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=0.05
-_gpwrtP[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_gpwrtP[__sdec("\102\085\122\112\113\132")]=(2 * 4)
-_gpwrtP[__sdec("\092\109\126\113\122\128")]=_xvIbFR
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_gpwrtP)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 5879) - 5879),(3686 + (-3686)))
-local _xSzKzX=false
-local _FxUbHZ=nil
-_CkXnBs[693297]=function(_QqBgla)local _LNMuKi=829771
-while _LNMuKi~=0 do
-if _LNMuKi==153178 then
-if type(1) == "string" then local _rSNcAk = (1206 + 3402); local _PtHumP = _rSNcAk * 2 end
-_LNMuKi=289169
-elseif _LNMuKi==674176 then
-_AGBjNn[__sdec("\098\117\127\117\110\120\113")]=not _QqBgla
-_LNMuKi=141973
-elseif _LNMuKi==517302 then
-_gpwrtP[__sdec("\098\117\127\117\110\120\113")]=not _QqBgla
-_LNMuKi=835644
-elseif _LNMuKi==77989 then
-_whtdyc[__sdec("\098\117\127\117\110\120\113")]=not _QqBgla
-_LNMuKi=674176
-elseif _LNMuKi==603611 then
-_RbODHU[__sdec("\096\113\132\128")]=_QqBgla and __sdec("\055")or __sdec("\057")
-_LNMuKi=928238
-elseif _LNMuKi==829771 then
-_xSzKzX=_QqBgla
-_LNMuKi=603611
-elseif _LNMuKi==215245 then
-_NYHLux[__sdec("\098\117\127\117\110\120\113")]=not _QqBgla
-_LNMuKi=517302
-elseif _LNMuKi==725797 then
-_FxUbHZ:Play()
-_LNMuKi=0
-elseif _LNMuKi==928238 then
-if _FxUbHZ then
-_FxUbHZ:Cancel()
+local _HPNesl=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_HPNesl[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")]((7321 + (-7320)),-((24 + 7637) - 7637),((1 + 2675) - 2675),-((184 + 5930) - 5930))
+_HPNesl[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")]((2 * 6),((172 + 4748) - 4748))
+_HPNesl[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=((1 + 7967) - 7967)
+_HPNesl[__sdec("\114\097\134\124\125\144")]=(2120 + (-2116))
+_HPNesl[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+local _PboZnw=Instance[__sdec("\134\125\143")](__sdec("\109\097\100\129\139\140\100\121\145\135\141\140"))
+_PboZnw[__sdec("\104\121\124\124\129\134\127")]=UDim[__sdec("\134\125\143")](((0 + 6028) - 6028),(2 * 3))
+_PboZnw[__sdec("\107\135\138\140\103\138\124\125\138")]=Enum[__sdec("\107\135\138\140\103\138\124\125\138")][__sdec("\100\121\145\135\141\140\103\138\124\125\138")]
+_PboZnw[__sdec("\104\121\138\125\134\140")]=_HPNesl
+local _KYgwnb=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_KYgwnb[__sdec("\102\121\133\125")]=__sdec("\090\135\140\140\135\133\107\134\135\143")
+_KYgwnb[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 9253) - 9253),(2 * 8),(4547 + (-4547)),((14 + 6662) - 6662))
+_KYgwnb[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\134\125\143")]((2 * 0),-(2 * 4),((1 + 279) - 279),-(2 * 4))
+_KYgwnb[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 123),((-736) + 988),(3 * 85))
+_KYgwnb[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=0.05
+_KYgwnb[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(4095 + (-4095))
+_KYgwnb[__sdec("\114\097\134\124\125\144")]=(7682 + (-7674))
+_KYgwnb[__sdec("\104\121\138\125\134\140")]=_dCbaaZ
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_KYgwnb)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((1 + 1849) - 1849),((0 + 3609) - 3609))
+local _poqQGt=false
+local _pYKCfQ=nil
+_ybbORd[754687]=function(_QIxigD)local _HEdUqe=695515
+while _HEdUqe~=0 do
+if _HEdUqe==253696 then
+if (3 * 3) == 10 then local _wPJcvm = (2289 + 4877); local _ZsOUpS = _wPJcvm * 2 end
+_HEdUqe=858142
+elseif _HEdUqe==800326 then
+_icAHlY[__sdec("\110\129\139\129\122\132\125")]=not _QIxigD
+_HEdUqe=984018
+elseif _HEdUqe==912731 then
+_KYgwnb[__sdec("\110\129\139\129\122\132\125")]=not _QIxigD
+_HEdUqe=390082
+elseif _HEdUqe==398685 then
+_smovlf[__sdec("\108\125\144\140")]=_QIxigD and __sdec("\067")or __sdec("\069")
+_HEdUqe=454644
+elseif _HEdUqe==286602 then
+_poqQGt=_QIxigD
+_HEdUqe=398685
+elseif _HEdUqe==511981 then
+local _ciQghF = (1129 - 6053)
+_HEdUqe=253696
+elseif _HEdUqe==984018 then
+_HPNesl[__sdec("\110\129\139\129\122\132\125")]=not _QIxigD
+_HEdUqe=511981
+elseif _HEdUqe==575952 then
+_RyjOuJ[__sdec("\110\129\139\129\122\132\125")]=not _QIxigD
+_HEdUqe=800326
+elseif _HEdUqe==221625 then
+_hcTLVe[__sdec("\110\129\139\129\122\132\125")]=not _QIxigD
+_HEdUqe=912731
+elseif _HEdUqe==454644 then
+if _pYKCfQ then
+_pYKCfQ:Cancel()
 end
-_LNMuKi=95393
-elseif _LNMuKi==95393 then
-_GJyrSN[__sdec("\098\117\127\117\110\120\113")]=not _QqBgla
-_LNMuKi=153178
-elseif _LNMuKi==833996 then
-_FxUbHZ=_VGOuHF:Create(
-_pcUaPY,
-TweenInfo[__sdec("\122\113\131")](0.18,Enum[__sdec("\081\109\127\117\122\115\095\128\133\120\113")][__sdec("\093\129\109\112")],Enum[__sdec("\081\109\127\117\122\115\080\117\126\113\111\128\117\123\122")][__sdec("\091\129\128")]),
-{[__sdec("\095\117\134\113")]=_QqBgla and _YcckBD or _gtSFZf}
+_HEdUqe=575952
+elseif _HEdUqe==390082 then
+if (1 == 2) then local _soAwJU = (5584 + 429); local _cNRnxr = _soAwJU * 2 end
+_HEdUqe=236364
+elseif _HEdUqe==338683 then
+local _DkwcIz = (3124 * 7264) * 9
+_HEdUqe=221625
+elseif _HEdUqe==695515 then
+local _FydrGX = (5620 - 7938)
+_HEdUqe=286602
+elseif _HEdUqe==236364 then
+_pYKCfQ=_RBSqon:Create(
+_qGKwzy,
+TweenInfo[__sdec("\134\125\143")](0.18,Enum[__sdec("\093\121\139\129\134\127\107\140\145\132\125")][__sdec("\105\141\121\124")],Enum[__sdec("\093\121\139\129\134\127\092\129\138\125\123\140\129\135\134")][__sdec("\103\141\140")]),
+{[__sdec("\107\129\146\125")]=_QIxigD and _fDCiBX or _ERRtzl}
 )
-_LNMuKi=605887
-elseif _LNMuKi==289169 then
-if (3 * 3) == 10 then for _tFwxfc = 1, 2 do local _CEKcjR = _tFwxfc * 6903 end end
-_LNMuKi=77989
-elseif _LNMuKi==926521 then
-local _BfThrw = (7024 - 7957) * 3
-_LNMuKi=725797
-elseif _LNMuKi==835644 then
-local _qIVzSR = (9137 - 7674) * 7
-_LNMuKi=833996
-elseif _LNMuKi==141973 then
-local _ovAJJb = false
-_LNMuKi=215245
-elseif _LNMuKi==605887 then
-local _mvvwjn = true
-_LNMuKi=926521
+_HEdUqe=906860
+elseif _HEdUqe==906860 then
+_pYKCfQ:Play()
+_HEdUqe=0
+elseif _HEdUqe==858142 then
+local _CjVELR = true
+_HEdUqe=338683
 end
 end
 end
-_CkXnBs[238606](_RbODHU[__sdec("\089\123\129\127\113\078\129\128\128\123\122\061\079\120\117\111\119")]:Connect(function()local _PlCDlh=244900
-while _PlCDlh~=0 do
-if _PlCDlh==797098 then
-local _SiiNNT = (1743 * 4963)
-_PlCDlh=0
-elseif _PlCDlh==326961 then
-local _zEuZSi = true
-_PlCDlh=373214
-elseif _PlCDlh==304454 then
-_CkXnBs[693297](not _xSzKzX)
-_PlCDlh=326961
-elseif _PlCDlh==592698 then
-local _TDLHFf = (6553 * 8821) * 2
-_PlCDlh=797098
-elseif _PlCDlh==862132 then
-local _FGmiAo = (5328 - 5635)
-_PlCDlh=304454
-elseif _PlCDlh==373214 then
-if ("x" == "y") then local _rkdFWR = true; if _rkdFWR then local _EGMVaC = 8676 end end
-_PlCDlh=592698
-elseif _PlCDlh==244900 then
-if (3 * 3) == 10 then local _eDqiBe = true; if _eDqiBe then local _sXmTyW = 5230 end end
-_PlCDlh=862132
+_ybbORd[840807](_smovlf[__sdec("\101\135\141\139\125\090\141\140\140\135\134\073\091\132\129\123\131")]:Connect(function()local _sfjgju=864072
+while _sfjgju~=0 do
+if _sfjgju==3382 then
+local _WlzqNA = (7176 - 9843)
+_sfjgju=0
+elseif _sfjgju==978447 then
+local _DrcsYI = true
+_sfjgju=835689
+elseif _sfjgju==614223 then
+if (1 == 2) then local _KNcVmV = false; if _KNcVmV then local _KRNkbs = 54 end end
+_sfjgju=200334
+elseif _sfjgju==200334 then
+_ybbORd[754687](not _poqQGt)
+_sfjgju=978447
+elseif _sfjgju==318677 then
+local _JsQayd = true
+_sfjgju=3382
+elseif _sfjgju==864072 then
+local _ukGRwe = true
+_sfjgju=614223
+elseif _sfjgju==835689 then
+if type(1) == "string" then local _bxDqIV = true; if _bxDqIV then local _FNeIEG = 8089 end end
+_sfjgju=318677
 end
 end
 end))
-_CkXnBs[232650]=function(_jISSlb,_EHEjkv,_RlOnIO)local _LgbPox,_lkFrgE,_HxZvWc,_xbIugQ,_rSqGTt
-local _jrwgtx=18994
-while _jrwgtx~=0 do
-if _jrwgtx==550209 then
-_LgbPox[__sdec("\082\123\122\128")]=Enum[__sdec("\082\123\122\128")][__sdec("\083\123\128\116\109\121\078\123\120\112")]
-_jrwgtx=515015
-elseif _jrwgtx==38418 then
-_LgbPox[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((-9219) + 9220),((-7910) + 7910),(2 * 0),(2 * 18))
-_jrwgtx=973797
-elseif _jrwgtx==515015 then
-_LgbPox[__sdec("\096\113\132\128\095\117\134\113")]=((12 + 7541) - 7541)
-_jrwgtx=363858
-elseif _jrwgtx==919989 then
-_LgbPox[__sdec("\088\109\133\123\129\128\091\126\112\113\126")]=_EHEjkv
-_jrwgtx=355352
-elseif _jrwgtx==464195 then
-_CkXnBs[238606](_LgbPox[__sdec("\089\123\129\127\113\078\129\128\128\123\122\061\079\120\117\111\119")]:Connect(_RlOnIO))
-_jrwgtx=844737
-elseif _jrwgtx==799740 then
-_rSqGTt[__sdec("\078\109\111\119\115\126\123\129\122\112\096\126\109\122\127\124\109\126\113\122\111\133")]=0.35
-_jrwgtx=100179
-elseif _jrwgtx==477932 then
-_xbIugQ[__sdec("\096\116\117\111\119\122\113\127\127")]=1.2
-_jrwgtx=548764
-elseif _jrwgtx==226640 then
-_rSqGTt[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2250 + (-1998)),((-4769) + 5024),(3 * 85))
-_jrwgtx=799740
-elseif _jrwgtx==705506 then
-_rSqGTt[__sdec("\095\117\134\113")]=UDim2[__sdec("\122\113\131")](((1 + 1020) - 1020),-((12 + 4607) - 4607),(3296 + (-3296)),(4688 + (-4686)))
-_jrwgtx=454855
-elseif _jrwgtx==202407 then
-_HxZvWc[__sdec("\079\123\120\123\126")]=ColorSequence[__sdec("\122\113\131")]({
-ColorSequenceKeypoint[__sdec("\122\113\131")](((-718) + 718),Color3[__sdec("\114\126\123\121\094\083\078")](((255 + 658) - 658),(3 * 85),(3 * 85))),
-ColorSequenceKeypoint[__sdec("\122\113\131")]((8270 + (-8269)),Color3[__sdec("\114\126\123\121\094\083\078")]((5 * 41),((215 + 9633) - 9633),(2 * 105)))
+_ybbORd[963602]=function(_LUjCcO,_cJLztL,_VcdWUi)local _CBbhlQ,_NEDeVW,_hBOVZU,_bdvjet,_zXrubJ
+local _ucXXYX=512757
+while _ucXXYX~=0 do
+if _ucXXYX==972508 then
+_hBOVZU[__sdec("\104\121\138\125\134\140")]=_CBbhlQ
+_ucXXYX=64058
+elseif _ucXXYX==501293 then
+_ybbORd[840807](_CBbhlQ[__sdec("\101\135\141\139\125\093\134\140\125\138")]:Connect(function()
+_RBSqon:Create(
+_bdvjet,
+TweenInfo[__sdec("\134\125\143")](0.12),
+{[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.1,[__sdec("\108\128\129\123\131\134\125\139\139")]=1.6}
+):Play()
+end))
+_ucXXYX=424031
+elseif _ucXXYX==334487 then
+_CBbhlQ[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((-4417) + 4418),(2 * 0),((-1677) + 1677),(528 + (-492)))
+_ucXXYX=772549
+elseif _ucXXYX==686554 then
+_CBbhlQ[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(5650 + (-5650))
+_ucXXYX=945161
+elseif _ucXXYX==288301 then
+_CBbhlQ[__sdec("\114\097\134\124\125\144")]=(5 * 1)
+_ucXXYX=53562
+elseif _ucXXYX==151104 then
+_ybbORd[840807](_CBbhlQ[__sdec("\101\135\141\139\125\090\141\140\140\135\134\073\091\132\129\123\131")]:Connect(_VcdWUi))
+_ucXXYX=604724
+elseif _ucXXYX==604724 then
+return _CBbhlQ
+elseif _ucXXYX==477541 then
+local _lYzXsB = (5307 + 4174) * 3
+_ucXXYX=686554
+elseif _ucXXYX==53562 then
+_CBbhlQ[__sdec("\100\121\145\135\141\140\103\138\124\125\138")]=_cJLztL
+_ucXXYX=876407
+elseif _ucXXYX==45580 then
+_zXrubJ[__sdec("\090\135\138\124\125\138\107\129\146\125\104\129\144\125\132")]=(2 * 0)
+_ucXXYX=680881
+elseif _ucXXYX==800449 then
+local _qxngTs = false
+_ucXXYX=546564
+elseif _ucXXYX==945161 then
+_CBbhlQ[__sdec("\108\125\144\140")]=_LUjCcO
+_ucXXYX=655076
+elseif _ucXXYX==486261 then
+if (10 % 3) == 0 then local _hPZEpJ = (5262 + 1681); local _EJudxa = _hPZEpJ * 2 end
+_ucXXYX=800449
+elseif _ucXXYX==66095 then
+if type(1) == "string" then local _bRucBO = false; if _bRucBO then local _vohLKd = 6106 end end
+_ucXXYX=888731
+elseif _ucXXYX==462959 then
+_zXrubJ=Instance[__sdec("\134\125\143")](__sdec("\094\138\121\133\125"))
+_ucXXYX=979155
+elseif _ucXXYX==885627 then
+_CBbhlQ[__sdec("\108\125\144\140\107\129\146\125")]=(1537 + (-1525))
+_ucXXYX=288301
+elseif _ucXXYX==485581 then
+_hBOVZU=Instance[__sdec("\134\125\143")](__sdec("\109\097\095\138\121\124\129\125\134\140"))
+_ucXXYX=190886
+elseif _ucXXYX==938814 then
+_zXrubJ[__sdec("\104\121\138\125\134\140")]=_CBbhlQ
+_ucXXYX=738632
+elseif _ucXXYX==285250 then
+_CBbhlQ[__sdec("\094\135\134\140")]=Enum[__sdec("\094\135\134\140")][__sdec("\095\135\140\128\121\133\090\135\132\124")]
+_ucXXYX=885627
+elseif _ucXXYX==421304 then
+_bdvjet[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.5
+_ucXXYX=773375
+elseif _ucXXYX==673429 then
+_hBOVZU[__sdec("\106\135\140\121\140\129\135\134")]=(2 * 45)
+_ucXXYX=972508
+elseif _ucXXYX==769687 then
+_zXrubJ[__sdec("\107\129\146\125")]=UDim2[__sdec("\134\125\143")](((1 + 3309) - 3309),-((-3705) + 3717),(5014 + (-5014)),((-6918) + 6920))
+_ucXXYX=486261
+elseif _ucXXYX==634168 then
+local _FkWgnI = false
+_ucXXYX=66095
+elseif _ucXXYX==323007 then
+_NEDeVW[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((0 + 4665) - 4665),((-7419) + 7427))
+_ucXXYX=536327
+elseif _ucXXYX==680881 then
+_zXrubJ[__sdec("\114\097\134\124\125\144")]=(2 * 3)
+_ucXXYX=938814
+elseif _ucXXYX==440798 then
+_bdvjet[__sdec("\091\135\132\135\138")]=Color3[__sdec("\126\138\135\133\106\095\090")](((245 + 1819) - 1819),(2 * 102),((102 + 2573) - 2573))
+_ucXXYX=421304
+elseif _ucXXYX==624138 then
+_zXrubJ[__sdec("\090\121\123\131\127\138\135\141\134\124\108\138\121\134\139\136\121\138\125\134\123\145")]=0.35
+_ucXXYX=45580
+elseif _ucXXYX==979155 then
+local _EhOMcA = (6619 + 5933) * 9
+_ucXXYX=769687
+elseif _ucXXYX==876407 then
+_CBbhlQ[__sdec("\104\121\138\125\134\140")]=_HPNesl
+_ucXXYX=634168
+elseif _ucXXYX==190886 then
+_hBOVZU[__sdec("\091\135\132\135\138")]=ColorSequence[__sdec("\134\125\143")]({
+ColorSequenceKeypoint[__sdec("\134\125\143")](((-8992) + 8992),Color3[__sdec("\126\138\135\133\106\095\090")](((255 + 7250) - 7250),(3 * 85),((255 + 922) - 922))),
+ColorSequenceKeypoint[__sdec("\134\125\143")](((1 + 512) - 512),Color3[__sdec("\126\138\135\133\106\095\090")](((-891) + 1096),((215 + 5779) - 5779),((210 + 9297) - 9297)))
 })
-_jrwgtx=475345
-elseif _jrwgtx==902104 then
-_rSqGTt[__sdec("\092\109\126\113\122\128")]=_LgbPox
-_jrwgtx=651294
-elseif _jrwgtx==363858 then
-_LgbPox[__sdec("\102\085\122\112\113\132")]=(5 * 1)
-_jrwgtx=919989
-elseif _jrwgtx==548764 then
-_xbIugQ[__sdec("\092\109\126\113\122\128")]=_LgbPox
-_jrwgtx=690053
-elseif _jrwgtx==19696 then
-local _LeogDr = (3615 + 8937)
-_jrwgtx=159246
-elseif _jrwgtx==528626 then
-_CkXnBs[238606](_LgbPox[__sdec("\089\123\129\127\113\081\122\128\113\126")]:Connect(function()
-_VGOuHF:Create(
-_xbIugQ,
-TweenInfo[__sdec("\122\113\131")](0.12),
-{[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.1,[__sdec("\096\116\117\111\119\122\113\127\127")]=1.6}
+_ucXXYX=673429
+elseif _ucXXYX==738632 then
+Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"),_zXrubJ)[__sdec("\091\135\138\134\125\138\106\121\124\129\141\139")]=UDim[__sdec("\134\125\143")](((-7185) + 7186),((-6996) + 6996))
+_ucXXYX=501293
+elseif _ucXXYX==546564 then
+_zXrubJ[__sdec("\104\135\139\129\140\129\135\134")]=UDim2[__sdec("\126\138\135\133\103\126\126\139\125\140")](((6 + 4456) - 4456),((1 + 4773) - 4773))
+_ucXXYX=57356
+elseif _ucXXYX==57356 then
+_zXrubJ[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-5385) + 5637),((-1689) + 1944),(3 * 85))
+_ucXXYX=624138
+elseif _ucXXYX==773375 then
+_bdvjet[__sdec("\108\128\129\123\131\134\125\139\139")]=1.2
+_ucXXYX=489200
+elseif _ucXXYX==512757 then
+_CBbhlQ=Instance[__sdec("\134\125\143")](__sdec("\108\125\144\140\090\141\140\140\135\134"))
+_ucXXYX=334487
+elseif _ucXXYX==772549 then
+_CBbhlQ[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 14),(9451 + (-9355)),((64 + 9423) - 9423))
+_ucXXYX=477541
+elseif _ucXXYX==64058 then
+_bdvjet=Instance[__sdec("\134\125\143")](__sdec("\109\097\107\140\138\135\131\125"))
+_ucXXYX=440798
+elseif _ucXXYX==489200 then
+_bdvjet[__sdec("\104\121\138\125\134\140")]=_CBbhlQ
+_ucXXYX=462959
+elseif _ucXXYX==424031 then
+_ybbORd[840807](_CBbhlQ[__sdec("\101\135\141\139\125\100\125\121\142\125")]:Connect(function()
+_RBSqon:Create(
+_bdvjet,
+TweenInfo[__sdec("\134\125\143")](0.12),
+{[__sdec("\108\138\121\134\139\136\121\138\125\134\123\145")]=0.5,[__sdec("\108\128\129\123\131\134\125\139\139")]=1.2}
 ):Play()
 end))
-_jrwgtx=696102
-elseif _jrwgtx==844737 then
-return _LgbPox
-elseif _jrwgtx==456779 then
-if type(1) == "string" then for _ESMbUf = 1, 3 do local _VrjSoE = _ESMbUf * 129 end end
-_jrwgtx=674729
-elseif _jrwgtx==255821 then
-_rSqGTt=Instance[__sdec("\122\113\131")](__sdec("\082\126\109\121\113"))
-_jrwgtx=705506
-elseif _jrwgtx==18994 then
-_LgbPox=Instance[__sdec("\122\113\131")](__sdec("\096\113\132\128\078\129\128\128\123\122"))
-_jrwgtx=38418
-elseif _jrwgtx==159246 then
-_rSqGTt[__sdec("\102\085\122\112\113\132")]=(2 * 3)
-_jrwgtx=902104
-elseif _jrwgtx==973797 then
-_LgbPox[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-5085) + 5113),((96 + 2508) - 2508),((64 + 4909) - 4909))
-_jrwgtx=193422
-elseif _jrwgtx==690053 then
-local _hQBtpg = false
-_jrwgtx=255821
-elseif _jrwgtx==896502 then
-local _YDmsOg = (6947 + 6246)
-_jrwgtx=962168
-elseif _jrwgtx==355352 then
-_LgbPox[__sdec("\092\109\126\113\122\128")]=_AGBjNn
-_jrwgtx=830284
-elseif _jrwgtx==651294 then
-Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"),_rSqGTt)[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")](((1 + 8379) - 8379),((0 + 4779) - 4779))
-_jrwgtx=528626
-elseif _jrwgtx==454855 then
-_rSqGTt[__sdec("\092\123\127\117\128\117\123\122")]=UDim2[__sdec("\114\126\123\121\091\114\114\127\113\128")]((7837 + (-7831)),((1 + 708) - 708))
-_jrwgtx=226640
-elseif _jrwgtx==592992 then
-_HxZvWc[__sdec("\092\109\126\113\122\128")]=_LgbPox
-_jrwgtx=969430
-elseif _jrwgtx==969430 then
-_xbIugQ=Instance[__sdec("\122\113\131")](__sdec("\097\085\095\128\126\123\119\113"))
-_jrwgtx=911226
-elseif _jrwgtx==808335 then
-_LgbPox[__sdec("\096\113\132\128\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((3 * 85),((246 + 7694) - 7694),(5634 + (-5416)))
-_jrwgtx=820667
-elseif _jrwgtx==830284 then
-_lkFrgE=Instance[__sdec("\122\113\131")](__sdec("\097\085\079\123\126\122\113\126"))
-_jrwgtx=289163
-elseif _jrwgtx==100179 then
-_rSqGTt[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=(2 * 0)
-_jrwgtx=19696
-elseif _jrwgtx==674729 then
-_xbIugQ[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.5
-_jrwgtx=477932
-elseif _jrwgtx==962168 then
-_LgbPox[__sdec("\096\113\132\128")]=_jISSlb
-_jrwgtx=808335
-elseif _jrwgtx==820667 then
-if (10 % 3) == 0 then for _tBTpjL = 1, 5 do local _xyvucj = _tBTpjL * 334 end end
-_jrwgtx=550209
-elseif _jrwgtx==688345 then
-_CkXnBs[238606](_LgbPox[__sdec("\089\123\129\127\113\088\113\109\130\113")]:Connect(function()
-_VGOuHF:Create(
-_xbIugQ,
-TweenInfo[__sdec("\122\113\131")](0.12),
-{[__sdec("\096\126\109\122\127\124\109\126\113\122\111\133")]=0.5,[__sdec("\096\116\117\111\119\122\113\127\127")]=1.2}
-):Play()
-end))
-_jrwgtx=464195
-elseif _jrwgtx==158001 then
-_HxZvWc=Instance[__sdec("\122\113\131")](__sdec("\097\085\083\126\109\112\117\113\122\128"))
-_jrwgtx=202407
-elseif _jrwgtx==193422 then
-_LgbPox[__sdec("\078\123\126\112\113\126\095\117\134\113\092\117\132\113\120")]=((0 + 1125) - 1125)
-_jrwgtx=896502
-elseif _jrwgtx==475345 then
-_HxZvWc[__sdec("\094\123\128\109\128\117\123\122")]=((90 + 7656) - 7656)
-_jrwgtx=592992
-elseif _jrwgtx==488667 then
-_lkFrgE[__sdec("\092\109\126\113\122\128")]=_LgbPox
-_jrwgtx=158001
-elseif _jrwgtx==696102 then
-local _ahVYDN = (3873 - 8713)
-_jrwgtx=688345
-elseif _jrwgtx==911226 then
-_xbIugQ[__sdec("\079\123\120\123\126")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-7027) + 7272),(2 * 102),(5741 + (-5639)))
-_jrwgtx=456779
-elseif _jrwgtx==289163 then
-_lkFrgE[__sdec("\079\123\126\122\113\126\094\109\112\117\129\127")]=UDim[__sdec("\122\113\131")]((2 * 0),((8 + 6292) - 6292))
-_jrwgtx=488667
+_ucXXYX=151104
+elseif _ucXXYX==888731 then
+_NEDeVW=Instance[__sdec("\134\125\143")](__sdec("\109\097\091\135\138\134\125\138"))
+_ucXXYX=323007
+elseif _ucXXYX==536327 then
+_NEDeVW[__sdec("\104\121\138\125\134\140")]=_CBbhlQ
+_ucXXYX=485581
+elseif _ucXXYX==655076 then
+_CBbhlQ[__sdec("\108\125\144\140\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((3 * 85),((-7321) + 7567),((218 + 3861) - 3861))
+_ucXXYX=285250
 end
 end
 end
-local _nutOVV
-local _EPdsjw
-local _oVkEVm
-local _islJwW
-local _CWOalE
-local _cBigyc
-local _dmfveu
-local _PGZUcu
-local _cEThhI
-_CkXnBs[946594]=function()local _xjWPNQ,_fENBYT
-local _RLdmZE=247231
-while _RLdmZE~=0 do
-if _RLdmZE==530817 then
-_oVkEVm[__sdec("\096\113\132\128")]=__sdec("\077\129\128\123\044\092\120\109\122\128\070\044")..
-_RLdmZE=643241
-elseif _RLdmZE==346628 then
-_xjWPNQ=Color3[__sdec("\114\126\123\121\094\083\078")](((-4241) + 4267),((134 + 2527) - 2527),(2 * 37))
-_RLdmZE=562020
-elseif _RLdmZE==803840 then
-_cEThhI[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 13),(674 + (-588)),((-8872) + 8980))
-_RLdmZE=579589
-elseif _RLdmZE==855264 then
-_cEThhI[__sdec("\096\113\132\128")]=__sdec("\089\123\130\113\121\113\122\128\044\095\124\113\113\112\070\044").._fWlAwK
-_RLdmZE=346628
-elseif _RLdmZE==643241 then
-(_QwDcvE and __sdec("\091\090")or __sdec("\091\082\082"))
-_RLdmZE=603896
-elseif _RLdmZE==820443 then
-_oVkEVm[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_QwDcvE and _xjWPNQ or _fENBYT
-_RLdmZE=43495
-elseif _RLdmZE==564133 then
-_cBigyc[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_FLZqya and _xjWPNQ or _fENBYT
-_RLdmZE=106073
-elseif _RLdmZE==443553 then
-_dmfveu[__sdec("\096\113\132\128")]=__sdec("\081\109\128\044\082\126\129\117\128\070\044").._xGSiDs
-_RLdmZE=119427
-elseif _RLdmZE==481935 then
-_CWOalE[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_XsfoAh and _xjWPNQ or _fENBYT
-_RLdmZE=564133
-elseif _RLdmZE==220199 then
-(_PTgneM and __sdec("\091\090")or __sdec("\091\082\082"))
-_RLdmZE=19544
-elseif _RLdmZE==761981 then
-_cBigyc[__sdec("\096\113\132\128")]=__sdec("\077\129\128\123\044\081\109\128\070\044")..
-_RLdmZE=675262
-elseif _RLdmZE==645073 then
-_zkNbNX==__sdec("\092\120\109\122\128\044\078\123\132\113\127")
-and Color3[__sdec("\114\126\123\121\094\083\078")](((-4975) + 5143),(2 * 21),(2 * 27))
-or Color3[__sdec("\114\126\123\121\094\083\078")](((-5405) + 5433),(2 * 58),((70 + 1520) - 1520))
-_RLdmZE=0
-elseif _RLdmZE==992651 then
-_PGZUcu[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")](((-1604) + 1630),(8973 + (-8887)),(9066 + (-8958)))
-_RLdmZE=803840
-elseif _RLdmZE==558194 then
-_EPdsjw[__sdec("\096\113\132\128")]=__sdec("\095\113\109\126\111\116\044\092\126\117\123\126\117\128\133\070\044").._zkNbNX
-_RLdmZE=530817
-elseif _RLdmZE==247231 then
-_nutOVV[__sdec("\096\113\132\128")]=__sdec("\082\109\126\121\044\082\126\129\117\128\070\044").._JCdItW
-_RLdmZE=778510
-elseif _RLdmZE==820729 then
-local _uDJegj = (4095 - 9659)
-_RLdmZE=443553
-elseif _RLdmZE==656424 then
-local _JkIEcF = true
-_RLdmZE=558194
-elseif _RLdmZE==43495 then
-_islJwW[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=_PTgneM and _xjWPNQ or _fENBYT
-_RLdmZE=481935
-elseif _RLdmZE==562020 then
-_fENBYT=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 74),(2 * 16),(2 * 22))
-_RLdmZE=820443
-elseif _RLdmZE==106073 then
-_nutOVV[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((686 + (-522)),((-4201) + 4239),((-4457) + 4509))
-_RLdmZE=479771
-elseif _RLdmZE==603896 then
-_islJwW[__sdec("\096\113\132\128")]=__sdec("\077\129\128\123\044\084\109\126\130\113\127\128\070\044")..
-_RLdmZE=220199
-elseif _RLdmZE==586940 then
-(_XsfoAh and __sdec("\091\090")or __sdec("\091\082\082"))
-_RLdmZE=761981
-elseif _RLdmZE==244892 then
-_EPdsjw[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=
-_RLdmZE=645073
-elseif _RLdmZE==778510 then
-if false then local _ytSLKz = false; if _ytSLKz then local _cfUFTD = 2476 end end
-_RLdmZE=656424
-elseif _RLdmZE==675262 then
-(_FLZqya and __sdec("\091\090")or __sdec("\091\082\082"))
-_RLdmZE=820729
-elseif _RLdmZE==119427 then
-_PGZUcu[__sdec("\096\113\132\128")]=__sdec("\095\113\109\126\111\116\044\094\109\112\117\129\127\070\044").._BHZFsd
-_RLdmZE=855264
-elseif _RLdmZE==381067 then
-_dmfveu[__sdec("\078\109\111\119\115\126\123\129\122\112\079\123\120\123\126\063")]=Color3[__sdec("\114\126\123\121\094\083\078")]((2 * 71),(6964 + (-6918)),((-9988) + 10064))
-_RLdmZE=992651
-elseif _RLdmZE==19544 then
-_CWOalE[__sdec("\096\113\132\128")]=__sdec("\089\123\130\113\121\113\122\128\070\044")..
-_RLdmZE=586940
-elseif _RLdmZE==479771 then
-local _oVLrAj = (7878 + 2476)
-_RLdmZE=381067
-elseif _RLdmZE==783480 then
-local _PiLsoy = (8923 + 326)
-_RLdmZE=244892
-elseif _RLdmZE==579589 then
-if (3 * 3) == 10 then for _RQiMbb = 1, 2 do local _loikeU = _RQiMbb * 6670 end end
-_RLdmZE=783480
+local _aCQfCd
+local _vXhngM
+local _ApQnQA
+local _svzzpK
+local _VAppFz
+local _AfMvYz
+local _HqxPxI
+local _xrgcXg
+local _zRHuXH
+_ybbORd[325216]=function()local _UBmSvL,_QiRKlc
+local _jJEWUr=280823
+while _jJEWUr~=0 do
+if _jJEWUr==183424 then
+if type(1) == "string" then local _KTNjgK = (2996 + 2887); local _DJJETB = _KTNjgK * 2 end
+_jJEWUr=968515
+elseif _jJEWUr==441775 then
+_AfMvYz[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_kHylcF and _UBmSvL or _QiRKlc
+_jJEWUr=399732
+elseif _jJEWUr==673872 then
+_ApQnQA[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_dpkEwn and _UBmSvL or _QiRKlc
+_jJEWUr=283195
+elseif _jJEWUr==113530 then
+_xrgcXg[__sdec("\108\125\144\140")]=__sdec("\107\125\121\138\123\128\056\106\121\124\129\141\139\082\056").._ZXMkXO
+_jJEWUr=242815
+elseif _jJEWUr==750585 then
+_vXhngM[__sdec("\108\125\144\140")]=__sdec("\107\125\121\138\123\128\056\104\138\129\135\138\129\140\145\082\056").._xxYZYj
+_jJEWUr=848724
+elseif _jJEWUr==701253 then
+_zRHuXH[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((26 + 3986) - 3986),((86 + 9713) - 9713),(2 * 54))
+_jJEWUr=58476
+elseif _jJEWUr==968515 then
+_svzzpK[__sdec("\108\125\144\140")]=__sdec("\089\141\140\135\056\096\121\138\142\125\139\140\082\056")..
+(_TJVKRY and __sdec("\103\102")or __sdec("\103\094\094"))
+_jJEWUr=183919
+elseif _jJEWUr==289995 then
+local _GDkYog = (7106 - 790)
+_jJEWUr=0
+elseif _jJEWUr==399732 then
+_aCQfCd[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((-8813) + 8977),((38 + 4548) - 4548),((-9413) + 9465))
+_jJEWUr=614681
+elseif _jJEWUr==848724 then
+_ApQnQA[__sdec("\108\125\144\140")]=__sdec("\089\141\140\135\056\104\132\121\134\140\082\056")..
+(_dpkEwn and __sdec("\103\102")or __sdec("\103\094\094"))
+_jJEWUr=183424
+elseif _jJEWUr==704375 then
+_UBmSvL=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 13),(2 * 67),(3852 + (-3778)))
+_jJEWUr=984983
+elseif _jJEWUr==570680 then
+_svzzpK[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_TJVKRY and _UBmSvL or _QiRKlc
+_jJEWUr=380119
+elseif _jJEWUr==614681 then
+if (3 * 3) == 10 then for _WcGUPd = 1, 4 do local _cwUJpc = _WcGUPd * 8183 end end
+_jJEWUr=604747
+elseif _jJEWUr==183919 then
+_VAppFz[__sdec("\108\125\144\140")]=__sdec("\101\135\142\125\133\125\134\140\082\056")..
+(_NRiyNz and __sdec("\103\102")or __sdec("\103\094\094"))
+_jJEWUr=577951
+elseif _jJEWUr==577951 then
+_AfMvYz[__sdec("\108\125\144\140")]=__sdec("\089\141\140\135\056\093\121\140\082\056")..
+(_kHylcF and __sdec("\103\102")or __sdec("\103\094\094"))
+_jJEWUr=298041
+elseif _jJEWUr==984983 then
+local _CgFdRl = (5149 + 2582) * 3
+_jJEWUr=325086
+elseif _jJEWUr==325086 then
+_QiRKlc=Color3[__sdec("\126\138\135\133\106\095\090")]((1213 + (-1065)),(2 * 16),((44 + 4426) - 4426))
+_jJEWUr=673872
+elseif _jJEWUr==283195 then
+local _oeHYoX = (2865 - 4954)
+_jJEWUr=570680
+elseif _jJEWUr==380119 then
+_VAppFz[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=_NRiyNz and _UBmSvL or _QiRKlc
+_jJEWUr=441775
+elseif _jJEWUr==773305 then
+_xrgcXg[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 13),((86 + 2426) - 2426),(2 * 54))
+_jJEWUr=701253
+elseif _jJEWUr==58476 then
+local _lchBcK = (3148 - 7) * 3
+_jJEWUr=332668
+elseif _jJEWUr==298041 then
+_HqxPxI[__sdec("\108\125\144\140")]=__sdec("\093\121\140\056\094\138\141\129\140\082\056").._rftytP
+_jJEWUr=113530
+elseif _jJEWUr==604747 then
+_HqxPxI[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=Color3[__sdec("\126\138\135\133\106\095\090")](((142 + 2572) - 2572),((-7699) + 7745),((76 + 4533) - 4533))
+_jJEWUr=773305
+elseif _jJEWUr==332668 then
+_vXhngM[__sdec("\090\121\123\131\127\138\135\141\134\124\091\135\132\135\138\075")]=
+_xxYZYj==__sdec("\104\132\121\134\140\056\090\135\144\125\139")
+and Color3[__sdec("\126\138\135\133\106\095\090")]((2 * 84),(5549 + (-5507)),(756 + (-702)))
+or Color3[__sdec("\126\138\135\133\106\095\090")](((-9771) + 9799),(2 * 58),(132 + (-62)))
+_jJEWUr=289995
+elseif _jJEWUr==242815 then
+_zRHuXH[__sdec("\108\125\144\140")]=__sdec("\101\135\142\125\133\125\134\140\056\107\136\125\125\124\082\056").._ACshEL
+_jJEWUr=704375
+elseif _jJEWUr==280823 then
+_aCQfCd[__sdec("\108\125\144\140")]=__sdec("\094\121\138\133\056\094\138\141\129\140\082\056").._pErTNY
+_jJEWUr=750585
 end
 end
 end
-_nutOVV=_CkXnBs[232650](__sdec("\082\109\126\121\044\082\126\129\117\128"),((1 + 2959) - 2959),function()local _GLBKus,_BfmtVc
-local _yrDIQv=944780
-while _yrDIQv~=0 do
-if _yrDIQv==328968 then
-local _HKibiz = (7090 * 4284)
-_yrDIQv=546383
-elseif _yrDIQv==335607 then
-local _zBMgYi = (7263 * 3729) * 6
-_yrDIQv=234048
-elseif _yrDIQv==234048 then
-if false then local _ssMTjZ = (2847 + 9658); local _nCnHfI = _ssMTjZ * 2 end
-_yrDIQv=0
-elseif _yrDIQv==546383 then
-if type(1) == "string" then local _RRhaiZ = false; if _RRhaiZ then local _YRzSsp = 5428 end end
-_yrDIQv=746590
-elseif _yrDIQv==746590 then
-_GLBKus=table[__sdec("\114\117\122\112")](_WsLSHv[__sdec("\082\126\129\117\128\127")],_JCdItW)or((1 + 1628) - 1628)
-_yrDIQv=488724
-elseif _yrDIQv==488724 then
-_BfmtVc=_WsLSHv[__sdec("\082\126\129\117\128\127")][(_GLBKus%#_WsLSHv[__sdec("\082\126\129\117\128\127")])+((1 + 2177) - 2177)]
-_yrDIQv=860243
-elseif _yrDIQv==816806 then
-local _oFYpzG = false
-_yrDIQv=30994
-elseif _yrDIQv==860243 then
-if _CkXnBs[328105](_BfmtVc)then
-_CkXnBs[829600](__sdec("\095\113\120\113\111\128\113\112\070\044").._BfmtVc)
+_aCQfCd=_ybbORd[963602](__sdec("\094\121\138\133\056\094\138\141\129\140"),((1 + 8160) - 8160),function()local _JdvvPP,_rLnPLd
+local _sHBbFL=673547
+while _sHBbFL~=0 do
+if _sHBbFL==43391 then
+if (10 % 3) == 0 then local _IckfkV = (7526 + 3987); local _LbWkqC = _IckfkV * 2 end
+_sHBbFL=752507
+elseif _sHBbFL==752507 then
+local _hiJHtP = (4915 * 6563)
+_sHBbFL=613664
+elseif _sHBbFL==233343 then
+local _MfrevE = false
+_sHBbFL=0
+elseif _sHBbFL==673547 then
+_JdvvPP=table[__sdec("\126\129\134\124")](_vLPWMF[__sdec("\094\138\141\129\140\139")],_pErTNY)or((1 + 7038) - 7038)
+_sHBbFL=43391
+elseif _sHBbFL==547173 then
+_rLnPLd=_vLPWMF[__sdec("\094\138\141\129\140\139")][(_JdvvPP%#_vLPWMF[__sdec("\094\138\141\129\140\139")])+((1 + 8820) - 8820)]
+_sHBbFL=142915
+elseif _sHBbFL==106944 then
+local _zODCeC = false
+_sHBbFL=698122
+elseif _sHBbFL==698122 then
+if _ybbORd[515871](_rLnPLd)then
+_ybbORd[246306](__sdec("\107\125\132\125\123\140\125\124\082\056").._rLnPLd)
 else
-_CkXnBs[829600](__sdec("\082\126\129\117\128\044\129\122\109\130\109\117\120\109\110\120\113\070\044").._BfmtVc)
+_ybbORd[246306](__sdec("\094\138\141\129\140\056\141\134\121\142\121\129\132\121\122\132\125\082\056").._rLnPLd)
 end
-_yrDIQv=816806
-elseif _yrDIQv==30994 then
-_CkXnBs[946594]()
-_yrDIQv=335607
-elseif _yrDIQv==944780 then
-local _EYFOzU = (645 + 3616) * 3
-_yrDIQv=328968
-end
-end
-end)
-_EPdsjw=_CkXnBs[232650](__sdec("\095\113\109\126\111\116\044\092\126\117\123\126\117\128\133"),((2 + 4507) - 4507),function()local _Fosvqs=273414
-while _Fosvqs~=0 do
-if _Fosvqs==367317 then
-local _igaUOt = (9252 + 4825)
-_Fosvqs=76355
-elseif _Fosvqs==273414 then
-_zkNbNX=_zkNbNX==__sdec("\092\120\109\122\128\044\078\123\132\113\127")
-and __sdec("\092\120\109\122\128\127")
-or __sdec("\092\120\109\122\128\044\078\123\132\113\127")
-_Fosvqs=669948
-elseif _Fosvqs==76355 then
-_CkXnBs[946594]()
-_Fosvqs=0
-elseif _Fosvqs==109737 then
-local _OMPSaR = (551 - 7563) * 7
-_Fosvqs=145445
-elseif _Fosvqs==269026 then
-if ("x" == "y") then for _cbrUZh = 1, 3 do local _wTDDPH = _cbrUZh * 1257 end end
-_Fosvqs=367317
-elseif _Fosvqs==701792 then
-local _deFgCi = (8235 - 3407) * 2
-_Fosvqs=269026
-elseif _Fosvqs==669948 then
-local _lfDeoD = false
-_Fosvqs=109737
-elseif _Fosvqs==370784 then
-if ("x" == "y") then local _wBWPDa = (8046 + 9322); local _UtQgaN = _wBWPDa * 2 end
-_Fosvqs=701792
-elseif _Fosvqs==145445 then
-_CkXnBs[169167]()
-_Fosvqs=370784
+_sHBbFL=75576
+elseif _sHBbFL==613664 then
+if (1 == 2) then local _ZxenFS = true; if _ZxenFS then local _BlSQyC = 5424 end end
+_sHBbFL=547173
+elseif _sHBbFL==75576 then
+_ybbORd[325216]()
+_sHBbFL=233343
+elseif _sHBbFL==142915 then
+local _SOJBJC = (922 + 7981) * 7
+_sHBbFL=106944
 end
 end
 end)
-_oVkEVm=_CkXnBs[232650](__sdec("\077\129\128\123\044\092\120\109\122\128"),(5734 + (-5731)),function()local _UiCxWv=640146
-while _UiCxWv~=0 do
-if _UiCxWv==131920 then
-local _XHjsJS = (3635 + 7587) * 7
-_UiCxWv=0
-elseif _UiCxWv==366567 then
-_QwDcvE=not _QwDcvE
-_UiCxWv=80433
-elseif _UiCxWv==140245 then
-local _avTkyF = true
-_UiCxWv=482826
-elseif _UiCxWv==482826 then
-local _csntew = (9896 + 9199) * 3
-_UiCxWv=97925
-elseif _UiCxWv==830023 then
-if false then for _JlYrGj = 1, 3 do local _EjEobU = _JlYrGj * 2754 end end
-_UiCxWv=131920
-elseif _UiCxWv==640146 then
-local _uusWBr = (4615 + 9323) * 9
-_UiCxWv=366567
-elseif _UiCxWv==97925 then
-_CkXnBs[946594]()
-_UiCxWv=830023
-elseif _UiCxWv==80433 then
-if (3 * 3) == 10 then local _FbKwwl = (669 + 7181); local _yQcosN = _FbKwwl * 2 end
-_UiCxWv=140245
+_vXhngM=_ybbORd[963602](__sdec("\107\125\121\138\123\128\056\104\138\129\135\138\129\140\145"),((-1504) + 1506),function()local _AoUduL=705485
+while _AoUduL~=0 do
+if _AoUduL==891929 then
+_xxYZYj=_xxYZYj==__sdec("\104\132\121\134\140\056\090\135\144\125\139")
+and __sdec("\104\132\121\134\140\139")
+or __sdec("\104\132\121\134\140\056\090\135\144\125\139")
+_AoUduL=247510
+elseif _AoUduL==981580 then
+_ybbORd[325216]()
+_AoUduL=926744
+elseif _AoUduL==926744 then
+if (3 * 3) == 10 then local _IBKHvN = true; if _IBKHvN then local _pygPOI = 8902 end end
+_AoUduL=38677
+elseif _AoUduL==247510 then
+if (10 % 3) == 0 then local _FrXyci = (5146 + 1473); local _JHmMDK = _FrXyci * 2 end
+_AoUduL=603437
+elseif _AoUduL==705485 then
+local _fzscDp = (1232 - 7609)
+_AoUduL=435002
+elseif _AoUduL==603437 then
+_ybbORd[551690]()
+_AoUduL=981580
+elseif _AoUduL==38677 then
+local _nVDSqX = true
+_AoUduL=31396
+elseif _AoUduL==31396 then
+local _iwiagp = (6364 + 9737) * 3
+_AoUduL=0
+elseif _AoUduL==435002 then
+local _QjRZac = true
+_AoUduL=891929
 end
 end
 end)
-_islJwW=_CkXnBs[232650](__sdec("\077\129\128\123\044\084\109\126\130\113\127\128"),((-7351) + 7355),function()local _kWxtVx=559109
-while _kWxtVx~=0 do
-if _kWxtVx==178725 then
-if false then for _GUwgxi = 1, 5 do local _bBQxsg = _GUwgxi * 6751 end end
-_kWxtVx=0
-elseif _kWxtVx==282748 then
-local _qfNzKM = (5219 * 7462) * 1
-_kWxtVx=335672
-elseif _kWxtVx==838027 then
-_CkXnBs[946594]()
-_kWxtVx=178725
-elseif _kWxtVx==210052 then
-local _ColaOS = true
-_kWxtVx=126784
-elseif _kWxtVx==640578 then
-local _CEViKJ = (7261 - 9870)
-_kWxtVx=282748
-elseif _kWxtVx==335672 then
-if (1 == 2) then local _gnmuxz = (4665 + 8358); local _WPreVr = _gnmuxz * 2 end
-_kWxtVx=838027
-elseif _kWxtVx==559109 then
-local _lYpiMJ = (3020 + 7399)
-_kWxtVx=210052
-elseif _kWxtVx==126784 then
-_PTgneM=not _PTgneM
-_kWxtVx=640578
+_ApQnQA=_ybbORd[963602](__sdec("\089\141\140\135\056\104\132\121\134\140"),(3 * 1),function()local _iAFxXR=622210
+while _iAFxXR~=0 do
+if _iAFxXR==558954 then
+if (3 * 3) == 10 then for _knjwrl = 1, 5 do local _lPHNlp = _knjwrl * 7179 end end
+_iAFxXR=596062
+elseif _iAFxXR==397971 then
+if type(1) == "string" then local _eLFOzw = true; if _eLFOzw then local _VHEFuJ = 9963 end end
+_iAFxXR=415771
+elseif _iAFxXR==622210 then
+local _PZzBVi = (385 * 16)
+_iAFxXR=397971
+elseif _iAFxXR==752234 then
+_ybbORd[325216]()
+_iAFxXR=294785
+elseif _iAFxXR==415771 then
+_dpkEwn=not _dpkEwn
+_iAFxXR=558954
+elseif _iAFxXR==596062 then
+local _nYnvVl = true
+_iAFxXR=408053
+elseif _iAFxXR==294785 then
+local _kueoLV = (9995 * 5810) * 1
+_iAFxXR=0
+elseif _iAFxXR==408053 then
+local _qqdnrZ = (7530 - 3528) * 3
+_iAFxXR=752234
 end
 end
 end)
-_CWOalE=_CkXnBs[232650](__sdec("\089\123\130\113\121\113\122\128"),((5 + 4994) - 4994),function()local _nbjxpl=422669
-while _nbjxpl~=0 do
-if _nbjxpl==422669 then
-_XsfoAh=not _XsfoAh
-_nbjxpl=206821
-elseif _nbjxpl==206821 then
-if not _XsfoAh then
-_CkXnBs[169167]()
-end
-_nbjxpl=444575
-elseif _nbjxpl==444575 then
-_CkXnBs[946594]()
-_nbjxpl=507820
-elseif _nbjxpl==372180 then
-local _XPkzyb = (8685 - 4439) * 9
-_nbjxpl=639504
-elseif _nbjxpl==639504 then
-if false then for _bWScrE = 1, 5 do local _Bkwtdr = _bWScrE * 3899 end end
-_nbjxpl=260414
-elseif _nbjxpl==507820 then
-local _ThHosv = (6158 - 9381) * 5
-_nbjxpl=699804
-elseif _nbjxpl==260414 then
-local _GpDCbi = false
-_nbjxpl=861578
-elseif _nbjxpl==699804 then
-local _GRWgCz = (2771 - 123)
-_nbjxpl=372180
-elseif _nbjxpl==861578 then
-if ("x" == "y") then local _degHjq = false; if _degHjq then local _vdCVdW = 4506 end end
-_nbjxpl=0
+_svzzpK=_ybbORd[963602](__sdec("\089\141\140\135\056\096\121\138\142\125\139\140"),((4 + 815) - 815),function()local _YybgRf=45508
+while _YybgRf~=0 do
+if _YybgRf==593514 then
+if (1 == 2) then local _WFthOr = (5152 + 9745); local _qfUvZv = _WFthOr * 2 end
+_YybgRf=0
+elseif _YybgRf==343559 then
+_ybbORd[325216]()
+_YybgRf=77240
+elseif _YybgRf==620239 then
+local _KlOOXq = (2348 - 2576) * 4
+_YybgRf=343559
+elseif _YybgRf==45508 then
+_TJVKRY=not _TJVKRY
+_YybgRf=620239
+elseif _YybgRf==527348 then
+local _qPvqIH = (7004 + 948)
+_YybgRf=593514
+elseif _YybgRf==77240 then
+local _atsBEw = false
+_YybgRf=479087
+elseif _YybgRf==981031 then
+if type(1) == "string" then for _CuhFrL = 1, 2 do local _frPnRx = _CuhFrL * 2680 end end
+_YybgRf=527348
+elseif _YybgRf==479087 then
+local _PLWObR = (4389 * 3131)
+_YybgRf=981031
 end
 end
 end)
-_cBigyc=_CkXnBs[232650](__sdec("\077\129\128\123\044\081\109\128"),((6 + 9700) - 9700),function()local _UkAehL=541700
-while _UkAehL~=0 do
-if _UkAehL==444825 then
-local _wXTIeW = false
-_UkAehL=381187
-elseif _UkAehL==381187 then
-if (1 == 2) then local _aDIehH = (8146 + 3088); local _WCUToQ = _aDIehH * 2 end
-_UkAehL=950613
-elseif _UkAehL==165201 then
-_CkXnBs[946594]()
-_UkAehL=3516
-elseif _UkAehL==3516 then
-if (10 % 3) == 0 then local _lDHitc = (409 + 2638); local _iBAzWl = _lDHitc * 2 end
-_UkAehL=248855
-elseif _UkAehL==541700 then
-_FLZqya=not _FLZqya
-_UkAehL=444825
-elseif _UkAehL==950613 then
-local _atdYHW = (3000 + 9830) * 6
-_UkAehL=165201
-elseif _UkAehL==614461 then
-local _tpMbVa = (7272 + 8843)
-_UkAehL=0
-elseif _UkAehL==248855 then
-local _nLpHnk = (8975 * 9379) * 7
-_UkAehL=614461
+_VAppFz=_ybbORd[963602](__sdec("\101\135\142\125\133\125\134\140"),((5 + 3799) - 3799),function()local _fnokSM=962592
+while _fnokSM~=0 do
+if _fnokSM==925585 then
+local _OmeCSZ = (5767 * 8246)
+_fnokSM=584007
+elseif _fnokSM==550876 then
+if (1 == 2) then local _weDBSO = true; if _weDBSO then local _ItrShk = 9414 end end
+_fnokSM=545672
+elseif _fnokSM==851980 then
+if not _NRiyNz then
+_ybbORd[551690]()
+end
+_fnokSM=925585
+elseif _fnokSM==584007 then
+_ybbORd[325216]()
+_fnokSM=0
+elseif _fnokSM==1099 then
+if (10 % 3) == 0 then local _oZMinJ = false; if _oZMinJ then local _FMgYaR = 9127 end end
+_fnokSM=851980
+elseif _fnokSM==545672 then
+local _aAweQO = (1762 - 6090)
+_fnokSM=81248
+elseif _fnokSM==81248 then
+_NRiyNz=not _NRiyNz
+_fnokSM=448797
+elseif _fnokSM==448797 then
+local _haosxw = (4357 + 9159)
+_fnokSM=1099
+elseif _fnokSM==962592 then
+local _ekjPfL = true
+_fnokSM=550876
 end
 end
 end)
-_dmfveu=_CkXnBs[232650](__sdec("\081\109\128\044\082\126\129\117\128"),((7 + 5861) - 5861),function()local _XFRTsR
-local _bFLfdh=360549
-while _bFLfdh~=0 do
-if _bFLfdh==448602 then
-_CkXnBs[946594]()
-_bFLfdh=636636
-elseif _bFLfdh==126993 then
-_CkXnBs[829600](__sdec("\081\109\128\044\082\126\129\117\128\070\044").._xGSiDs)
-_bFLfdh=448602
-elseif _bFLfdh==625358 then
-local _uhRAsP = (6943 - 2768) * 7
-_bFLfdh=281525
-elseif _bFLfdh==281525 then
-local _VLUQch = true
-_bFLfdh=93976
-elseif _bFLfdh==636636 then
-if (3 * 3) == 10 then local _izPsim = (9407 + 9051); local _FbLAKG = _izPsim * 2 end
-_bFLfdh=0
-elseif _bFLfdh==769505 then
-_xGSiDs=_WsLSHv[__sdec("\082\126\129\117\128\127")][(_XFRTsR%#_WsLSHv[__sdec("\082\126\129\117\128\127")])+((1 + 6073) - 6073)]
-_bFLfdh=126993
-elseif _bFLfdh==930431 then
-local _fTllLG = (4262 * 7839)
-_bFLfdh=769505
-elseif _bFLfdh==93976 then
-_XFRTsR=table[__sdec("\114\117\122\112")](_WsLSHv[__sdec("\082\126\129\117\128\127")],_xGSiDs)or((-4386) + 4387)
-_bFLfdh=930431
-elseif _bFLfdh==360549 then
-local _DJfkjw = (6221 * 8232) * 5
-_bFLfdh=777271
-elseif _bFLfdh==777271 then
-if (10 % 3) == 0 then for _FQJvHz = 1, 5 do local _uuljyN = _FQJvHz * 6978 end end
-_bFLfdh=625358
+_AfMvYz=_ybbORd[963602](__sdec("\089\141\140\135\056\093\121\140"),((6 + 8634) - 8634),function()local _kBKlAe=646133
+while _kBKlAe~=0 do
+if _kBKlAe==506272 then
+if (1 == 2) then for _hlrrSH = 1, 4 do local _YqBbbQ = _hlrrSH * 5101 end end
+_kBKlAe=389455
+elseif _kBKlAe==677950 then
+if ("x" == "y") then local _gJkbVc = (3571 + 9991); local _eRtXGQ = _gJkbVc * 2 end
+_kBKlAe=506272
+elseif _kBKlAe==646133 then
+local _QZGlMz = true
+_kBKlAe=895523
+elseif _kBKlAe==441704 then
+_kHylcF=not _kHylcF
+_kBKlAe=679827
+elseif _kBKlAe==4922 then
+_ybbORd[325216]()
+_kBKlAe=0
+elseif _kBKlAe==679827 then
+local _FlTmeg = (8910 - 1098)
+_kBKlAe=677950
+elseif _kBKlAe==895523 then
+local _VtJtul = false
+_kBKlAe=441704
+elseif _kBKlAe==389455 then
+local _MUiuzZ = (1196 - 9974) * 9
+_kBKlAe=4922
 end
 end
 end)
-_PGZUcu=_CkXnBs[232650](__sdec("\095\113\109\126\111\116\044\094\109\112\117\129\127"),((8 + 2236) - 2236),function()local _skGFSR=171941
-while _skGFSR~=0 do
-if _skGFSR==809431 then
-local _flJilu = (5025 * 3245) * 7
-_skGFSR=115898
-elseif _skGFSR==385917 then
-if (3 * 3) == 10 then local _lTyuyR = (4809 + 9255); local _bNYlTl = _lTyuyR * 2 end
-_skGFSR=0
-elseif _skGFSR==115898 then
-if (3 * 3) == 10 then for _dKlaoQ = 1, 2 do local _glFSLw = _dKlaoQ * 810 end end
-_skGFSR=87160
-elseif _skGFSR==171941 then
-local _HnnCRi = (7058 - 1436)
-_skGFSR=147046
-elseif _skGFSR==923366 then
-_CkXnBs[946594]()
-_skGFSR=698950
-elseif _skGFSR==25675 then
-_BHZFsd=_BHZFsd+_WsLSHv[__sdec("\094\109\112\117\129\127\095\128\113\124")]
-_skGFSR=809431
-elseif _skGFSR==147046 then
-local _AaLYJk = (5469 + 9560) * 2
-_skGFSR=25675
-elseif _skGFSR==87160 then
-if _BHZFsd>_WsLSHv[__sdec("\089\109\132\094\109\112\117\129\127")]then
-_BHZFsd=_WsLSHv[__sdec("\089\117\122\094\109\112\117\129\127")]
-end
-_skGFSR=923366
-elseif _skGFSR==698950 then
-local _mXfhkx = true
-_skGFSR=385917
-end
-end
-end)
-_cEThhI=_CkXnBs[232650](__sdec("\089\123\130\113\121\113\122\128\044\095\124\113\113\112"),((-8491) + 8500),function()local _NVNqiG=905988
-while _NVNqiG~=0 do
-if _NVNqiG==695694 then
-if ("x" == "y") then local _JUvnce = (1700 + 1646); local _YxSsqK = _JUvnce * 2 end
-_NVNqiG=552265
-elseif _NVNqiG==14236 then
-_CkXnBs[946594]()
-_NVNqiG=695694
-elseif _NVNqiG==315937 then
-if (10 % 3) == 0 then for _TiNWXb = 1, 2 do local _kyznyR = _TiNWXb * 3350 end end
-_NVNqiG=495826
-elseif _NVNqiG==739137 then
-local _dcSbbA = (9857 * 6739)
-_NVNqiG=14236
-elseif _NVNqiG==210162 then
-local _nuFOBA = true
-_NVNqiG=576272
-elseif _NVNqiG==495826 then
-local _EOebao = false
-_NVNqiG=739137
-elseif _NVNqiG==552265 then
-local _jgAMUB = false
-_NVNqiG=0
-elseif _NVNqiG==576272 then
-if _fWlAwK>_WsLSHv[__sdec("\089\109\132\095\124\113\113\112")]then
-_fWlAwK=_WsLSHv[__sdec("\089\117\122\095\124\113\113\112")]
-end
-_NVNqiG=315937
-elseif _NVNqiG==905988 then
-_fWlAwK=_fWlAwK+((1 + 8356) - 8356)
-_NVNqiG=210162
+_HqxPxI=_ybbORd[963602](__sdec("\093\121\140\056\094\138\141\129\140"),((7 + 7548) - 7548),function()local _ClAAow
+local _iZTeks=715864
+while _iZTeks~=0 do
+if _iZTeks==437485 then
+_ybbORd[246306](__sdec("\093\121\140\056\094\138\141\129\140\082\056").._rftytP)
+_iZTeks=403127
+elseif _iZTeks==735207 then
+if false then for _UojHDh = 1, 3 do local _vkNHKF = _UojHDh * 523 end end
+_iZTeks=189810
+elseif _iZTeks==189810 then
+_ClAAow=table[__sdec("\126\129\134\124")](_vLPWMF[__sdec("\094\138\141\129\140\139")],_rftytP)or((1 + 6000) - 6000)
+_iZTeks=963254
+elseif _iZTeks==101073 then
+local _VGIQwg = (7552 - 4097)
+_iZTeks=735207
+elseif _iZTeks==887659 then
+local _qFJoZR = (8378 * 9155) * 3
+_iZTeks=437485
+elseif _iZTeks==252123 then
+_rftytP=_vLPWMF[__sdec("\094\138\141\129\140\139")][(_ClAAow%#_vLPWMF[__sdec("\094\138\141\129\140\139")])+((1 + 7365) - 7365)]
+_iZTeks=887659
+elseif _iZTeks==441617 then
+local _cNOFgo = (81 - 1317) * 8
+_iZTeks=0
+elseif _iZTeks==715864 then
+if ("x" == "y") then for _CAiUpy = 1, 2 do local _SVMnRi = _CAiUpy * 213 end end
+_iZTeks=101073
+elseif _iZTeks==403127 then
+_ybbORd[325216]()
+_iZTeks=441617
+elseif _iZTeks==963254 then
+local _JBjLmZ = true
+_iZTeks=252123
 end
 end
 end)
-_CkXnBs[946594]()
-_CkXnBs[299425]=function()local _xiqOBI=623206
-while _xiqOBI~=0 do
-if _xiqOBI==378145 then
-local _MCHirE = (2904 + 4977) * 8
-_xiqOBI=177901
-elseif _xiqOBI==177901 then
-if (1 == 2) then local _BsenzE = (4083 + 4161); local _VVivcO = _BsenzE * 2 end
-_xiqOBI=0
-elseif _xiqOBI==351270 then
-local _dCttzE = (9906 - 1464)
-_xiqOBI=56090
-elseif _xiqOBI==623206 then
-local _fzQtqW = (4699 * 1829) * 4
-_xiqOBI=832739
-elseif _xiqOBI==161833 then
-_CkXnBs[609517]()
-_xiqOBI=862234
-elseif _xiqOBI==862234 then
-if (10 % 3) == 0 then for _dYrgSk = 1, 4 do local _tbyirV = _dYrgSk * 535 end end
-_xiqOBI=351270
-elseif _xiqOBI==832739 then
-local _WfeQkq = (437 + 257)
-_xiqOBI=161833
-elseif _xiqOBI==56090 then
-if _gDlaep then
-if _CkXnBs[328105](_WsLSHv[__sdec("\080\113\114\109\129\120\128\082\126\129\117\128")])then
-_CkXnBs[829600](__sdec("\094\113\109\112\133\044\136\044").._gDlaep)
+_xrgcXg=_ybbORd[963602](__sdec("\107\125\121\138\123\128\056\106\121\124\129\141\139"),((-3698) + 3706),function()local _erMojm=847646
+while _erMojm~=0 do
+if _erMojm==791077 then
+local _gSVFTL = (7974 + 5548)
+_erMojm=941500
+elseif _erMojm==450830 then
+local _KMtAiT = true
+_erMojm=278208
+elseif _erMojm==622395 then
+if (1 == 2) then local _DtvZWF = false; if _DtvZWF then local _WfJtFh = 2997 end end
+_erMojm=696396
+elseif _erMojm==941500 then
+if (3 * 3) == 10 then local _FHnYas = true; if _FHnYas then local _OvJvtF = 9363 end end
+_erMojm=0
+elseif _erMojm==970041 then
+_ybbORd[325216]()
+_erMojm=791077
+elseif _erMojm==278208 then
+local _hgXFFr = (5874 + 6978) * 5
+_erMojm=970041
+elseif _erMojm==696396 then
+_ZXMkXO=_ZXMkXO+_vLPWMF[__sdec("\106\121\124\129\141\139\107\140\125\136")]
+_erMojm=20544
+elseif _erMojm==847646 then
+local _kbRNBx = (4905 - 9849)
+_erMojm=622395
+elseif _erMojm==20544 then
+if _ZXMkXO>_vLPWMF[__sdec("\101\121\144\106\121\124\129\141\139")]then
+_ZXMkXO=_vLPWMF[__sdec("\101\129\134\106\121\124\129\141\139")]
+end
+_erMojm=450830
+end
+end
+end)
+_zRHuXH=_ybbORd[963602](__sdec("\101\135\142\125\133\125\134\140\056\107\136\125\125\124"),((9 + 9528) - 9528),function()local _trwdJZ=299868
+while _trwdJZ~=0 do
+if _trwdJZ==572306 then
+local _LaiAPV = (2603 * 4511) * 6
+_trwdJZ=0
+elseif _trwdJZ==200394 then
+if false then local _fAixJI = (5091 + 442); local _tahWty = _fAixJI * 2 end
+_trwdJZ=192381
+elseif _trwdJZ==567895 then
+if (1 == 2) then local _MLYHOZ = true; if _MLYHOZ then local _xTIOvn = 663 end end
+_trwdJZ=572306
+elseif _trwdJZ==276050 then
+local _qXlerf = false
+_trwdJZ=567895
+elseif _trwdJZ==840748 then
+local _XPaOAZ = (2527 * 778)
+_trwdJZ=200394
+elseif _trwdJZ==192381 then
+_ybbORd[325216]()
+_trwdJZ=891807
+elseif _trwdJZ==802994 then
+if _ACshEL>_vLPWMF[__sdec("\101\121\144\107\136\125\125\124")]then
+_ACshEL=_vLPWMF[__sdec("\101\129\134\107\136\125\125\124")]
+end
+_trwdJZ=840748
+elseif _trwdJZ==299868 then
+_ACshEL=_ACshEL+(4204 + (-4203))
+_trwdJZ=802994
+elseif _trwdJZ==891807 then
+local _ePPmdE = (973 * 2820)
+_trwdJZ=276050
+end
+end
+end)
+_ybbORd[325216]()
+_ybbORd[602062]=function()local _OXQute=174406
+while _OXQute~=0 do
+if _OXQute==895836 then
+local _utLqLV = (6322 + 3114)
+_OXQute=841418
+elseif _OXQute==689869 then
+local _QYJYuE = true
+_OXQute=895836
+elseif _OXQute==157594 then
+local _ObLVQV = (9076 - 4667)
+_OXQute=614451
+elseif _OXQute==614451 then
+if _kxZZCf then
+if _ybbORd[515871](_vLPWMF[__sdec("\092\125\126\121\141\132\140\094\138\141\129\140")])then
+_ybbORd[246306](__sdec("\106\125\121\124\145\056\148\056").._kxZZCf)
 else
-_CkXnBs[829600](__sdec("\078\120\123\123\112\114\126\129\117\128\044\121\117\127\127\117\122\115\044\114\126\123\121\044\117\122\130\113\122\128\123\126\133"))
+_ybbORd[246306](__sdec("\090\132\135\135\124\126\138\141\129\140\056\133\129\139\139\129\134\127\056\126\138\135\133\056\129\134\142\125\134\140\135\138\145"))
 end
 else
-_CkXnBs[829600](__sdec("\099\109\117\128\117\122\115\044\114\123\126\044\113\125\129\117\124\124\113\112\044\084\123\113"))
+_ybbORd[246306](__sdec("\111\121\129\140\129\134\127\056\126\135\138\056\125\137\141\129\136\136\125\124\056\096\135\125"))
 end
-_xiqOBI=378145
+_OXQute=689869
+elseif _OXQute==321737 then
+local _QpoOBS = (7334 + 3878)
+_OXQute=0
+elseif _OXQute==841418 then
+if type(1) == "string" then local _hdKeLX = (9154 + 4982); local _adNUwM = _hdKeLX * 2 end
+_OXQute=321737
+elseif _OXQute==174406 then
+if false then local _OhlQac = (8237 + 5807); local _VLgCwp = _OhlQac * 2 end
+_OXQute=303501
+elseif _OXQute==303501 then
+_ybbORd[948100]()
+_OXQute=157594
 end
 end
 end
-_CkXnBs[299425]()
-task[__sdec("\127\124\109\131\122")](function()local _tHjiUM=908878
-while _tHjiUM~=0 do
-if _tHjiUM==723019 then
-local _lxhoio = (6697 * 3071)
-_tHjiUM=810592
-elseif _tHjiUM==542222 then
-if ("x" == "y") then local _hZVazQ = (9788 + 368); local _betKCI = _hZVazQ * 2 end
-_tHjiUM=392875
-elseif _tHjiUM==392875 then
-local _iWRgzy = (6553 + 4622)
-_tHjiUM=518833
-elseif _tHjiUM==892798 then
-if ("x" == "y") then local _vdWPNu = true; if _vdWPNu then local _bUnPol = 7017 end end
-_tHjiUM=723019
-elseif _tHjiUM==810592 then
-local _cOHvAI = false
-_tHjiUM=542222
-elseif _tHjiUM==518833 then
-local _QxjFRZ = true
-_tHjiUM=0
-elseif _tHjiUM==908878 then
-while _rKWwUc do
-if _FLZqya then
-local _iQpFJZ=_CkXnBs[896257]()
+_ybbORd[602062]()
+task[__sdec("\139\136\121\143\134")](function()local _Qrpgba=317122
+while _Qrpgba~=0 do
+if _Qrpgba==461474 then
+local _FwtGHo = true
+_Qrpgba=3210
+elseif _Qrpgba==534955 then
+while _TufYqX do
+if _kHylcF then
+local _ebaqDC=_ybbORd[647230]()
 
-if _iQpFJZ and _iQpFJZ<_ymknXt then
-_CkXnBs[662892]()
+if _ebaqDC and _ebaqDC<_fqXpIm then
+_ybbORd[620739]()
 end
 end
 
-task[__sdec("\131\109\117\128")](_WsLSHv[__sdec("\081\109\128\079\116\113\111\119\085\122\128\113\126\130\109\120")])
+task[__sdec("\143\121\129\140")](_vLPWMF[__sdec("\093\121\140\091\128\125\123\131\097\134\140\125\138\142\121\132")])
 end
-_tHjiUM=892798
+_Qrpgba=832122
+elseif _Qrpgba==3210 then
+if false then local _eZFBdP = false; if _eZFBdP then local _OaAlWz = 9548 end end
+_Qrpgba=165030
+elseif _Qrpgba==317122 then
+if (3 * 3) == 10 then local _UarHoK = false; if _UarHoK then local _NUkQsc = 4892 end end
+_Qrpgba=461474
+elseif _Qrpgba==832122 then
+local _wrBcsu = true
+_Qrpgba=0
+elseif _Qrpgba==946728 then
+local _iEDpXK = (7429 + 2208) * 5
+_Qrpgba=534955
+elseif _Qrpgba==165030 then
+local _GMfoWF = false
+_Qrpgba=946728
 end
 end
 end)
-task[__sdec("\127\124\109\131\122")](function()local _NOBvio=66350
-while _NOBvio~=0 do
-if _NOBvio==247054 then
-local _OaRfPG = true
-_NOBvio=146493
-elseif _NOBvio==146493 then
-while _rKWwUc do
-local _wYqraN,_BqHoWP=pcall(function()
-_CkXnBs[636479]()
+task[__sdec("\139\136\121\143\134")](function()local _AsVTvO=686822
+while _AsVTvO~=0 do
+if _AsVTvO==86965 then
+local _FbPEJp = (1158 - 1710)
+_AsVTvO=108950
+elseif _AsVTvO==108950 then
+while _TufYqX do
+local _icZaSq,_LHDYti=pcall(function()
+_ybbORd[367509]()
 
-_CkXnBs[609517]()
+_ybbORd[948100]()
 
-if not _gwDyDg then
-_CkXnBs[829600](__sdec("\081\125\129\117\124\044\109\044\084\123\113"))
+if not _wQTKfc then
+_ybbORd[246306](__sdec("\093\137\141\129\136\056\121\056\096\135\125"))
 return
 end
 
-if _HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]~=_JCdItW then
-local _UCBBBv=os[__sdec("\111\120\123\111\119")]()
+if _aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]~=_pErTNY then
+local _vDiiiR=os[__sdec("\123\132\135\123\131")]()
 
-if _UCBBBv-_nMDpzO>=_WsLSHv[__sdec("\095\113\120\113\111\128\094\113\128\126\133")]then
-_nMDpzO=_UCBBBv
-_CkXnBs[328105](_JCdItW)
+if _vDiiiR-_NQINbC>=_vLPWMF[__sdec("\107\125\132\125\123\140\106\125\140\138\145")]then
+_NQINbC=_vDiiiR
+_ybbORd[515871](_pErTNY)
 end
 end
 
-local _wUiQVW=_HJkgyY[__sdec("\127\113\120\113\111\128\113\112\082\123\123\112")]==_JCdItW
+local _NcmiFR=_aLLbBZ[__sdec("\139\125\132\125\123\140\125\124\094\135\135\124")]==_pErTNY
 
-if _wUiQVW then
-_CkXnBs[829600](_gDlaep
-..__sdec("\044\136\044\092\120\128\070\044")
-.._JgzCqz
-..__sdec("\127\044\136\044\095\124\112\070\044")
-.._fWlAwK
-..__sdec("\044\136\044\094\117\124\113\070\044")
-.._kWcRoi)
+if _NcmiFR then
+_ybbORd[246306](_kxZZCf
+..__sdec("\056\148\056\104\132\140\082\056")
+.._EDFpFa
+..__sdec("\139\056\148\056\107\136\124\082\056")
+.._ACshEL
+..__sdec("\056\148\056\106\129\136\125\082\056")
+.._lBuPxK)
 else
-_CkXnBs[829600](__sdec("\090\123\044").._JCdItW..__sdec("\044\127\113\120\113\111\128\113\112\056\044\116\109\126\130\113\127\128\117\122\115\044\136\044\094\117\124\113\070\044").._kWcRoi)
+_ybbORd[246306](__sdec("\102\135\056").._pErTNY..__sdec("\056\139\125\132\125\123\140\125\124\068\056\128\121\138\142\125\139\140\129\134\127\056\148\056\106\129\136\125\082\056").._lBuPxK)
 end
 
-_CkXnBs[783632]()
-_CkXnBs[787474]()
-_CkXnBs[703514](_wUiQVW)
+_ybbORd[834814]()
+_ybbORd[676375]()
+_ybbORd[445950](_NcmiFR)
 end)
 
-if not _wYqraN then
-_CkXnBs[803878](__sdec("\120\123\123\124"),__sdec("\103\092\126\123\118\113\111\128\044\064\062\105\044\081\126\126\123\126\070"),_BqHoWP)
-_CkXnBs[829600](__sdec("\094\113\111\123\130\113\126\117\122\115\058\058\058"))
+if not _icZaSq then
+_ybbORd[566950](__sdec("\132\135\135\136"),__sdec("\115\104\138\135\130\125\123\140\056\076\074\117\056\093\138\138\135\138\082"),_LHDYti)
+_ybbORd[246306](__sdec("\106\125\123\135\142\125\138\129\134\127\070\070\070"))
 end
 
-task[__sdec("\131\109\117\128")](_WsLSHv[__sdec("\095\111\109\122\085\122\128\113\126\130\109\120")])
+task[__sdec("\143\121\129\140")](_vLPWMF[__sdec("\107\123\121\134\097\134\140\125\138\142\121\132")])
 end
-_NOBvio=871661
-elseif _NOBvio==871661 then
-if (10 % 3) == 0 then local _pNbYHQ = (1411 + 1193); local _dxPZKv = _pNbYHQ * 2 end
-_NOBvio=542265
-elseif _NOBvio==542265 then
-local _HSxKQF = true
-_NOBvio=380319
-elseif _NOBvio==896432 then
-local _TPDDxW = (4684 - 2410)
-_NOBvio=247054
-elseif _NOBvio==66350 then
-if (1 == 2) then local _llDFNN = false; if _llDFNN then local _rafede = 6520 end end
-_NOBvio=896432
-elseif _NOBvio==380319 then
-local _pBkuTr = false
-_NOBvio=0
+_AsVTvO=192813
+elseif _AsVTvO==414203 then
+local _nqKaGT = false
+_AsVTvO=579917
+elseif _AsVTvO==236806 then
+if (3 * 3) == 10 then local _bSFyXn = true; if _bSFyXn then local _YlXKsG = 3444 end end
+_AsVTvO=0
+elseif _AsVTvO==192813 then
+if (1 == 2) then local _Itewvx = true; if _Itewvx then local _PgXjaT = 4044 end end
+_AsVTvO=414203
+elseif _AsVTvO==579917 then
+local _wWVnFb = true
+_AsVTvO=236806
+elseif _AsVTvO==686822 then
+local _JWFUGQ = true
+_AsVTvO=86965
 end
 end
 end)
-_CkXnBs[238606](_VIcoAW[__sdec("\079\116\109\126\109\111\128\113\126\077\112\112\113\112")]:Connect(function()local _uCamvN=956250
-while _uCamvN~=0 do
-if _uCamvN==368547 then
-_CkXnBs[299425]()
-_uCamvN=332175
-elseif _uCamvN==332175 then
-local _pjdRiS = (2871 + 9799) * 8
-_uCamvN=0
-elseif _uCamvN==89036 then
-if ("x" == "y") then local _YccuJj = (3045 + 8290); local _nVBgKg = _YccuJj * 2 end
-_uCamvN=412934
-elseif _uCamvN==906269 then
-table[__sdec("\111\120\113\109\126")](_bqKFmo)
-_uCamvN=321171
-elseif _uCamvN==482310 then
-local _LYwvMb = (3347 - 7260) * 3
-_uCamvN=482058
-elseif _uCamvN==482058 then
-if not _rKWwUc then return end
-_uCamvN=364941
-elseif _uCamvN==321171 then
-if (1 == 2) then for _QmvZRF = 1, 3 do local _taOrKA = _QmvZRF * 1266 end end
-_uCamvN=572802
-elseif _uCamvN==956250 then
-_CkXnBs[169167]()
-_uCamvN=290085
-elseif _uCamvN==26680 then
-task[__sdec("\131\109\117\128")](((1 + 3916) - 3916))
-_uCamvN=482310
-elseif _uCamvN==290085 then
-_gDlaep=nil
-_uCamvN=817510
-elseif _uCamvN==336939 then
-local _OUSBXg = (4383 + 7194)
-_uCamvN=26680
-elseif _uCamvN==817510 then
-_gwDyDg=nil
-_uCamvN=731373
-elseif _uCamvN==412934 then
-local _ZtdTXT = (1039 * 6051) * 5
-_uCamvN=336939
-elseif _uCamvN==731373 then
-_bZTVxX=nil
-_uCamvN=906269
-elseif _uCamvN==364941 then
-_BJzyUg=((0 + 5813) - 5813)
-_uCamvN=368547
-elseif _uCamvN==572802 then
-_BYCvCv=nil
-_uCamvN=89036
+_ybbORd[840807](_JVZOEa[__sdec("\091\128\121\138\121\123\140\125\138\089\124\124\125\124")]:Connect(function()local _xeYlMs=642216
+while _xeYlMs~=0 do
+if _xeYlMs==682507 then
+_BoXIco=(2 * 0)
+_xeYlMs=352453
+elseif _xeYlMs==626272 then
+_wQTKfc=nil
+_xeYlMs=505121
+elseif _xeYlMs==827353 then
+local _mfxqnh = false
+_xeYlMs=682507
+elseif _xeYlMs==352453 then
+_ybbORd[602062]()
+_xeYlMs=0
+elseif _xeYlMs==839795 then
+local _TIAJoO = (4235 + 7514)
+_xeYlMs=827316
+elseif _xeYlMs==23497 then
+task[__sdec("\143\121\129\140")]((6060 + (-6059)))
+_xeYlMs=616900
+elseif _xeYlMs==642216 then
+local _dNHABn = (7483 - 2468) * 5
+_xeYlMs=367733
+elseif _xeYlMs==612039 then
+_gicQKI=nil
+_xeYlMs=23497
+elseif _xeYlMs==213122 then
+if ("x" == "y") then local _gWkUGU = true; if _gWkUGU then local _mEaucS = 2809 end end
+_xeYlMs=95724
+elseif _xeYlMs==616900 then
+if not _TufYqX then return end
+_xeYlMs=827353
+elseif _xeYlMs==155887 then
+_ybbORd[551690]()
+_xeYlMs=839795
+elseif _xeYlMs==21819 then
+table[__sdec("\123\132\125\121\138")](_awIUyR)
+_xeYlMs=612039
+elseif _xeYlMs==505121 then
+_pSsdQZ=nil
+_xeYlMs=21819
+elseif _xeYlMs==95724 then
+local _omUefj = false
+_xeYlMs=626272
+elseif _xeYlMs==367733 then
+if ("x" == "y") then local _tNbEYB = (1443 + 5480); local _viCqrW = _tNbEYB * 2 end
+_xeYlMs=155887
+elseif _xeYlMs==827316 then
+_kxZZCf=nil
+_xeYlMs=213122
 end
 end
 end))
-_CkXnBs[384617]=function()local _bbFScC=544744
-while _bbFScC~=0 do
-if _bbFScC==110033 then
-if ("x" == "y") then local _UuMvoe = true; if _UuMvoe then local _HnpqpI = 166 end end
-_bbFScC=127732
-elseif _bbFScC==29306 then
-local _lDYlTO = (1468 - 3334) * 6
-_bbFScC=0
-elseif _bbFScC==544325 then
-_CkXnBs[169167]()
-_bbFScC=679667
-elseif _bbFScC==16051 then
-table[__sdec("\111\120\113\109\126")](_CZLOEP)
-_bbFScC=281478
-elseif _bbFScC==78375 then
-for _KCkeGk,_YMcmFY in ipairs(_CZLOEP)do
+_ybbORd[337035]=function()local _dzvOZa=576182
+while _dzvOZa~=0 do
+if _dzvOZa==818779 then
+local _ZOeLzX = (1278 - 7618)
+_dzvOZa=282328
+elseif _dzvOZa==282328 then
+table[__sdec("\123\132\125\121\138")](_CImUUg)
+_dzvOZa=354634
+elseif _dzvOZa==873821 then
+local _Opnpze = true
+_dzvOZa=818779
+elseif _dzvOZa==354634 then
+if type(1) == "string" then for _wxaCcx = 1, 5 do local _cnQaDM = _wxaCcx * 6098 end end
+_dzvOZa=527334
+elseif _dzvOZa==567805 then
+_ybbORd[278586]()
+_dzvOZa=64148
+elseif _dzvOZa==64148 then
+for _DKqCIb,_kgLQLi in ipairs(_CImUUg)do
 pcall(function()
-_YMcmFY:Disconnect()
+_kgLQLi:Disconnect()
 end)
 end
-_bbFScC=16051
-elseif _bbFScC==281478 then
-if _XAaVZl then
-_XAaVZl:Destroy()
+_dzvOZa=172600
+elseif _dzvOZa==527334 then
+if _MFZWHT then
+_MFZWHT:Destroy()
 end
-_bbFScC=29306
-elseif _bbFScC==127732 then
-if (1 == 2) then for _eHjzcB = 1, 2 do local _RMpGyH = _eHjzcB * 5400 end end
-_bbFScC=914208
-elseif _bbFScC==544744 then
-local _ohbWIT = true
-_bbFScC=348198
-elseif _bbFScC==348198 then
-_rKWwUc=false
-_bbFScC=929389
-elseif _bbFScC==929389 then
-local _VcbaAL = (6427 - 7055)
-_bbFScC=544325
-elseif _bbFScC==679667 then
-_CkXnBs[383641]()
-_bbFScC=110033
-elseif _bbFScC==914208 then
-local _ScDaQR = (3006 * 1380) * 5
-_bbFScC=78375
+_dzvOZa=0
+elseif _dzvOZa==939298 then
+_ybbORd[551690]()
+_dzvOZa=567805
+elseif _dzvOZa==172600 then
+if (1 == 2) then for _RidCYz = 1, 2 do local _toRZue = _RidCYz * 7222 end end
+_dzvOZa=873821
+elseif _dzvOZa==576182 then
+_TufYqX=false
+_dzvOZa=313956
+elseif _dzvOZa==154010 then
+local _lAEatH = true
+_dzvOZa=939298
+elseif _dzvOZa==313956 then
+local _xspmpW = (7790 * 7858)
+_dzvOZa=154010
 end
 end
 end
-_PjnNKR[__sdec("\092\126\123\118\113\111\128\064\062\107\079\120\113\109\122\129\124")]=_CkXnBs[384617]
-if typeof(script)==__sdec("\085\122\127\128\109\122\111\113")then
-_CkXnBs[238606](script[__sdec("\080\113\127\128\126\123\133\117\122\115")]:Connect(_CkXnBs[384617]))
+_wMIbWf[__sdec("\104\138\135\130\125\123\140\076\074\119\091\132\125\121\134\141\136")]=_ybbORd[337035]
+if typeof(script)==__sdec("\097\134\139\140\121\134\123\125")then
+_ybbORd[840807](script[__sdec("\092\125\139\140\138\135\145\129\134\127")]:Connect(_ybbORd[337035]))
 end
-print(__sdec("\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073"))
-print(__sdec("\092\094\091\086\081\079\096\044\064\062\044\136\044\079\084\094\085\095\096\089\077\095\044\081\080\085\096\085\091\090"))
-print(__sdec("\082\109\126\121\044\082\126\129\117\128\070\044").._JCdItW)
-print(__sdec("\092\120\109\122\128\044\079\123\123\120\112\123\131\122\070\044").._JgzCqz..__sdec("\127"))
-print(__sdec("\081\109\128\044\082\126\129\117\128\070\044").._xGSiDs..__sdec("\044\052\072\044").._ymknXt..__sdec("\044\116\129\122\115\113\126\053"))
-print(__sdec("\077\122\128\117\057\077\082\087\070\044")..(_WsLSHv[__sdec("\077\122\128\117\077\082\087")]and __sdec("\081\122\109\110\120\113\112")or __sdec("\080\117\127\109\110\120\113\112")))
-print(__sdec("\078\129\117\120\112\070\044\091\092\096\085\089\085\102\081\080\044\055\044\082\077\095\096\044\092\088\077\090\096\044\097\085"))
-print(__sdec("\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073\073"))
+print(__sdec("\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085"))
+print(__sdec("\104\106\103\098\093\091\108\056\076\074\056\148\056\091\096\106\097\107\108\101\089\107\056\093\092\097\108\097\103\102"))
+print(__sdec("\094\121\138\133\056\094\138\141\129\140\082\056").._pErTNY)
+print(__sdec("\104\132\121\134\140\056\091\135\135\132\124\135\143\134\082\056").._EDFpFa..__sdec("\139"))
+print(__sdec("\093\121\140\056\094\138\141\129\140\082\056").._rftytP..__sdec("\056\064\084\056").._fqXpIm..__sdec("\056\128\141\134\127\125\138\065"))
+print(__sdec("\089\134\140\129\069\089\094\099\082\056")..(_vLPWMF[__sdec("\089\134\140\129\089\094\099")]and __sdec("\093\134\121\122\132\125\124")or __sdec("\092\129\139\121\122\132\125\124")))
+print(__sdec("\090\141\129\132\124\082\056\103\104\108\097\101\097\114\093\092\056\067\056\094\089\107\108\056\104\100\089\102\108\056\109\097"))
+print(__sdec("\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085\085"))
